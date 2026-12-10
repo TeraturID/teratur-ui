@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TERATUR - System POS, Inventory & Management Bisnis</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Font: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- AOS Animation Library CDN -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+
+    <style>
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+      /* Subtle micro-floating animation */
+      @keyframes float-subtle {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-4px); }
+      }
+      .animate-float-subtle {
+        animation: float-subtle 4s ease-in-out infinite;
+      }
+
+      /* Hide scrollbar for clean horizontal scroll on mobile */
+      .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-slate-50/70 text-slate-800 antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden"
+  >
+    <!-- ==================== FLUID FLOATING NAVBAR (HIGH UI/UX) ==================== -->
+    <header class="sticky top-3 sm:top-4 z-50 w-full max-w-7xl mx-auto px-3 sm:px-6 transition-all duration-300">
+      <div
+        class="bg-white/85 backdrop-blur-xl border border-white/80 shadow-lg shadow-slate-900/5 rounded-2xl sm:rounded-full px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between transition-all duration-300"
+      >
+        <!-- Logo Brand & Status Badge -->
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div
+            class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-900 text-white flex items-center justify-center font-extrabold text-sm sm:text-base shadow-sm group-hover:scale-105 transition-transform"
+          >
+            <i data-lucide="layers" class="w-4 h-4 sm:w-5 sm:h-5 text-blue-400"></i>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 leading-none">TERATUR</span>
+              <span class="text-[9px] font-extrabold bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded-full uppercase tracking-wider">POS</span>
+            </div>
+            <span class="text-[9px] text-slate-400 font-semibold hidden sm:block">Inventory & Financial System</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Items (Pill Hover UI) -->
+        <nav class="hidden lg:flex items-center space-x-1 text-xs font-bold text-slate-600 tracking-wide">
+          <a
+            href="#master"
+            class="px-3.5 py-2 rounded-full hover:bg-slate-100/80 hover:text-blue-600 transition-all active:scale-95"
+          >
+            Master Data
+          </a>
+          <a
+            href="#inventory"
+            class="px-3.5 py-2 rounded-full hover:bg-slate-100/80 hover:text-blue-600 transition-all active:scale-95"
+          >
+            Smart Inventory
+          </a>
+          <a
+            href="#simulasi"
+            class="px-3.5 py-2 rounded-full hover:bg-slate-100/80 hover:text-blue-600 transition-all active:scale-95 flex items-center gap-1.5"
+          >
+            <span>Simulasi Kasir</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          </a>
+          <a
+            href="#laporan"
+            class="px-3.5 py-2 rounded-full hover:bg-slate-100/80 hover:text-blue-600 transition-all active:scale-95"
+          >
+            Laporan
+          </a>
+        </nav>
+
+        <!-- Desktop Actions & Live Status (UX Centric) -->
+        <div class="hidden md:flex items-center gap-2.5">
+          <div class="hidden xl:flex items-center gap-1.5 bg-slate-100/80 px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 border border-slate-200/50">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span>Online System</span>
+          </div>
+          
+          <a
+            href="#simulasi"
+            class="text-xs font-semibold text-slate-700 hover:text-blue-600 px-3.5 py-2 rounded-full hover:bg-slate-100 transition-colors"
+          >
+            Demo Live
+          </a>
+
+          <button
+            onclick="alert('Selamat datang di Uji Coba TERATUR!')"
+            class="bg-slate-900 hover:bg-blue-600 text-white text-xs font-bold px-5 py-2.5 rounded-full shadow-md shadow-slate-900/10 hover:shadow-blue-500/20 transition-all duration-300 active:scale-95 flex items-center gap-1.5"
+          >
+            <span>Coba Gratis</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <!-- Mobile Hamburger Toggle UI -->
+        <div class="lg:hidden flex items-center gap-2">
+          <a
+            href="#simulasi"
+            class="text-[11px] font-bold bg-blue-50 text-blue-600 px-3 py-1.5 rounded-full border border-blue-100"
+          >
+            Demo Kasir
+          </a>
+          <button
+            id="menu-btn"
+            class="p-2 text-slate-700 hover:text-slate-900 hover:bg-slate-100 rounded-xl focus:outline-none transition-colors active:scale-95"
+            aria-label="Toggle Navigation"
+          >
+            <i data-lucide="menu" id="menu-icon" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu (Frosted Glass Card with High UX) -->
+      <div
+        id="mobile-menu"
+        class="hidden lg:hidden bg-white/95 backdrop-blur-2xl rounded-2xl p-4 mt-2 shadow-2xl border border-slate-100/90 flex-col space-y-2 font-semibold text-slate-700 transition-all duration-300"
+      >
+        <a
+          href="#master"
+          class="mobile-link flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 transition-colors text-sm"
+        >
+          <span>Master Data & HPP</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+        </a>
+        <a
+          href="#inventory"
+          class="mobile-link flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 transition-colors text-sm"
+        >
+          <span>Smart Inventory System</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+        </a>
+        <a
+          href="#simulasi"
+          class="mobile-link flex items-center justify-between p-3 rounded-xl bg-blue-50/60 text-blue-700 transition-colors text-sm font-bold"
+        >
+          <span class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Simulasi Kasir Real-Time
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-blue-500"></i>
+        </a>
+        <a
+          href="#laporan"
+          class="mobile-link flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 transition-colors text-sm"
+        >
+          <span>Laporan Keuangan & Profit</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+        </a>
+
+        <div class="pt-2 border-t border-slate-100 flex flex-col gap-2">
+          <button
+            onclick="alert('Selamat datang di Uji Coba TERATUR!')"
+            class="bg-slate-900 hover:bg-blue-600 text-white text-xs font-bold py-3 rounded-xl w-full text-center transition-colors shadow-sm flex items-center justify-center gap-2"
+          >
+            <span>Mulai Uji Coba Gratis</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <div
+      class="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-3 sm:py-6 lg:py-8"
+    >
+      <!-- ==================== HERO BOX ==================== -->
+      <section
+        class="bg-gradient-to-br from-sky-100/70 via-blue-50/40 to-sky-100/50 rounded-2xl sm:rounded-3xl lg:rounded-[2.5rem] p-4 sm:p-8 lg:p-12 relative overflow-hidden border border-sky-100/80 shadow-sm mt-2 sm:mt-4"
+      >
+        <!-- Hero Main Content (Responsive Grid) -->
+        <div
+          class="flex flex-col-reverse lg:grid lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center pt-2 pb-6 sm:pb-10 relative z-10"
+        >
+          <!-- Left Text Content -->
+          <div
+            class="lg:col-span-6 w-full space-y-4 sm:space-y-6 text-center lg:text-left"
+            data-aos="fade-up"
+          >
+            <div>
+              <span
+                class="text-[10px] sm:text-xs font-bold tracking-wider uppercase text-slate-600 bg-white/80 px-3 py-1.5 rounded-full border border-slate-200/60 inline-block shadow-sm"
+              >
+                SYSTEM MANAGEMENT POS & INVENTORY
+              </span>
+            </div>
+
+            <!-- Fluid Title -->
+            <h1
+              class="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.18]"
+            >
+              Kelola Bisnis & <br class="hidden sm:block" />
+              Stok Kasir Lebih <br class="hidden sm:block" />
+              <span class="text-blue-600">Teratur!</span>
+            </h1>
+
+            <p class="text-xs sm:text-sm md:text-base text-slate-600 font-medium leading-relaxed max-w-xl mx-auto lg:mx-0">
+              Otomatisasi resep HPP, pemotongan stok real-time (Auto Deduction), Just In Time replenishment, hingga pencatatan Food Waste dalam satu sistem terpadu.
+            </p>
+
+            <div
+              class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2"
+            >
+              <a
+                href="#simulasi"
+                class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-md transition-colors w-full sm:w-auto text-center"
+              >
+                Coba Simulator Kasir
+              </a>
+              <button
+                onclick="alert('Video demo TERATUR siap diputar!')"
+                class="w-full sm:w-auto bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm px-5 py-3.5 rounded-full border border-slate-200 transition-colors flex items-center justify-center gap-2"
+              >
+                <i data-lucide="play" class="w-4 h-4 fill-blue-600 text-blue-600"></i>
+                <span>Tonton Cara Kerja</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Hero Visual Panel & Responsive Widget -->
+          <div
+            class="lg:col-span-6 relative w-full flex justify-center items-center"
+            data-aos="fade-up"
+          >
+            <!-- Hero Dashboard Image -->
+            <div class="w-full max-w-md lg:max-w-none">
+              <img
+                src="https://images.unsplash.com/photo-1556742049-0a6796d7c762?q=80&w=1000&auto=format&fit=crop"
+                alt="POS Dashboard Kasir TERATUR"
+                class="w-full h-auto object-cover rounded-2xl sm:rounded-3xl border-2 sm:border-4 border-white shadow-xl"
+              />
+            </div>
+
+            <!-- Subtle Responsive Floating Widget -->
+            <div
+              class="absolute -bottom-4 sm:-bottom-6 right-2 sm:right-6 z-20 bg-white/95 backdrop-blur-sm rounded-xl sm:rounded-2xl p-3 sm:p-4 shadow-lg border border-slate-100 w-[85%] sm:w-auto max-w-[260px] animate-float-subtle"
+            >
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-slate-900"
+                  >Just In Time (JIT)</span
+                >
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              </div>
+
+              <div class="flex items-center gap-2 mb-1.5 bg-blue-50 p-2 rounded-lg">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-blue-600 shrink-0"></i>
+                <p class="text-[10px] sm:text-xs font-semibold text-blue-900">Auto Stock Deduction Ready</p>
+              </div>
+
+              <p
+                class="text-[9px] sm:text-[10px] text-slate-500 line-clamp-2"
+              >
+                Stok bahan terpotong presisi per gram resep menu.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SPONSOR / INTEGRATION LOGOS BAR ==================== -->
+      <section
+        class="py-6 sm:py-10 border-b border-slate-100 overflow-hidden"
+        data-aos="fade-up"
+      >
+        <div
+          class="flex flex-wrap sm:flex-nowrap items-center justify-center lg:justify-between gap-4 sm:gap-8 text-slate-600 font-semibold text-xs sm:text-sm hide-scrollbar overflow-x-auto pb-2"
+        >
+          <div
+            class="flex items-center space-x-1 font-bold text-slate-800 text-xs sm:text-sm whitespace-nowrap shrink-0"
+          >
+            <span class="text-amber-400">★★★★★</span>
+            <span class="ml-1">Terpercaya di 1.500+ Outlet</span>
+          </div>
+          <span class="hover:text-blue-600 transition-colors cursor-pointer shrink-0">QRIS Instant</span>
+          <span class="hover:text-blue-600 transition-colors cursor-pointer shrink-0">Bank BCA</span>
+          <span class="hover:text-blue-600 transition-colors cursor-pointer shrink-0">GoPay</span>
+          <span class="hover:text-blue-600 transition-colors cursor-pointer shrink-0 hidden sm:inline">ShopeePay</span>
+        </div>
+      </section>
+
+      <!-- ==================== MODUL UNGGULAN TERATUR ==================== -->
+      <section id="master" class="py-10 sm:py-16">
+        <div
+          class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 sm:mb-10 gap-3"
+          data-aos="fade-up"
+        >
+          <div>
+            <h2
+              class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 mb-1.5"
+            >
+              Modul Unggulan TERATUR
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 font-medium">
+              Solusi Lengkap Pengelolaan Stok & Keuangan Outlet Anda
+            </p>
+          </div>
+
+          <div class="flex items-center space-x-2">
+            <button
+              onclick="document.getElementById('card-slider').scrollBy({left: -280, behavior: 'smooth'})"
+              class="w-9 h-9 sm:w-11 sm:h-11 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100 transition-colors active:scale-95"
+            >
+              <i data-lucide="chevron-left" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+            </button>
+            <button
+              onclick="document.getElementById('card-slider').scrollBy({left: 280, behavior: 'smooth'})"
+              class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-slate-900 text-white flex items-center justify-center hover:bg-slate-800 shadow-sm transition-colors active:scale-95"
+            >
+              <i data-lucide="chevron-right" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Responsive Card Slider -->
+        <div
+          id="card-slider"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8 overflow-x-auto hide-scrollbar scroll-smooth"
+        >
+          <!-- Card 1 -->
+          <div
+            class="bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 shadow-sm hover:shadow-md transition-shadow border border-slate-100 flex flex-col justify-between"
+            data-aos="fade-up"
+          >
+            <div>
+              <div class="relative w-full aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden mb-3">
+                <img
+                  src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=600&auto=format&fit=crop"
+                  alt="Master Bahan Baku & HPP"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="flex items-center justify-between mb-1.5">
+                <h3 class="font-bold text-slate-900 text-base sm:text-lg">
+                  Master Bahan & HPP
+                </h3>
+                <span class="text-xs font-semibold text-slate-700 bg-amber-50 px-2 py-0.5 rounded flex items-center gap-1">
+                  <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i> 4.9
+                </span>
+              </div>
+              <p class="text-xs text-slate-500 leading-relaxed mb-3">
+                Kelola bahan baku mendalam sebagai acuan HPP/COGS resep menu untuk menjaga marjin profit.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+              <span class="text-xs text-slate-400 font-medium">12K Outlet Aktif</span>
+              <span class="bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+                HPP Ready
+              </span>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div
+            class="bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 shadow-sm hover:shadow-md transition-shadow border border-slate-100 flex flex-col justify-between"
+            data-aos="fade-up"
+          >
+            <div>
+              <div class="relative w-full aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden mb-3">
+                <img
+                  src="https://images.unsplash.com/photo-1556740758-90de374c12ad?q=80&w=600&auto=format&fit=crop"
+                  alt="Auto Stock Deduction"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="flex items-center justify-between mb-1.5">
+                <h3 class="font-bold text-slate-900 text-base sm:text-lg">
+                  Auto Stock Deduction
+                </h3>
+                <span class="text-xs font-semibold text-slate-700 bg-amber-50 px-2 py-0.5 rounded flex items-center gap-1">
+                  <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i> 5.0
+                </span>
+              </div>
+              <p class="text-xs text-slate-500 leading-relaxed mb-3">
+                Setiap kali menu terjual di kasir, stok bahan penyusun resep berkurang secara otomatis.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+              <span class="text-xs text-slate-400 font-medium">15K Outlet Aktif</span>
+              <span class="bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+                Real-Time
+              </span>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div
+            class="bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 shadow-sm hover:shadow-md transition-shadow border border-slate-100 flex flex-col justify-between sm:hidden lg:flex"
+            data-aos="fade-up"
+          >
+            <div>
+              <div class="relative w-full aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden mb-3">
+                <img
+                  src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?q=80&w=600&auto=format&fit=crop"
+                  alt="Food Waste & Anti Fraud"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="flex items-center justify-between mb-1.5">
+                <h3 class="font-bold text-slate-900 text-base sm:text-lg">
+                  Waste & Fraud System
+                </h3>
+                <span class="text-xs font-semibold text-slate-700 bg-amber-50 px-2 py-0.5 rounded flex items-center gap-1">
+                  <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i> 4.8
+                </span>
+              </div>
+              <p class="text-xs text-slate-500 leading-relaxed mb-3">
+                Catat bahan kadaluwarsa, rusak, selisih stock opname, dan dapatkan deteksi dini fraud.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+              <span class="text-xs text-slate-400 font-medium">18K Outlet Aktif</span>
+              <span class="bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+                Loss Control
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== WORKFLOW TERATUR MADE SIMPLE ==================== -->
+      <section id="inventory" class="py-10 sm:py-16 border-t border-slate-100">
+        <div
+          class="text-center max-w-2xl mx-auto mb-8 sm:mb-12 px-4"
+          data-aos="fade-up"
+        >
+          <h2
+            class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 mb-3 leading-tight"
+          >
+            Journey Bisnis TERATUR <br class="hidden sm:block" />
+            Made Simple!
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 leading-relaxed font-medium">
+            Hanya butuh 3 langkah sederhana untuk mentransformasi operasional outlet Anda menjadi rapi dan terukur.
+          </p>
+        </div>
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-8 items-stretch"
+        >
+          <!-- Step 1 -->
+          <div
+            class="bg-slate-50 rounded-2xl p-6 flex flex-col justify-between items-start border border-slate-100 hover:bg-white transition-colors"
+            data-aos="fade-up"
+          >
+            <div class="mb-4">
+              <div
+                class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mb-4 font-bold text-base"
+              >
+                1
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-1">
+                Input Bahan & Resep HPP Menu
+              </h3>
+              <p class="text-xs text-slate-500 leading-relaxed">
+                Daftarkan bahan baku (kopi, gula, susu) lalu hubungkan ke resep produk untuk kalkulasi HPP.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 2 (Active Step Highlight) -->
+          <div
+            class="bg-blue-600 text-white rounded-2xl p-6 flex flex-col justify-between items-start shadow-lg relative overflow-hidden w-full"
+            data-aos="fade-up"
+          >
+            <div class="relative z-10 mb-4">
+              <div
+                class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center mb-4 font-bold text-base text-white"
+              >
+                2
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold mb-2">
+                Transaksi Kasir & Auto Stock Deduct
+              </h3>
+              <p class="text-xs text-blue-100 leading-relaxed">
+                Kasir memproses pesanan dengan pencatatan shift kasir. Stok bahan terpotong otomatis.
+              </p>
+            </div>
+            <a
+              href="#simulasi"
+              class="text-xs font-bold underline underline-offset-4 tracking-wider hover:text-blue-200 flex items-center gap-1 relative z-10"
+            >
+              COBA SIMULASI KASIR
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+
+          <!-- Step 3 -->
+          <div
+            class="bg-slate-50 rounded-2xl p-6 flex flex-col justify-between items-start border border-slate-100 hover:bg-white transition-colors"
+            data-aos="fade-up"
+          >
+            <div class="mb-4">
+              <div
+                class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mb-4 font-bold text-base"
+              >
+                3
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-1">
+                Pantau Net Profit & JIT
+              </h3>
+              <p class="text-xs text-slate-500 leading-relaxed">
+                Pantau omset, COGS, Laba Bersih real-time, serta rekomendasi belanja bahan Just In Time.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== DEMO INTERAKTIF SIMULATOR KASIR ==================== -->
+      <section id="simulasi" class="py-10 sm:py-16">
+        <div class="bg-slate-900 text-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 shadow-xl border border-slate-800" data-aos="fade-up">
+          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6 border-b border-slate-800 pb-5">
+            <div>
+              <span class="text-[10px] font-bold text-blue-400 tracking-wider uppercase bg-blue-950 px-2.5 py-1 rounded border border-blue-800">
+                INTERACTIVE TESTING
+              </span>
+              <h2 class="text-xl sm:text-2xl font-bold mt-2">Simulasi Real-Time Auto Stock Deduction</h2>
+              <p class="text-xs text-slate-400 mt-1">
+                Tekan tombol **"Simulasi Transaksi"** di bawah untuk melihat stok bahan baku terpotong otomatis!
+              </p>
+            </div>
+            <div class="text-xs text-slate-400 bg-slate-800 px-3 py-2 rounded-xl border border-slate-700 shrink-0">
+              <span class="text-slate-200 font-semibold">Kasir Shift 1:</span> Siti Rahma
+            </div>
+          </div>
+
+          <!-- Responsive Simulation Layout -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <!-- Left: Order Menu Buttons -->
+            <div class="lg:col-span-5 space-y-3">
+              <p class="text-xs font-semibold text-slate-400">Pilih Menu Transaksi:</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                  onclick="simulateTransaction('Kopi Susu Gula Aren', 18000, {kopi: 18, susu: 120})"
+                  class="bg-slate-800 hover:bg-slate-700 text-left p-3.5 rounded-xl border border-slate-700 transition-colors active:scale-95 flex flex-col justify-between"
+                >
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-bold text-xs sm:text-sm text-white">Kopi Susu Aren</span>
+                    <span class="text-[10px] font-bold bg-blue-500/20 text-blue-300 px-1.5 py-0.5 rounded">18K</span>
+                  </div>
+                  <p class="text-[10px] text-slate-400">Kopi 18g, Susu 120ml</p>
+                </button>
+
+                <button
+                  onclick="simulateTransaction('Matcha Latte', 22000, {matcha: 12, susu: 150})"
+                  class="bg-slate-800 hover:bg-slate-700 text-left p-3.5 rounded-xl border border-slate-700 transition-colors active:scale-95 flex flex-col justify-between"
+                >
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-bold text-xs sm:text-sm text-white">Matcha Latte</span>
+                    <span class="text-[10px] font-bold bg-blue-500/20 text-blue-300 px-1.5 py-0.5 rounded">22K</span>
+                  </div>
+                  <p class="text-[10px] text-slate-400">Matcha 12g, Susu 150ml</p>
+                </button>
+              </div>
+
+              <!-- Quick Reset -->
+              <button
+                onclick="resetSimulation()"
+                class="text-xs text-slate-400 hover:text-white underline transition-colors flex items-center gap-1 pt-1"
+              >
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Stok Demo
+              </button>
+            </div>
+
+            <!-- Right: Stock Monitor Panel -->
+            <div class="lg:col-span-7 bg-slate-950 rounded-xl p-4 border border-slate-800 space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-emerald-400 flex items-center gap-1">
+                  <i data-lucide="cpu" class="w-3.5 h-3.5"></i> INVENTORY LIVE MONITOR
+                </span>
+                <span id="tx-count" class="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">0 Transaksi</span>
+              </div>
+
+              <!-- Stock Progress Bars -->
+              <div class="space-y-2.5 text-xs">
+                <div>
+                  <div class="flex justify-between text-[11px] font-semibold mb-1">
+                    <span class="text-slate-300">Biji Kopi Arabika</span>
+                    <span id="stock-kopi-text" class="text-blue-400 font-mono">1000g / 1000g</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                    <div id="stock-kopi-bar" class="h-full bg-blue-500 transition-all duration-300" style="width: 100%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-[11px] font-semibold mb-1">
+                    <span class="text-slate-300">Susu UHT Fresh</span>
+                    <span id="stock-susu-text" class="text-emerald-400 font-mono">2000ml / 2000ml</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                    <div id="stock-susu-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 100%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-[11px] font-semibold mb-1">
+                    <span class="text-slate-300">Bubuk Matcha</span>
+                    <span id="stock-matcha-text" class="text-indigo-400 font-mono">500g / 500g</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                    <div id="stock-matcha-bar" class="h-full bg-indigo-500 transition-all duration-300" style="width: 100%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Console Log -->
+              <div id="log-box" class="text-[10px] sm:text-[11px] font-mono bg-slate-900 p-2.5 rounded-lg border border-slate-800 text-slate-400 h-16 overflow-y-auto hide-scrollbar">
+                > System TERATUR POS Siap. Klik menu di samping untuk menguji Auto Stock Deduction...
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== LAPORAN KEUANGAN & BANNER ==================== -->
+      <section id="laporan" class="py-10 sm:py-16 border-t border-slate-100">
+        <div
+          class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center"
+        >
+          <!-- Image Box Fluid -->
+          <div class="lg:col-span-5 relative w-full" data-aos="fade-up">
+            <div
+              class="rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-100 shadow-md aspect-[4/3] sm:aspect-video lg:aspect-[4/5]"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=800&auto=format&fit=crop"
+                alt="Manajemen Keuangan Outlet"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div
+              class="absolute bottom-3 left-3 sm:bottom-5 sm:left-5 bg-white/95 backdrop-blur-sm px-4 py-3 rounded-xl shadow-lg border border-slate-100 flex items-center gap-3"
+            >
+              <span class="text-blue-600 font-extrabold text-lg sm:text-2xl">100%</span>
+              <span class="text-[10px] sm:text-xs text-slate-600 font-semibold border-l border-slate-200 pl-3">
+                Akurat & Real-Time <br /> Laporan Keuangan
+              </span>
+            </div>
+          </div>
+
+          <!-- Content Fluid -->
+          <div
+            class="lg:col-span-7 space-y-4 lg:pl-4 text-center lg:text-left"
+            data-aos="fade-up"
+          >
+            <h2
+              class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight"
+            >
+              Kelola Operasional <br />
+              Bisnis Dengan <br />
+              <span class="text-blue-600">TERATUR</span>
+            </h2>
+            <p
+              class="text-xs sm:text-sm text-slate-500 leading-relaxed max-w-xl mx-auto lg:mx-0"
+            >
+              Integrasi penuh dari pembukuan kasir per-shift, diferensiasi pembayaran (QRIS vs Tunai), hingga pencatatan Just In Time dan Food Waste management system.
+            </p>
+            <div class="pt-2 flex justify-center lg:justify-start">
+              <button
+                onclick="alert('Tim TERATUR akan menghubungi Anda!')"
+                class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm px-7 py-3.5 rounded-full flex items-center justify-center space-x-2 transition-colors shadow-sm"
+              >
+                <span>Mulai Pakai TERATUR</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== FOOTER SECTION ==================== -->
+    <footer
+      id="contact"
+      class="bg-slate-900 text-white pt-12 sm:pt-16 pb-8 mt-10 sm:mt-16 rounded-t-2xl sm:rounded-t-3xl"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
+        <!-- Newsletter Box -->
+        <div
+          class="bg-gradient-to-r from-blue-600 to-sky-600 rounded-2xl sm:rounded-3xl p-6 sm:p-10 mb-10 shadow-lg flex flex-col lg:flex-row items-center justify-between gap-6"
+          data-aos="fade-up"
+        >
+          <div class="text-center lg:text-left w-full lg:w-1/2">
+            <h3
+              class="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-white mb-2"
+            >
+              Siap Buat Bisnis Lebih Teratur?
+            </h3>
+            <p class="text-xs sm:text-sm text-blue-100 font-medium">
+              Dapatkan konsultasi gratis & informasi fitur TERATUR langsung ke email Anda.
+            </p>
+          </div>
+
+          <form
+            onsubmit="
+              event.preventDefault();
+              alert('Terima kasih! Tim TERATUR akan menghubungi email Anda.');
+            "
+            class="w-full lg:w-1/2 flex flex-col sm:flex-row gap-3"
+          >
+            <input
+              type="email"
+              placeholder="Masukkan email bisnis Anda"
+              required
+              class="flex-grow px-5 py-3.5 rounded-full text-slate-800 text-xs sm:text-sm focus:outline-none bg-white shadow-inner"
+            />
+            <button
+              type="submit"
+              class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm px-6 py-3.5 rounded-full transition-colors whitespace-nowrap shadow-md"
+            >
+              Subscribe
+            </button>
+          </form>
+        </div>
+
+        <!-- Links Grid -->
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-slate-800 text-xs"
+        >
+          <div class="lg:col-span-4 space-y-3">
+            <div class="flex items-center gap-2">
+              <div
+                class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold"
+              >
+                <i data-lucide="layers" class="w-4 h-4"></i>
+              </div>
+              <span class="font-extrabold text-xl tracking-tight text-white"
+                >TERATUR</span
+              >
+            </div>
+            <p class="text-slate-400 leading-relaxed max-w-sm">
+              Sistem POS, Manajemen Inventory, Auto Stock Deduction, dan Laporan Keuangan Terintegrasi khusus untuk bisnis F&B dan Retail.
+            </p>
+          </div>
+
+          <div class="lg:col-span-2 space-y-3">
+            <h4 class="font-bold text-white tracking-wider uppercase">
+              Modul Utama
+            </h4>
+            <ul class="space-y-2 text-slate-400 font-medium">
+              <li><a href="#master" class="hover:text-blue-400">Master Bahan Baku</a></li>
+              <li><a href="#master" class="hover:text-blue-400">Master Resep HPP</a></li>
+              <li><a href="#inventory" class="hover:text-blue-400">Auto Stock Deduction</a></li>
+              <li><a href="#inventory" class="hover:text-blue-400">Just In Time (JIT)</a></li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-2 space-y-3">
+            <h4 class="font-bold text-white tracking-wider uppercase">
+              Laporan
+            </h4>
+            <ul class="space-y-2 text-slate-400 font-medium">
+              <li><a href="#laporan" class="hover:text-blue-400">Laporan Penjualan</a></li>
+              <li><a href="#laporan" class="hover:text-blue-400">COGS / HPP Rekap</a></li>
+              <li><a href="#laporan" class="hover:text-blue-400">Net Profit Real-Time</a></li>
+              <li><a href="#laporan" class="hover:text-blue-400">Shift Kasir Log</a></li>
+            </ul>
+          </div>
+
+          <div class="sm:col-span-2 lg:col-span-4 space-y-3">
+            <h4 class="font-bold text-white tracking-wider uppercase">
+              Kontak
+            </h4>
+            <ul class="space-y-3 text-slate-400 font-medium">
+              <li class="flex items-center gap-2">
+                <i data-lucide="mail" class="w-4 h-4 text-blue-500"></i>
+                <span>support@teratur.id</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="phone" class="w-4 h-4 text-blue-500"></i>
+                <span>+62 (812) 8888-TERATUR</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="map-pin" class="w-4 h-4 text-blue-500"></i>
+                <span>Jakarta & Palu, Indonesia</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Copyright -->
+        <div
+          class="pt-6 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500 gap-3 text-center md:text-left"
+        >
+          <p>© 2026 TERATUR Platform. All rights reserved.</p>
+          <div class="flex gap-4">
+            <a href="#" class="hover:text-slate-300">Privacy Policy</a>
+            <a href="#" class="hover:text-slate-300">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- AOS Script CDN -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- JavaScript Logic & Simulation -->
+    <script>
+      // Init Lucide Icons
+      lucide.createIcons();
+
+      // Init AOS Animation with subtle duration
+      AOS.init({
+        duration: 500,
+        once: true,
+        easing: "ease-out-cubic",
+        offset: 20,
+      });
+
+      // Mobile Menu Logic & Dynamic Icon Toggle
+      const menuBtn = document.getElementById("menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const menuIcon = document.getElementById("menu-icon");
+      const mobileLinks = document.querySelectorAll(".mobile-link");
+
+      menuBtn.addEventListener("click", () => {
+        const isHidden = mobileMenu.classList.contains("hidden");
+        if (isHidden) {
+          mobileMenu.classList.remove("hidden");
+          mobileMenu.classList.add("flex");
+          menuIcon.setAttribute("data-lucide", "x");
+        } else {
+          mobileMenu.classList.add("hidden");
+          mobileMenu.classList.remove("flex");
+          menuIcon.setAttribute("data-lucide", "menu");
+        }
+        lucide.createIcons();
+      });
+
+      mobileLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+          mobileMenu.classList.remove("flex");
+          menuIcon.setAttribute("data-lucide", "menu");
+          lucide.createIcons();
+        });
+      });
+
+      // Simulation Data
+      let currentStock = { kopi: 1000, susu: 2000, matcha: 500 };
+      const initialStock = { kopi: 1000, susu: 2000, matcha: 500 };
+      let txCount = 0;
+
+      function simulateTransaction(menuName, price, recipe) {
+        let missing = [];
+        if (recipe.kopi && currentStock.kopi < recipe.kopi) missing.push("Biji Kopi");
+        if (recipe.susu && currentStock.susu < recipe.susu) missing.push("Susu UHT");
+        if (recipe.matcha && currentStock.matcha < recipe.matcha) missing.push("Matcha");
+
+        if (missing.length > 0) {
+          logMessage(`⚠️ Transaksi Batal (${menuName}): Stok ${missing.join(", ")} habis!`);
+          alert(`Stok ${missing.join(", ")} tidak mencukupi! Peringatan JIT dipicu.`);
+          return;
+        }
+
+        if (recipe.kopi) currentStock.kopi -= recipe.kopi;
+        if (recipe.susu) currentStock.susu -= recipe.susu;
+        if (recipe.matcha) currentStock.matcha -= recipe.matcha;
+
+        txCount++;
+        updateStockUI();
+
+        logMessage(`✅ [TX #${txCount}] ${menuName} (Rp ${price.toLocaleString('id-ID')}) -> Auto Deduction Sukses!`);
+      }
+
+      function updateStockUI() {
+        document.getElementById("stock-kopi-text").innerText = `${currentStock.kopi}g / 1000g`;
+        document.getElementById("stock-susu-text").innerText = `${currentStock.susu}ml / 2000ml`;
+        document.getElementById("stock-matcha-text").innerText = `${currentStock.matcha}g / 500g`;
+
+        document.getElementById("stock-kopi-bar").style.width = `${(currentStock.kopi / initialStock.kopi) * 100}%`;
+        document.getElementById("stock-susu-bar").style.width = `${(currentStock.susu / initialStock.susu) * 100}%`;
+        document.getElementById("stock-matcha-bar").style.width = `${(currentStock.matcha / initialStock.matcha) * 100}%`;
+
+        document.getElementById("tx-count").innerText = `${txCount} Transaksi`;
+      }
+
+      function resetSimulation() {
+        currentStock = { ...initialStock };
+        txCount = 0;
+        updateStockUI();
+        logMessage(`🔄 Stok demo telah di-reset ke kondisi awal.`);
+      }
+
+      function logMessage(msg) {
+        const logBox = document.getElementById("log-box");
+        const time = new Date().toLocaleTimeString('id-ID');
+        logBox.innerHTML = `> [${time}] ${msg}<br/>` + logBox.innerHTML;
+      }
+    </script>
+  </body>
+</html>

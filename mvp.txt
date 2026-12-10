@@ -1,0 +1,610 @@
+================================================================================
+                    DOKUMEN SPESIFIKASI & PROPOSAL MVP
+                        TERATUR (teratur.id)
+    Sistem Manajemen Terpadu: Smart POS, Precision Inventory Resep HPP, 
+       & AI Business Co-Pilot "Teman Teratur" untuk Bisnis F&B
+================================================================================
+Kategori Dokumen   : Minimum Viable Product (MVP) Specification & Business Case
+Fokus Regional     : Kota Palu, Sulawesi Tengah & Pasar Urban Berkembang
+Target Presentasi  : Stakeholder, Calon Investor, Inkubator Bisnis, & Mitra UMKM
+Fitur Unggulan     : Chat AI Business Assistant ("Teman Teratur")
+Versi Dokumen      : 2.1 (Comprehensive Update - Flagship AI Co-Pilot Integration)
+Tanggal Pembaruan  : November 2026
+================================================================================
+
+
+--------------------------------------------------------------------------------
+DAFTAR ISI
+--------------------------------------------------------------------------------
+1. RINGKASAN EKSEKUTIF (EXECUTIVE SUMMARY)
+2. LATAR BELAKANG & VALIDASI MASALAH DI KOTA PALU
+   2.1. Fenomena Pertumbuhan Sektor Kuliner & Gaya Hidup di Kota Palu
+   2.2. Data Statistik Tervalidasi (BPS Kota Palu, Dinas Koperasi UMKM, & BI)
+   2.3. Paradoks Digitalisasi di Kota Palu: "The Missing Link"
+   2.4. 4 Masalah Kritis Pelaku Usaha F&B di Lapangan
+3. TUJUAN PENGEMBANGAN APLIKASI (GOALS & OBJECTIVES)
+   3.1. Visi dan Misi Produk
+   3.2. Tujuan Strategis (Goals)
+   3.3. Sasaran Kuantitatif & Dampak Terukur (Objectives)
+4. TARGET PENGGUNA (TARGET AUDIENCE & USER PERSONA)
+   4.1. Segmentasi Pengguna Berdasarkan Skala Usaha
+   4.2. Karakteristik Pasar Sasaran di Kota Palu
+   4.3. Kriteria Early Adopter (Sasaran Validasi Awal)
+   4.4. Profil Persona Pengguna:
+        - Persona 1: Business Owner (Supercharged dengan Chat AI "Teman Teratur")
+        - Persona 2: Manajer Operasional / Barista & Kitchen Head
+        - Persona 3: Kasir Front-Office
+        - Persona 4: Petugas Pembelian & Inventaris Gudang
+5. HIPOTESIS INTI & KERANGKA VALIDASI (CORE HYPOTHESES)
+   5.1. Hipotesis Nilai (Value Hypothesis)
+   5.2. Hipotesis Kemudahan Penggunaan & AI Adoption (Usability Hypothesis)
+   5.3. Hipotesis Kesediaan Membayar (Willingness-to-Pay Hypothesis)
+   5.4. Hipotesis Pertumbuhan & Viralitas (Growth Hypothesis)
+   5.5. Kerangka Pengujian & Kriteria Validasi (Pass/Fail Threshold)
+6. DEFINISI PRODUK & VALUE PROPOSITION (USP)
+   6.1. Konsep Inti Aplikasi TERATUR: Sinergi Kasir, Stok Presisi, & AI Co-Pilot
+   6.2. Value Proposition Canvas
+   6.3. Analisis Kompetitif: TERATUR vs POS Tradisional vs ERP Korporat
+7. RUANG LINGKUP FITUR MVP (MINIMUM VIABLE PRODUCT SCOPE)
+   7.1. Prioritisasi Fitur (Metode MoSCoW)
+   7.2. Rincian Modul Inti MVP (Must-Have Modules)
+        - Modul 1: Katalog Menu & POS Kasir Cepat
+        - Modul 2: Resep HPP & Bill of Materials (BOM)
+        - Modul 3: Auto Stock Deduction Real-Time
+        - Modul 4: Manajemen Persediaan & Waste Tracker
+        - Modul 5: Laporan Finansial & Shift Reconciliation
+        - Modul 6 (FITUR UNGGULAN): Chat AI "Teman Teratur" (AI Co-Pilot)
+   7.3. Roadmap Fitur Lanjutan (Should-Have): Smart OCR Receipt Scanner
+8. STATUS SAAT INI: FITUR YANG SUDAH RILIS (CURRENT RELEASED FEATURES)
+   8.1. Ikhtisar Status Platform Web (Versi 0.9 - Pre-Launch Ready)
+   8.2. Modul & Komponen yang Sudah Berfungsi Aktif di Repositori
+9. TARGET RILIS MVP & ROADMAP PENGEMBANGAN (RELEASE TIMELINE & MILESTONES)
+   9.1. Garis Waktu Rilis Bertahap (Q4 2026 - Q2 2027)
+   9.2. Rincian Milestone Fase Peluncuran (Closed Beta, Open Launch, Skalasi)
+10. USER FLOW & ARSITEKTUR SOLUSI TEKNOLOGI
+   10.1. Alur Operasional Harian Toko & Interaksi AI Co-Pilot
+   10.2. Arsitektur Chat AI "Teman Teratur" (Context-Aware RAG Engine)
+   10.3. Tech Stack & Keandalan Performa Aplikasi
+11. METRIK KEBERHASILAN (KEY PERFORMANCE INDICATORS / KPI)
+   11.1. Metrik Dampak bagi Mitra UMKM F&B
+   11.2. Metrik Kinerja Produk SaaS & AI Engagement
+12. RENCANA GO-TO-MARKET (GTM) DI KOTA PALU
+   12.1. Fase Pilot Testing 15 Merchant Lokal
+   12.2. Kolaborasi Komunitas & Institusi Daerah
+   12.3. Model Monetisasi & Strategi Harga Ramah Daerah
+13. DAFTAR SUMBER REFERENSI & DATA TERVALIDASI
+
+
+================================================================================
+1. RINGKASAN EKSEKUTIF (EXECUTIVE SUMMARY)
+================================================================================
+Nama Aplikasi : TERATUR (teratur.id)
+Slogan        : "Kelola Bisnis & Stok Kasir Lebih Teratur!"
+Fitur Unggulan: Chat AI Co-Pilot Bisnis: "Teman Teratur"
+Model Bisnis  : B2B Software-as-a-Service (SaaS) Freemium / Berlangganan Terjangkau
+
+Elevator Pitch:
+TERATUR adalah aplikasi kasir pintar (POS) dan ekosistem manajemen operasional 
+terpadu berbasis web yang dirancang khusus untuk industri Food & Beverage (F&B), 
+kedai kopi, dan restoran di kota berkembang. 
+
+Keunggulan radikal TERATUR dibangun di atas DUA PILAR UTAMA:
+1. Auto Stock Deduction per Gram/Ml: Pemotongan bahan baku mentah penyusun resep 
+   secara real-time detik demi detik saat pembayaran kasir berhasil, menuntaskan 
+   masalah kebocoran bahan baku, food waste, dan distorsi HPP.
+2. Fitur Unggulan MVP: Chat AI "Teman Teratur": Asisten bisnis cerdas interaktif 
+   yang bertindak layaknya "Manajer Bisnis Pribadi" bagi pemilik kafe. Pemilik 
+   usaha tidak perlu lagi membuka dashboard tabel akuntansi yang rumit; cukup 
+   bercakap-cakap dengan bahasa natural sehari-hari, "Teman Teratur" menyajikan 
+   laporan laba rugi instan, status stok kritis, performa menu terlaris, serta 
+   rekomendasi keputusan operasional harian secara akurat dan real-time.
+
+
+================================================================================
+2. LATAR BELAKANG & VALIDASI MASALAH DI KOTA PALU
+================================================================================
+
+2.1. Fenomena Pertumbuhan Sektor Kuliner & Gaya Hidup di Kota Palu
+Kota Palu, ibu kota Provinsi Sulawesi Tengah, sedang mengalami percepatan ekonomi 
+dan pertumbuhan gaya hidup urban pasca-rekonstruksi bencana serta ditetapkannya 
+Ibu Kota Nusantara (IKN) di Selat Makassar, di mana Kota Palu memegang peranan 
+strategis sebagai koridor logistik dan jasa.
+
+Salah satu geliat paling nyata di Kota Palu adalah menjamurnya budaya "nongkrong", 
+kedai kopi, dan industri kuliner kreatif. Kawasan-kawasan utama seperti Jl. Sam 
+Ratulangi, Jl. Ki Hajar Dewantara, Jl. Juanda, Jl. Raden Saleh, hingga sepanjang 
+pesisir Teluk Palu dipadati oleh ratusan kedai kopi modern, warung kopi komunitas, 
+kafe artisan, dan gerai makanan kekinian. Sektor kuliner menjadi pilihan usaha 
+terbesar bagi para pengusaha muda dan UMKM lokal di Palu.
+
+2.2. Data Statistik Tervalidasi (BPS Kota Palu, Dinas UMKM, & Bank Indonesia)
+Berdasarkan data resmi pemerintah daerah dan instansi statistik terkait:
+
+1. Dominasi Mutlak Sektor Kuliner di Kota Palu:
+   - Total unit UMKM di Kota Palu tercatat sebanyak 44.158 unit usaha.
+   - Sektor kuliner (penyediaan makanan dan minuman, kafe, warkop, dan rumah makan) 
+     merupakan sektor PALING MENDOMINASI dengan total mencapai 13.039 unit usaha 
+     (menyumbang 29,5% dari total keseluruhan UMKM di Kota Palu).
+   - [Sumber: Dinas Koperasi, UMKM, dan Tenaga Kerja Kota Palu / LKBN Antara].
+
+2. Akselerasi Pertumbuhan Ekonomi Sektor Akomodasi & Makan Minum:
+   - Berdasarkan rilis Berita Resmi Statistik (BRS) BPS Kota Palu, lapangan usaha 
+     "Penyediaan Akomodasi dan Makan Minum" konsisten tumbuh positif sebesar 
+     4,70% (yoy) dan melompat di atas 10% (yoy) pada rilis triwulanan, menjadi salah 
+     satu dari 3 sektor dengan pertumbuhan paling ekspansif di Kota Palu.
+   - Melalui analisis Location Quotient (LQ), sektor ini berstatus sebagai 
+     SEKTOR BASIS (LQ > 1), menunjukkan bahwa industri makanan-minuman memiliki 
+     keunggulan komparatif dan daya dorong ekonomi tinggi bagi perputaran uang lokal.
+   - [Sumber: BPS Kota Palu, Publikasi Kota Palu Dalam Angka].
+
+3. Kemajuan Pesat Pembayaran Digital Non-Tunai:
+   - Kantor Perwakilan Bank Indonesia (KPwBI) Sulawesi Tengah secara masif memperluas 
+     akseptasi pembayaran digital lewat inisiatif seperti "Pojok QRIS Lapangan 
+     Vatulemo" dan festival kuliner daerah.
+   - Pertumbuhan transaksi QRIS di Kota Palu tumbuh pesat melampaui rata-rata nasional, 
+     menandakan para pelaku kafe dan pelanggan di Palu sudah sangat terbiasa dengan 
+     transaksi non-tunai di meja kasir.
+   - [Sumber: Kantor Perwakilan Bank Indonesia Sulawesi Tengah].
+
+2.3. Paradoks Digitalisasi di Kota Palu: "The Missing Link"
+Meskipun pelaku usaha kuliner di Palu telah mengadopsi QRIS dan kasir digital 
+di bagian depan (front-office), terjadi kekosongan sistem yang fatal di bagian 
+pengelolaan operasional belakang (back-office):
+- Di meja kasir transaksi berlangsung serba digital, namun pencatatan stok bahan baku 
+  masih menggunakan buku catatan manual atau spreadsheet Excel yang jarang diupdate.
+- Pemilik usaha sering melihat kafe ramai dan omzet penjualan tampak besar, namun 
+  pada akhir bulan kas bisnis tidak bertambah secara signifikan (cash-poor), 
+  tanpa ada data yang jelas ke mana larinya margin keuntungan tersebut.
+- Dashboard POS konvensional terlalu rumit untuk dibaca oleh pemilik kafe yang sibuk 
+  dan sering berada di luar outlet. Pemilik tidak memiliki asisten analis yang mampu 
+  meringkas situasi operasional dalam bahasa yang sederhana dan actionable.
+
+2.4. 4 Masalah Kritis Pelaku Usaha F&B di Lapangan
+1. Kerentanan Rantai Pasok Lokal & Fluktuasi Harga Bahan Mentah:
+   Ketergantungan pasokan bahan baku dari luar daerah (Surabaya, Makassar) 
+   dan fluktuasi harga pangan lokal (susu, kopi, telur, gula, mentega) membuat 
+   perhitungan HPP cepat meleset bila tidak dimonitor secara real-time.
+2. Kebocoran Stok & Tidak Terdeteksinya Food Waste (Shrinkage):
+   Bahan baku yang tumpah, basi, atau terpakai tanpa catatan membuat pemilik rugi 
+   antara 8% hingga 15% dari omzet bulanan tanpa diketahui sumbernya.
+3. Beban Mental Rekonsiliasi Akhir Hari (Stock Opname Manual):
+   Staf dan pemilik menghabiskan 1 - 2 jam setiap malam menghitung fisik sisa barang 
+   dan mencocokkan bon struk penjualan secara manual.
+4. "Data Blindness" (Kebutaan terhadap Data Bisnis Sendiri):
+   Pemilik tidak tahu menu apa yang paling menghasilkan laba bersih, bahan apa 
+   yang akan segera kedaluwarsa, atau jam berapa operasional mengalami perlambatan, 
+   karena tidak memiliki staf analis data bisnis.
+
+
+================================================================================
+3. TUJUAN PENGEMBANGAN APLIKASI (GOALS & OBJECTIVES)
+================================================================================
+
+3.1. Visi dan Misi Produk
+- Visi: Menjadi sistem operasi dan asisten kecerdasan bisnis (AI Co-Pilot) standar 
+  terdepan bagi 10.000+ bisnis kuliner dan UMKM di seluruh kota berkembang Indonesia.
+- Misi: Mendemokratisasi efisiensi manajemen persediaan tingkat korporat dan 
+  analitik berbasis kecerdasan buatan (AI) ke dalam aplikasi web yang ringan, 
+  mudah dipahami, dan ramah kantong bagi pengusaha lokal.
+
+3.2. Tujuan Strategis (Goals)
+1. Menghilangkan titik buta kebocoran stok dengan mengotomatisasi pemotongan 
+   bahan baku per gram langsung dari meja kasir.
+2. Menyederhanakan analisis bisnis melalui Chat AI "Teman Teratur" agar pemilik 
+   usaha dapat mengambil keputusan berbasis data tanpa keahlian akuntansi.
+3. Membangun fondasi operasional yang kokoh bagi kafe dan resto lokal untuk 
+   memperluas cabang dengan standarisasi resep dan kendali HPP yang konsisten.
+
+3.3. Sasaran Kuantitatif & Dampak Terukur (Objectives)
+- Menurunkan angka penyusutan/kehilangan bahan baku (stock shrinkage) sebesar minimal 50% 
+  pada 30 hari pertama implementasi.
+- Menghemat waktu pelaporan harian dari 60 menit menjadi di bawah 3 menit berkat 
+  rangkuman interaktif Chat AI "Teman Teratur".
+- Mencegah insiden kehabisan bahan baku (stockout) pada jam ramai sebesar 80%.
+
+
+================================================================================
+4. TARGET PENGGUNA (TARGET AUDIENCE & USER PERSONA)
+================================================================================
+
+4.1. Segmentasi Pengguna Berdasarkan Skala Usaha
+1. Tier Mikro (Booth Minuman & Stand Makanan Kontainer):
+   Fokus pada kecepatan transaksi kasir, deteksi cepat sisa cup/sirup, dan laporan 
+   ringkas via Chat AI di smartphone.
+2. Tier Kecil-Menengah (Coffee Shop Artisan, Warkop Modern, Resto Keluarga):
+   Fokus pada pengendalian resep gramatur kopi/makanan, multi-shift barista, 
+   konsultasi margin menu via "Teman Teratur", dan pelacakan waste tumpah/rusak.
+
+4.2. Karakteristik Pasar Sasaran di Kota Palu
+- Lokasi konsentrasi: Palu Barat (pusat kuliner legendaris), Palu Selatan & Timur 
+  (koridor kafe modern Jl. Sam Ratulangi, Juanda, Moh. Hatta), serta Mantikulore.
+- Karakter pengelola: Pengusaha muda milenial/Gen-Z yang tech-savvy, mengandalkan 
+  smartphone, menyukai antarmuka bersih dan interaktif (AI-driven).
+
+4.3. Kriteria Early Adopter (Sasaran Validasi Awal)
+- Kedai kopi atau resto mandiri dengan volume 40 - 200 transaksi per hari.
+- Menggunakan minimal 10 bahan baku aktif yang memiliki masa simpan terbatas.
+- Pemilik usaha sering mobile dan membutuhkan laporan instan tanpa harus menelepon kasir.
+
+4.4. Profil Persona Pengguna
+
+1. Persona 1: Business Owner (Supercharged dengan Chat AI "Teman Teratur")
+   - Nama Representatif: Julian (30 tahun), Pemilik Kedai Kopi Modern di Palu.
+   - Perilaku: Mobilitas tinggi, mengelola operasional dari jarak jauh lewat HP.
+   - Pains: Cemas bahan baku dicuri/bocor; pusing membaca tabel spreadsheet laporan.
+   - Goals: Cukup membuka fitur Chat AI "Teman Teratur" di ponselnya, menanyakan: 
+     "Berapa laba kotor hari ini?", "Apakah stok susu aman untuk malam Minggu?", 
+     dan mendapatkan ringkasan seketika dalam format bahasa manusia yang jelas.
+
+2. Persona 2: Manajer Operasional / Barista & Kitchen Head
+   - Kebutuhan: Standarisasi takaran gramatur resep dan form pelaporan bahan tumpah (waste) 
+     yang cepat tanpa takut disalahkan atau dicurigai oleh pemilik.
+
+3. Persona 3: Kasir Front-Office
+   - Kebutuhan: Tampilan POS sentuh yang intuitif, pencarian menu cepat, tombol kembalian 
+     otomatis, dan rekonsiliasi kas shift yang akurat tanpa selisih.
+
+4. Persona 4: Petugas Pembelian & Inventaris Gudang
+   - Kebutuhan: Peringatan stok kritis sebelum barang habis dan riwayat mutasi masuk-keluar.
+
+
+================================================================================
+5. HIPOTESIS INTI & KERANGKA VALIDASI (CORE HYPOTHESES)
+================================================================================
+
+5.1. Hipotesis Nilai (Value Hypothesis)
+"Pemilik bisnis F&B di Kota Palu akan merasakan nilai efisiensi dan ketenangan pikiran 
+yang signifikan karena TERATUR menghentikan kebocoran stok melalui auto stock deduction, 
+sementara Chat AI 'Teman Teratur' menghemat waktu analisis bisnis dari hitungan jam 
+menjadi hitungan detik."
+
+5.2. Hipotesis Kemudahan Penggunaan & AI Adoption (Usability Hypothesis)
+"Pemilik kafe dan staf kasir di Kota Palu dapat mengoperasikan POS dan berkonsultasi 
+dengan Chat AI 'Teman Teratur' tanpa pelatihan teknis khusus dalam waktu kurang dari 
+15 menit onboarding pertama kali."
+
+5.3. Hipotesis Kesediaan Membayar (Willingness-to-Pay Hypothesis)
+"Pelaku usaha F&B bersedia membayar biaya langganan SaaS Rp 49.000 - Rp 99.000/bulan 
+karena nominal tersebut terbukti menyelamatkan modal bahan baku yang hilang senilai 
+Rp 500.000 - Rp 2.000.000/bulan dan menggantikan peran staf asisten admin."
+
+5.4. Kerangka Pengujian & Kriteria Validasi (Pass/Fail Threshold)
++------------------------+-----------------------------+-------------------+---------------+
+| Hipotesis              | Metrik Utama Pengujian      | Target Lolos (Pass| Status        |
++------------------------+-----------------------------+-------------------+---------------+
+| Value: Stok Presisi    | Penurunan Stock Shrinkage   | Penurunan > 50%   | Diuji di Beta |
+| Usability: Kasir       | Kecepatan Transaksi Checkout| < 10 Detik/Order  | Valid di Lab  |
+| Fitur Unggulan: Chat AI| Frekuensi Query AI Owner    | >= 3x Chat / Hari | Target Beta   |
+| AI Insight Usability   | Ketepatan Jawaban Finansial | > 95% Sesuai Data | Target Beta   |
+| Willingness-to-Pay     | Konversi Trial ke Berbayar  | >= 30% Merchant   | Fase Komersil |
++------------------------+-----------------------------+-------------------+---------------+
+
+
+================================================================================
+6. DEFINISI PRODUK & VALUE PROPOSITION (USP)
+================================================================================
+
+6.1. Konsep Inti Aplikasi TERATUR: Sinergi Kasir, Stok Presisi, & AI Co-Pilot
+TERATUR mendefinisikan ulang sistem POS F&B dengan menggabungkan tiga pilar sinergis:
+1. Smart POS Kasir: Cepat, responsif, ramah layar sentuh HP/tablet/laptop.
+2. Precision Inventory & Resep HPP: Pemotongan bahan baku mentah per gram secara instan.
+3. Teman Teratur (AI Business Co-Pilot): Asisten cerdas yang membaca data kasir dan 
+   stok secara real-time, menerjemahkan data mentah menjadi rekomendasi taktis.
+
+6.2. Value Proposition Canvas
+- Pains yang Dieliminasi:
+  * Mengakhiri kebiasaan membuka puluhan tab laporan yang rumit dan membingungkan.
+  * Mencegah rasa cemas pemilik akan kebocoran stok kopi/susu dan manipulasi uang kas.
+  * Menghilangkan risiko kehabisan bahan baku di tengah keramaian pengunjung.
+- Gains yang Diciptakan:
+  * Kejelasan laba kotor detik demi detik (Real-Time Gross Profit Visibility).
+  * Interaksi bisnis instan melalui chat: cukup bertanya via ponsel, semua jawaban tersedia.
+  * Kepastian takaran resep yang konsisten di semua shift barista.
+
+6.3. Analisis Kompetitif: TERATUR vs POS Standar vs ERP Korporat
++-----------------------+-------------------+--------------------+--------------------+
+| Fitur / Parameter     | TERATUR (teratur) | POS Standar Umum   | ERP Restoran Besar |
++-----------------------+-------------------+--------------------+--------------------+
+| AI Business Assistant | Ada: Teman Teratur| Tidak Ada (Pasif)  | Tidak Ada / Add-on |
+| Interaksi Laporan Chat| Percakapan Alami  | Harus Filter Tabel | Butuh Konsultan BI |
+| Auto Stock per Gram   | Bawaan Inti (Ya)  | Terbatas / Add-on  | Ada                |
+| Kalkulasi HPP Resep   | Otomatis Dinamis  | Statis / Manual    | Otomatis Kompleks  |
+| Pencatatan Waste/Loss | Terintegrasi Cepat| Tidak Tersedia     | Ada, Rumit         |
+| Harga Langganan       | Rp 49rb - 99rb/bln| Rp 150rb - 300rb   | Rp 1jt - 5jt/bln   |
+| Hardware Requirement  | Bebas (Browser HP)| Wajib Tablet Tertu| Wajib POS Khusus   |
+| Adaptasi Rantai Lokal | Fokus Lokal Palu  | Sentral Nasional   | Multinasional      |
++-----------------------+-------------------+--------------------+--------------------+
+
+
+================================================================================
+7. RUANG LINGKUP FITUR MVP (MINIMUM VIABLE PRODUCT SCOPE)
+================================================================================
+
+7.1. Prioritisasi Fitur (Metode MoSCoW)
+
+- MUST-HAVE (Wajib Ada di Rilis MVP):
+  1. FITUR UNGGULAN: Chat AI "Teman Teratur" (Asisten Bisnis Interaktif Bahasa 
+     Natural untuk Analisis Laporan, Penjualan, Profit, dan Monitoring Stok).
+  2. Master Data Bahan Baku, Produk Menu, dan Resep Komposisi (Bill of Materials).
+  3. POS Kasir Cepat dengan Multi-Pembayaran (Tunai & QRIS).
+  4. Pemotongan Stok Otomatis Real-Time (Auto Stock Deduction per gram/ml).
+  5. Manajemen Persediaan, Saldo Minimum, & Form Pencatatan Waste/Spillage.
+  6. Rekonsiliasi Kas Shift Kasir & Laporan Transaksi Penjualan Harian.
+  7. Laporan Laba Kotor & Riwayat Mutasi Stok Real-Time.
+  8. Hak Akses Terpisah Berbasis Peran (Owner vs Kasir).
+
+- SHOULD-HAVE (Fase MVP Lanjutan):
+  * Smart OCR Receipt Scanner pada "Teman Teratur": Fitur foto/upload struk 
+    belanjaan fisik dari pasar/supplier dengan ekstraksi otomatis nama barang, 
+    qty, harga, dan input langsung ke mutasi stok persediaan.
+  * Pengingat Stok Rendah Otomatis (Low Stock Push Notification / WhatsApp Alert).
+  * Integrasi Cetak Struk Bluetooth Thermal 58mm/80mm.
+  * Manajemen Multi-Gudang / Multi-Outlet lokal.
+
+- COULD-HAVE (Fase Skalasi):
+  * Voice Command interaktif untuk "Teman Teratur".
+  * Prediksi Pembelian Cerdas (JIT Predictive Stock) berbasis tren cuaca & kalender libur.
+
+- WON'T-HAVE (Di Luar Cakupan MVP):
+  * Penggajian terintegrasi payroll BPJS Ketenagakerjaan.
+  * Modul pembukuan akuntansi pajak ganda korporasi.
+
+7.2. Rincian Modul Inti MVP (Must-Have Modules)
+
+- Modul 1: Katalog Menu & POS Kasir:
+  Antarmuka kasir cepat berbasis visual grid kartu menu, filter kategori, keranjang 
+  pesanan instan, kalkulator uang kembalian tunai, dan mode konfirmasi non-tunai QRIS.
+
+- Modul 2: Resep HPP & Bill of Materials (BOM):
+  Penyusunan komponen bahan per menu dalam satuan gram/ml, konversi otomatis dari 
+  satuan beli (contoh: 1 kg kopi = 1.000 gram) ke satuan pakai (18 gram espresso), 
+  dan kalkulasi HPP dinamis berdasarkan rata-rata harga beli bahan mentah.
+
+- Modul 3: Auto Stock Deduction Real-Time:
+  Engine pemotongan stok otomatis di database saat transaksi pembayaran kasir sukses. 
+  Menjamin saldo stok bahan selalu akurat detik demi detik.
+
+- Modul 4: Manajemen Persediaan & Waste Tracker:
+  Pencatatan mutasi saldo bahan baku masuk, penyesuaian opname berkala, serta formulir 
+  pencatatan bahan rusak/tumpah (waste) disertai alasan dan kalkulasi nominal kerugian.
+
+- Modul 5: Laporan Finansial & Shift Reconciliation:
+  Ringkasan total omzet kotor, beban modal HPP, estimasi laba kotor, rekap metode bayar, 
+  dan formulir buka-tutup shift kasir untuk mencegah selisih uang laci kas.
+
+- Modul 6 (FITUR UNGGULAN): Chat AI "Teman Teratur" (AI Business Co-Pilot):
+  Antarmuka percakapan interaktif berbasis Large Language Model (LLM) yang terhubung 
+  langsung dengan data transaksi dan inventaris toko secara aman (Context-Aware).
+  Kapabilitas Utama di MVP:
+  1. Tanya Jawab Performa Toko:
+     - "Berapa omzet dan keuntungan bersih toko hari ini?"
+     - "Tampilkan 5 menu kopi paling laris dalam minggu ini."
+     - "Bagaimana perbandingan penjualan hari ini dengan hari kemarin?"
+  2. Deteksi & Peringatan Bahan Baku Menipis:
+     - "Bahan baku apa saja yang stoknya sudah di bawah batas minimum?"
+     - "Apakah persediaan susu dan sirup aren cukup untuk operasional akhir pekan?"
+  3. Konsultasi HPP & Simulasi Harga:
+     - "Berapa modal HPP Kopi Susu Gula Aren saat ini?"
+     - "Kalau harga biji kopi naik Rp 10.000/kg, berapa rekomendasi harga jual baru 
+       agar margin keuntungan tetap 60%?"
+  4. Rekomendasi Keputusan Harian:
+     - Saran aksi praktis untuk mengurangi food waste dan memaksimalkan penjualan di jam sepi.
+
+7.3. Roadmap Fitur Lanjutan: Smart OCR Receipt Scanner
+Fitur OCR (Optical Character Recognition) yang terdapat pada arsitektur "Teman Teratur" 
+dijadwalkan sebagai rilis fase lanjutan segera setelah modul percakapan inti tervalidasi. 
+Fitur ini akan memungkinkan staf/owner cukup mengunggah foto struk belanja bahan baku 
+dari toko lokal/pasar tradisional, dan AI akan otomatis mengenali item, harga, dan 
+jumlah untuk diinput ke pencatatan pengeluaran dan penambahan stok.
+
+
+================================================================================
+8. STATUS SAAT INI: FITUR YANG SUDAH RILIS (CURRENT RELEASED FEATURES)
+================================================================================
+
+8.1. Ikhtisar Status Platform Web (Versi 0.9 - Pre-Launch Ready)
+Aplikasi TERATUR saat ini telah melalui tahap perancangan arsitektur dan pengembangan 
+antarmuka web frontend fungsional (Production Ready Web Platform). Repositori proyek 
+telah memiliki pondasi kuat dengan modul-modul yang sudah dapat diakses dan diuji:
+
+8.2. Modul & Komponen yang Sudah Berfungsi Aktif di Repositori:
+
+1. Modul Fitur Unggulan: Chat AI "Teman Teratur" (`/dashboard/chat-ai`):
+   - Halaman antarmuka percakapan interaktif lengkap (`ChatAI Component`).
+   - Riwayat sesi percakapan (Chat Session History & Persistence).
+   - Hook integrasi API AI terpusat (`useAi.ts`) dengan mutasi pesan dan konteks waktu.
+   - Pilihan saran pertanyaan cepat (Quick Prompt Chips) terkait laba, stok, dan menu.
+   - Fondasi UI untuk lampiran dokumen dan pratinjau struk (Persiapan Fase OCR Lanjutan).
+
+2. Landing Page Interaktif & Simulasi POS (Live):
+   - Landing Page responsif lengkap dengan Hero Section, Fitur Unggulan, Workflow, 
+     dan Kalkulator Paket Harga (Pricing).
+   - "POS Simulation Component" (PosSimulation.tsx): Simulator kasir interaktif langsung 
+     di halaman utama yang mendemonstrasikan bagaimana menu kopi terjual dan stok 
+     biji kopi serta susu berkurang secara live di depan calon pengguna.
+
+3. Modul Master Data (Lengkap & Terstruktur):
+   - Master Bahan Baku (`/dashboard/master-data/bahan-baku`): Tabel pengelolaan 
+     bahan mentah, penetapan satuan (gram, ml, pcs), dan harga beli.
+   - Master Produk (`/dashboard/master-data/produk`): Katalog produk menu jualan.
+   - Master Inventory (`/dashboard/master-data/inventory`): Pemantauan saldo stok fisik.
+   - Master Suppliers (`/dashboard/master-data/suppliers`): Pencatatan data pemasok bahan.
+   - Master Warehouses (`/dashboard/master-data/warehouses`): Manajemen lokasi gudang/outlet.
+
+4. Modul Manajemen Persediaan & Pengeluaran Operasional:
+   - Manajemen Persediaan (`/dashboard/persediaan`): Halaman mutasi stok terpusat.
+   - Pengeluaran Operasional (`/dashboard/pengeluaran`): Pencatatan biaya operasional 
+     harian (listrik, es batu tambahan, operasional kas kecil).
+
+5. Modul Laporan (Reporting Engine):
+   - Laporan Transaksi (`/dashboard/laporan-transaksi`): Rekapitulasi transaksi kasir.
+   - Laporan Stok (`/dashboard/laporan-stok`): Riwayat keluar-masuk pergerakan barang.
+
+6. Modul Karyawan & Autentikasi Pengguna:
+   - Manajemen Karyawan (`/dashboard/karyawan`): Penambahan akun staf dan penetapan role.
+   - Autentikasi Pengguna (`/auth/login` & `/auth/register`): Sistem formulir otentikasi.
+   - Profil Usaha (`/dashboard/profile`): Pengaturan profil toko dan kontak bisnis.
+   - Manajemen Billing (`/dashboard/billing`): Halaman manajemen paket berlangganan.
+
+
+================================================================================
+9. TARGET RILIS MVP & ROADMAP PENGEMBANGAN (RELEASE TIMELINE & MILESTONES)
+================================================================================
+
+9.1. Garis Waktu Rilis Bertahap (Q4 2026 - Q2 2027)
+
++-----------------------+-----------------------------+------------------------------------+
+| Fase Pengembangan     | Target Waktu Pelaksanaan    | Sasaran Utama & Deliverables       |
++-----------------------+-----------------------------+------------------------------------+
+| FASE 1: STATUS SAAT INI| November 2026               | Web Platform v0.9 & Chat AI UI     |
+| FASE 2: CLOSED BETA   | Desember 2026 - Januari 2027| Uji Coba 15 Merchant di Kota Palu  |
+|                       |                             | (POS + Auto Stock + Teman Teratur) |
+| FASE 3: OPEN LAUNCH   | Februari - Maret 2027       | Rilis Publik v1.0 & Monetisasi     |
+| FASE 4: REGIONAL SCALE| April - Juni 2027           | Rilis Fitur OCR Struk & Skalasi    |
++-----------------------+-----------------------------+------------------------------------+
+
+9.2. Rincian Milestone Fase Peluncuran:
+
+1. Fase 1: Finalisasi Platform & Integrasi AI Context (November 2026 - Status Sekarang)
+   - Integrasi penuh data real-time toko ke dalam prompt context "Teman Teratur".
+   - Stress-test kalkulasi auto deduction pemotongan stok bahan baku per gram.
+   - Penyusunan panduan onboarding dan materi pitching investor.
+
+2. Fase 2: Target Rilis Closed Beta Kota Palu (Desember 2026 - Januari 2027)
+   - Onboarding 10 - 15 merchant percontohan di area Jl. Sam Ratulangi, Ki Hajar 
+     Dewantara, dan Vatulemo Kota Palu.
+   - Operasional harian kasir terhubung pemotongan stok bahan fisik di bar.
+   - Uji coba pemilik kafe berkonsultasi setiap hari menggunakan "Teman Teratur".
+   - Pengukuran akurasi rekomendasi AI dan responsivitas percakapan.
+
+3. Fase 3: Target Rilis Publik Komersial v1.0 (Februari - Maret 2027)
+   - Peluncuran resmi (Public Launch) aplikasi TERATUR untuk seluruh UMKM F&B Palu.
+   - Aktivasi modul pembayaran langganan (Payment Gateway otomatis).
+   - Integrasi penuh printer thermal Bluetooth portabel.
+   - Kampanye publikasi bersama komunitas UMKM & asosiasi kopi daerah.
+
+4. Fase 4: Fitur Lanjutan OCR & Skalasi Regional (April - Juni 2027)
+   - Peluncuran modul Smart OCR Receipt Scanner pada "Teman Teratur".
+   - Perluasan jangkauan merchant ke kabupaten penyangga (Sigi, Donggala, Parigi Moutong).
+
+
+================================================================================
+10. USER FLOW & ARSITEKTUR SOLUSI TEKNOLOGI
+================================================================================
+
+10.1. Alur Operasional Harian Toko & Interaksi AI Co-Pilot
+
+[Setup Awal]
+Owner input bahan baku (biji kopi, susu, gula) -> Buat menu & takaran resep gramatur.
+
+[Pagi: Buka Toko]
+Kasir buka shift -> Input modal kas awal di laci kasir.
+Owner membuka "Teman Teratur" di ponsel -> Menerima morning briefing otomatis: 
+"Selamat pagi! Hari ini ada 2 bahan di bawah batas minimum: Susu UHT (sisa 3 liter). 
+Disarankan restock sebelum jam 16:00."
+
+[Siang - Malam: Jam Operasional Sibuk]
+Kasir memproses pesanan -> Pelanggan bayar via QRIS / Tunai.
+Sistem seketika memotong stok bahan baku di background secara instan.
+Bila ada susu tumpah/rusak, staf mencatat di menu Waste Tracker.
+
+[Sore: Monitoring Fleksibel via Chat AI]
+Owner di luar kota bertanya ke "Teman Teratur":
+"Berapa cup Kopi Susu terjual sampai jam 5 sore ini?"
+Teman Teratur membalas: "Tercatat 84 cup Kopi Susu Aren telah terjual dengan total 
+omzet Rp 1.512.000 dan estimasi laba kotor Rp 982.000."
+
+[Malam: Tutup Shift & Rekonsiliasi]
+Kasir input total uang fisik di laci -> Sistem memvalidasi selisih kas.
+Owner menerima ringkasan penutupan toko harian lengkap dari "Teman Teratur".
+
+10.2. Arsitektur Chat AI "Teman Teratur" (Context-Aware Engine)
+- Context Injection Layer: Mengambil ringkasan data penjualan harian, histori mutasi 
+  stok, dan log pengeluaran merchant secara aman dan terisolasi per tenant.
+- LLM Processing Engine: Menerjemahkan pertanyaan bahasa natural owner menjadi query 
+  analitik, memformat respon dalam bahasa Indonesia yang ramah, ringkas, dan actionable.
+- Data Privacy & Security Guardrails: Data keuangan dan resep antar-merchant dienkripsi 
+  dan diisolasi total, memastikan kerahasiaan bisnis masing-masing mitra.
+
+10.3. Tech Stack & Keandalan Performa
+- Core Framework: React 19 dengan TypeScript ketat untuk stabilitas maksimal.
+- Build Engine: Vite untuk pemuatan cepat di bawah 1,5 detik.
+- State Management: Zustand untuk performa kasir tanpa hambatan (zero latency).
+- Data Fetching: TanStack React Query v5 untuk caching cerdas dan sinkronisasi data cloud.
+- Tabel & Analisis: TanStack Table v8 untuk sorting dan filtrasi ribuan transaksi instan.
+- Desain & Tampilan: Tailwind CSS v4 & Ant Design kustom, berbobot ultra-ringan di HP.
+
+
+================================================================================
+11. METRIK KEBERHASILAN (KEY PERFORMANCE INDICATORS / KPI)
+================================================================================
+
+11.1. Metrik Dampak bagi Mitra UMKM F&B
+- Penurunan Angka Kehilangan Bahan (Shrinkage Rate): Turun dari ~12% menjadi < 2%.
+- Waktu Pengambilan Keputusan Bisnis: Terpangkas dari 90 menit membaca data menjadi < 2 menit chat.
+- Penurunan Nilai Food Waste: Berkurang minimal 30% dalam 2 bulan pertama.
+- Kepastian Laba Kotor: 100% menu memiliki data HPP dan margin laba yang transparan.
+
+11.2. Metrik Kinerja Produk SaaS & AI Engagement
+- AI Query Adoption Rate: >= 80% pemilik aktif berinteraksi dengan "Teman Teratur" tiap minggu.
+- AI Response Accuracy: Akurasi data finansial yang disajikan AI mencapai > 98%.
+- Onboarding Success Rate: 90% merchant menyelesaikan pengaturan resep dalam 24 jam.
+- Daily Active Users (DAU): Tingkat keaktifan kasir harian mencapai > 85%.
+- Customer Churn Rate: Tingkat pembatalan langganan bulanan di bawah 5%.
+- Net Promoter Score (NPS): Skor kepuasan mitra di atas +50.
+
+
+================================================================================
+12. RENCANA GO-TO-MARKET (GTM) DI KOTA PALU
+================================================================================
+
+12.1. Fase Pilot Testing 15 Merchant Lokal
+- Pendekatan "White-Glove Onboarding": Tim TERATUR mendatangi langsung kafe mitra di Palu 
+  untuk membantu input bahan, menimbang gramatur resep, dan mendemonstrasikan cara 
+  berkonsultasi dengan "Teman Teratur" di ponsel pemilik.
+
+12.2. Kolaborasi Komunitas & Institusi Daerah
+- Kolaborasi HIPMI Palu & Komunitas Barista Kopi Sulteng: Workshop edukasi bertajuk: 
+  "Menghentikan Kebocoran Stok & Kelola Keuangan Kafe Lebih Mudah Bersama AI Co-Pilot".
+- Sinergi bersama program digitalisasi Bank Indonesia KPw Sulteng sebagai kelanjutan 
+  akselerasi ekosistem non-tunai QRIS menuju digitalisasi back-office UMKM.
+
+12.3. Model Monetisasi & Strategi Harga Ramah Daerah
+- Free Trial 14 Hari: Akses penuh semua fitur termasuk "Teman Teratur" tanpa biaya.
+- Paket Starter (UMKM Mikro): Rp 49.000 / bulan (1 Kasir, Resep Terbatas, Chat AI Teman Teratur).
+- Paket Pro (Cafe / Resto Standar): Rp 99.000 / bulan (Kasir Unlimited, Resep Bebas, 
+  Laporan HPP & Waste Lengkap, Analisis Prioritas Teman Teratur).
+- Nilai Manfaat Ekonomis: Dengan biaya Rp 99.000/bulan, mitra rata-rata menyelamatkan 
+  kebocoran bahan baku senilai Rp 800.000 - Rp 2.500.000/bulan plus memiliki asisten bisnis 24/7.
+
+
+================================================================================
+13. DAFTAR SUMBER REFERENSI & DATA TERVALIDASI
+================================================================================
+1. Badan Pusat Statistik (BPS) Kota Palu:
+   - "Kota Palu Dalam Angka (Palu Municipality in Figures)" - Rilis Publikasi Tahunan.
+   - Berita Resmi Statistik (BRS) BPS Kota Palu: Analisis Pertumbuhan Ekonomi Lapangan 
+     Usaha Penyediaan Akomodasi dan Makan Minum (Pertumbuhan tahunan 4,70% yoy, dan lonjakan 
+     triwulanan melampaui 10% yoy).
+   - Tinjauan Pendekatan Location Quotient (LQ) Sektor Basis PDRB Kota Palu.
+
+2. Dinas Koperasi, Usaha Mikro Kecil Menengah, dan Tenaga Kerja Kota Palu:
+   - Data Statistik UMKM Kota Palu: Total 44.158 unit usaha, dengan sektor kuliner 
+     mendominasi sebesar 13.039 unit usaha (29,5%).
+   - Rilis Berita Resmi LKBN ANTARA Biro Sulawesi Tengah: "Dinas UMKM Palu Catat Sektor 
+     Kuliner Mendominasi Jumlah Pelaku Usaha".
+
+3. Kantor Perwakilan Bank Indonesia (KPwBI) Provinsi Sulawesi Tengah:
+   - Laporan Perkembangan Sistem Pembayaran Non-Tunai & Inovasi "Pojok QRIS Lapangan 
+     Vatulemo" Kota Palu.
+   - Rilis Kinerja Transaksi QRIS Sulawesi Tengah dan Program QRIS Jelajah Kuliner Indonesia.
+
+4. Riset & Kajian Manajemen Operasional F&B:
+   - Food and Agriculture Organization (FAO) & UNEP Food Waste Index Report: Kajian 
+     kerugian bahan baku (waste and loss) pada industri hospitality dan retail makanan.
+   - National Restaurant Association (NRA) Standard Food Costing & Inventory Control Model.
+
+================================================================================
+                      AKHIR DARI DOKUMEN SPESIFIKASI MVP
+           TERATUR - Solusi Cerdas Manajemen F&B & Teman Teratur
+================================================================================

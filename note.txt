@@ -1,0 +1,39 @@
+# Daftar Library dan Dependencies - Web Teratur
+
+## 1. Core Framework & Routing
+- react (^19.0.0) & react-dom (^19.0.0): Library utama untuk antarmuka pengguna
+- react-router-dom (^7.1.5): Routing dan navigasi halaman
+
+## 2. UI Komponen, Styling & Ikon
+- antd (^6.4.3): Komponen UI siap pakai dari Ant Design
+- lucide-react (^0.475.0) & lucide (^1.53.0): Paket ikon modern berbasis React
+- @fortawesome/fontawesome-free (^7.3.0): Kumpulan ikon FontAwesome
+- clsx (^2.1.1) & tailwind-merge (^3.0.1): Utility helper penggabungan class CSS/Tailwind kondisional
+- sonner (^2.0.1): Komponen toast / notifikasi
+
+## 3. Animasi
+- framer-motion (^12.4.2): Library animasi interaktif React
+- aos (^2.3.4) & @types/aos: Animasi elemen saat scroll (Animate On Scroll)
+
+## 4. State Management & Data Fetching
+- zustand (^5.0.3): State management global ringan
+- @tanstack/react-query (^5.66.0): Manajemen server-state, caching, dan fetch data
+- axios (^1.7.9): HTTP client untuk API request
+
+## 5. Form & Validasi
+- react-hook-form (^7.54.2): Manajemen form performan tinggi
+- zod (^3.24.2): Validasi skema data dan tipe
+- @hookform/resolvers (^4.1.0): Integrasi Zod dengan React Hook Form
+
+## 6. Tabel & Utilitas
+- @tanstack/react-table (^8.21.2): Headless UI tabel data kompleks (sorting, filtering, pagination)
+- date-fns (^4.1.0): Manipulasi dan formatting tanggal/waktu
+- react-helmet-async (^2.0.5): Manajemen tag <head> dan SEO
+
+---
+
+## 7. Development Tools (devDependencies)
+- vite (^8.0.12) & @vitejs/plugin-react (^6.0.1): Build tool dan development server
+- tailwindcss (^4.3.0) & @tailwindcss/vite (^4.3.0): Framework styling Tailwind CSS v4
+- typescript (~6.0.2) & @types/*: Pengetikan statis TypeScript
+- eslint (^10.3.0) & plugins: Linter kode TypeScript/React

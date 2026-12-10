@@ -1,0 +1,109 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  /* Primary Colors */
+  --color-primary: #00b4d8;
+  --color-secondary: #80c05e;
+
+  /* Background */
+  --color-softbg: #f8fafc;
+  --color-herobg: #9ab1c2;
+  --color-surface: #ffffff;
+
+  /* Text */
+  --color-textdark: #334155;
+  --color-textlight: #64748b;
+  --color-menutext: #71717a;
+
+  /* Existing Brand Colors */
+  --color-brand: #1a7a4a;
+  --color-brand-dark: #145c37;
+  --color-brand-light: #d6f0e3;
+  --color-brand-muted: #f0faf5;
+
+  --color-trust: #1a5fa8;
+  --color-trust-light: #e8f1fb;
+
+  /* Gray Scale */
+  --color-gray-50: #f8f9fa;
+  --color-gray-100: #f1f3f5;
+  --color-gray-200: #e9ecef;
+  --color-gray-300: #dee2e6;
+  --color-gray-500: #6c757d;
+  --color-gray-700: #495057;
+  --color-gray-900: #1a1d23;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Radius */
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    /* Global view scale: makes the entire website view more compact, sleek, and balanced */
+    font-size: 14.5px;
+  }
+
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
+
+  body {
+    @apply font-body bg-surface text-textdark;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display font-semibold;
+  }
+
+  /* Hide scrollbar */
+  ::-webkit-scrollbar {
+    width: 0;
+    background: transparent;
+  }
+
+  /* Remove default marker on <details> */
+  details > summary {
+    list-style: none;
+  }
+
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer utilities {
+  /* Subtle micro-floating animation */
+  @keyframes float-subtle {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+  }
+  .animate-float-subtle {
+    animation: float-subtle 4s ease-in-out infinite;
+  }
+
+  /* Hide scrollbar for clean horizontal scroll on mobile */
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
