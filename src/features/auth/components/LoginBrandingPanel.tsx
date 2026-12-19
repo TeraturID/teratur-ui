@@ -1,67 +1,50 @@
 import React from "react";
-import { Layers, ShieldCheck, Store, TrendingUp } from "lucide-react";
-import { IloveTeraturLogo } from "@/shared/assets";
+import { IloveTeraturBgAuth } from "@/shared/assets";
 
-// ─── Desktop: Left Branding Panel ──────────────────────────────────────────
+const HIGHLIGHTS = [
+  "Catat transaksi lebih cepat",
+  "Pantau stok real-time",
+  "Hitung HPP otomatis",
+  "Laporan keuangan siap",
+  "Kelola banyak outlet",
+];
+
 export const LoginBrandingPanel: React.FC = () => (
-  <div className="relative hidden lg:flex flex-col justify-between bg-slate-900 p-10 overflow-hidden">
-    {/* Grid pattern */}
-    <div className="pointer-events-none absolute inset-0 opacity-[0.04] bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:40px_40px]" />
-    <div className="absolute -top-20 -left-20 w-72 h-72 rounded-full bg-[#84C163]/15 blur-3xl pointer-events-none" />
-    <div className="absolute -bottom-20 -right-20 w-80 h-80 rounded-full bg-[#84C163]/15 blur-3xl pointer-events-none" />
+  <aside className="flex min-h-dvh flex-col justify-center border-l border-black/10 bg-white px-10 py-10 xl:px-16 xl:py-12">
+    <div className="mx-auto w-full max-w-[596px]">
+      <div className="relative h-[min(58vh,596px)] w-full overflow-hidden bg-[#0a0a0a]">
+        <img
+          src={IloveTeraturBgAuth}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover opacity-25 grayscale"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-black via-black/85 to-black/55" />
+        <div className="relative flex h-full items-center px-8 xl:px-10">
+          <ul className="space-y-1 font-display text-[1.55rem] leading-[1.25] tracking-[-0.03em]">
+            {HIGHLIGHTS.map((line, index) => (
+              <li
+                key={line}
+                className={index === 1 ? "text-white" : "text-white/25"}
+              >
+                {line}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
 
-    {/* Logo */}
-    <div className="relative flex items-center gap-2.5">
-      <img
-        src={IloveTeraturLogo}
-        alt="Teratur logo"
-        className="h-9 w-9 object-contain"
-      />
-      <span className="text-2xl font-extrabold text-white tracking-tight">
-        Teratur.<span className="text-[#84C163]">ID</span>
-      </span>
-    </div>
-
-    {/* Copy */}
-    <div className="relative space-y-6">
-      <h2 className="text-3xl font-bold text-white leading-tight tracking-tight">
-        Selamat Datang
-        <br />
-        <span className="text-[#84C163]">Selamat Bekerja</span>
-      </h2>
-      <p className="text-slate-400 text-sm leading-relaxed max-w-xs">
-        Masuk ke dashboard TERATUR Anda untuk memantau performa penjualan, stok
-        bahan baku, dan analisis bisnis real-time.
-      </p>
-      <div className="space-y-3">
-        {[
-          {
-            icon: <Layers className="w-4 h-4" />,
-            text: "Pantau Omset Real-time Lintas Cabang",
-          },
-          {
-            icon: <Store className="w-4 h-4" />,
-            text: "Analisis Re-Order Point (ROP) Bahan",
-          },
-          {
-            icon: <TrendingUp className="w-4 h-4" />,
-            text: "Rekomendasi Bisnis Bertenaga AI",
-          },
-        ].map((f, i) => (
-          <div key={i} className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center shrink-0 text-[#84C163]">
-              {f.icon}
-            </div>
-            <span className="text-slate-400 text-sm">{f.text}</span>
-          </div>
-        ))}
+      <div className="mt-8">
+        <h2 className="font-display text-[1.9rem] font-normal leading-[1.1] tracking-[-0.035em] text-[#030303]">
+          Lihat yang bisa dilakukan dengan Teratur.Id
+        </h2>
+        <p className="mt-3 max-w-lg text-[15px] leading-[1.55] text-[#5f5f5f]">
+          Kasir, stok bahan, HPP, dan laporan keuangan dalam satu sistem yang
+          dirancang untuk bisnis kuliner dan ritel Indonesia.
+        </p>
+        <p className="mt-5 text-[12px] leading-[1.5] text-[#767676]">
+          Data bisnis Anda dienkripsi dan tersimpan aman.
+        </p>
       </div>
     </div>
-
-    {/* Footer */}
-    <div className="relative flex items-center gap-2 text-slate-500 text-xs">
-      <ShieldCheck className="w-4 h-4 text-[#84C163]" />
-      Data Anda dienkripsi dan tersimpan aman
-    </div>
-  </div>
+  </aside>
 );

@@ -1,7 +1,6 @@
 import React from "react";
-import { Mail, Phone, User } from "lucide-react";
 import type { RegisterFormState } from "@/features/auth/types";
-import { RegisterTextField } from "./RegisterTextField";
+import { AuthTextField } from "./ui/AuthField";
 
 interface AccountIdentityFieldsProps {
   formData: RegisterFormState;
@@ -14,44 +13,42 @@ export const AccountIdentityFields: React.FC<AccountIdentityFieldsProps> = ({
   setFormData,
   isMobile,
 }) => {
+  const suffix = isMobile ? "mobile" : "desktop";
+
   return (
     <>
-      <RegisterTextField
-        label="Nama Lengkap"
-        placeholder="Nama Anda"
+      <AuthTextField
+        id={`register-name-${suffix}`}
+        label="Nama lengkap"
+        placeholder="Nama lengkap"
+        autoComplete="name"
         value={formData.fullName}
-        onChange={(e) =>
-          setFormData((prev) => ({ ...prev, fullName: e.target.value }))
+        onChange={(event) =>
+          setFormData((prev) => ({ ...prev, fullName: event.target.value }))
         }
-        isMobile={isMobile}
-        icon={User}
-        rightMobileIcon={User}
       />
-
-      <RegisterTextField
-        label={isMobile ? "Alamat Email" : "Email"}
+      <AuthTextField
+        id={`register-email-${suffix}`}
+        label="Email"
         type="email"
-        placeholder="nama@bisnisanda.com"
+        placeholder="Email"
+        autoComplete="email"
         value={formData.email}
-        onChange={(e) =>
-          setFormData((prev) => ({ ...prev, email: e.target.value }))
+        onChange={(event) =>
+          setFormData((prev) => ({ ...prev, email: event.target.value }))
         }
-        isMobile={isMobile}
-        icon={Mail}
-        rightMobileIcon={Mail}
       />
-
-      <RegisterTextField
-        label="Nomor Telepon"
+      <AuthTextField
+        id={`register-phone-${suffix}`}
+        label="Nomor telepon"
         type="tel"
-        placeholder="08123456789"
+        placeholder="Nomor telepon"
+        autoComplete="tel"
+        inputMode="tel"
         value={formData.phone}
-        onChange={(e) =>
-          setFormData((prev) => ({ ...prev, phone: e.target.value }))
+        onChange={(event) =>
+          setFormData((prev) => ({ ...prev, phone: event.target.value }))
         }
-        isMobile={isMobile}
-        icon={Phone}
-        rightMobileIcon={Phone}
       />
     </>
   );

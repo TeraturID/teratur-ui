@@ -1,9 +1,8 @@
 import React from "react";
-import { AlertCircle, Check, Lock } from "lucide-react";
 import type { RegisterFormState } from "@/features/auth/types";
+import { AuthTextField } from "./ui/AuthField";
 import { PasswordStrength } from "./PasswordStrength";
 import { PasswordVisibilityToggle } from "./PasswordVisibilityToggle";
-import { RegisterTextField } from "./RegisterTextField";
 
 interface AccountPasswordFieldsProps {
   formData: RegisterFormState;
@@ -30,74 +29,60 @@ export const AccountPasswordFields: React.FC<AccountPasswordFieldsProps> = ({
   setShowConfirm,
   passwordMatch,
 }) => {
+  const suffix = isMobile ? "mobile" : "desktop";
+  const hasMismatch = Boolean(confirmPassword) && !passwordMatch;
+  const hasMatch = Boolean(confirmPassword) && passwordMatch;
+
   return (
     <>
       <div>
-        <RegisterTextField
+        <AuthTextField
+          id={`register-password-${suffix}`}
           label="Password"
           type={showPassword ? "text" : "password"}
-          placeholder="Buat password (min 8 karakter)"
+          placeholder="Password"
+          autoComplete="new-password"
           value={formData.password}
-          onChange={(e) =>
-            setFormData((prev) => ({ ...prev, password: e.target.value }))
+          onChange={(event) =>
+            setFormData((prev) => ({ ...prev, password: event.target.value }))
           }
-          isMobile={isMobile}
-          icon={Lock}
+          helper="Minimal 8 karakter."
           trailing={
             <PasswordVisibilityToggle
               visible={showPassword}
               onToggle={() => setShowPassword(!showPassword)}
-              isMobile={isMobile}
-              ariaLabel="Toggle password visibility"
+              ariaLabel={
+                showPassword ? "Sembunyikan password" : "Tampilkan password"
+              }
             />
           }
         />
-        <PasswordStrength password={formData.password} isMobile={isMobile} />
+        <PasswordStrength password={formData.password} />
       </div>
 
-      <div>
-        <RegisterTextField
-          label="Konfirmasi Password"
-          type={showConfirm ? "text" : "password"}
-          placeholder="Ulangi password"
-          value={confirmPassword}
-          onChange={(e) => setConfirmPassword(e.target.value)}
-          isMobile={isMobile}
-          icon={Lock}
-          inputClassName={
-            confirmPassword && !passwordMatch
-              ? "!border-red-400 focus:!border-red-400 focus:!ring-red-400/25"
-              : confirmPassword && passwordMatch
-                ? "!border-[#84C163] focus:!border-[#84C163] focus:!ring-[#84C163]/25"
-                : ""
-          }
-          trailing={
-            <PasswordVisibilityToggle
-              visible={showConfirm}
-              onToggle={() => setShowConfirm(!showConfirm)}
-              isMobile={isMobile}
-              ariaLabel="Toggle confirm password visibility"
-            />
-          }
-        />
-        {confirmPassword && (
-          <p
-            className={`mt-1.5 text-[11px] flex items-center gap-1 font-medium ${
-              isMobile ? "pl-2" : ""
-            } ${passwordMatch ? "text-[#84C163]" : "text-red-500"}`}
-          >
-            {passwordMatch ? (
-              <>
-                <Check className="w-3 h-3" /> Password cocok
-              </>
-            ) : (
-              <>
-                <AlertCircle className="w-3 h-3" /> Password tidak cocok
-              </>
-            )}
-          </p>
-        )}
-      </div>
+      <AuthTextField
+        id={`register-confirm-password-${suffix}`}
+        label="Konfirmasi password"
+        type={showConfirm ? "text" : "password"}
+        placeholder="Konfirmasi password"
+        autoComplete="new-password"
+        value={confirmPassword}
+        onChange={(event) => setConfirmPassword(event.target.value)}
+        error={hasMismatch ? "Password tidak cocok." : undefined}
+        helper={hasMatch ? "Password cocok." : undefined}
+        helperTone="success"
+        trailing={
+          <PasswordVisibilityToggle
+            visible={showConfirm}
+            onToggle={() => setShowConfirm(!showConfirm)}
+            ariaLabel={
+              showConfirm
+                ? "Sembunyikan konfirmasi password"
+                : "Tampilkan konfirmasi password"
+            }
+          />
+        }
+      />
     </>
   );
 };

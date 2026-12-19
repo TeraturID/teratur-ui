@@ -1,0 +1,32 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import { IloveTeraturLogo } from "@/shared/assets";
+import { ROUTES } from "@/shared/constants/routes";
+
+interface AuthBrandProps {
+  inverted?: boolean;
+  className?: string;
+}
+
+export const AuthBrand: React.FC<AuthBrandProps> = ({
+  inverted = false,
+  className = "",
+}) => (
+  <Link
+    to={ROUTES.LANDING}
+    aria-label="Teratur.Id Beranda"
+    className={`inline-flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current ${className}`}
+  >
+    <img src={IloveTeraturLogo} alt="" className="h-7 w-7 object-contain" />
+    <span
+      className={`font-display text-[1.08rem] font-semibold leading-none tracking-[-0.04em] ${
+        inverted ? "text-white" : "text-[#030303]"
+      }`}
+    >
+      Teratur
+      <span className={inverted ? "text-[#84c163]" : "text-[#5f9c42]"}>
+        .Id
+      </span>
+    </span>
+  </Link>
+);

@@ -1,10 +1,11 @@
 import React from "react";
-import { Link, NavLink } from "react-router-dom";
-import { ArrowLeft, ShieldCheck } from "lucide-react";
-import { IloveTeraturLogo } from "@/shared/assets";
+import { NavLink } from "react-router-dom";
 import { ROUTES } from "@/shared/constants/routes";
 import type { RegisterFlow } from "@/features/auth/hooks/useRegisterFlow";
+import { AuthBrand } from "./ui/AuthBrand";
+import { AUTH_TEXT_LINK_CLASS } from "./ui/authStyles";
 import { MobileProgressBar } from "./MobileProgressBar";
+import { RegisterLegalNote } from "./RegisterLegalNote";
 import { RegisterStep1Account } from "./RegisterStep1Account";
 import { RegisterStep2Otp } from "./RegisterStep2Otp";
 import { RegisterStep3Business } from "./RegisterStep3Business";
@@ -19,45 +20,25 @@ export const RegisterMobileView: React.FC<RegisterMobileViewProps> = ({
   const { step, goBack, formData, setFormData, otp, setOtp } = flow;
 
   return (
-    <div className="lg:hidden relative min-h-dvh w-full bg-[#F5F7F8] flex flex-col justify-between px-6 pt-6 pb-8 overflow-x-hidden">
-      <div
-        className="pointer-events-none absolute top-0 left-0 right-0 h-64 bg-gradient-to-b from-[#84C163]/25 via-[#84C163]/10 to-transparent"
-        aria-hidden="true"
-      />
-
-      <div className="relative z-10 flex flex-col">
-        <div className="flex items-center justify-between mb-6">
-          {step > 1 ? (
-            <button
-              type="button"
-              onClick={goBack}
-              aria-label="Kembali ke langkah sebelumnya"
-              className="w-11 h-11 rounded-full bg-white shadow-sm border border-slate-100 flex items-center justify-center text-slate-800 hover:bg-slate-50 active:scale-95 transition-all cursor-pointer"
-            >
-              <ArrowLeft className="w-5 h-5" />
-            </button>
-          ) : (
-            <Link
-              to="/"
-              aria-label="Kembali ke beranda"
-              className="w-11 h-11 rounded-full bg-white shadow-sm border border-slate-100 flex items-center justify-center text-slate-800 hover:bg-slate-50 active:scale-95 transition-all"
-            >
-              <ArrowLeft className="w-5 h-5" />
-            </Link>
-          )}
-
-          <Link to="/" className="flex items-center gap-2">
-            <img
-              src={IloveTeraturLogo}
-              alt="Teratur logo"
-              className="h-7 w-7 object-contain"
+    <div className="min-h-dvh bg-white px-6 pb-10 pt-6 lg:hidden">
+      <div className="flex items-center justify-between gap-4">
+        <AuthBrand />
+        {step > 1 && (
+          <button
+            type="button"
+            onClick={goBack}
+            className="inline-flex items-center gap-2 rounded-md py-1 text-[13px] font-medium text-[#5f5f5f] transition-colors duration-200 hover:text-[#030303] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#030303] motion-reduce:transition-none"
+          >
+            <span
+              aria-hidden="true"
+              className="h-[6px] w-[6px] rotate-45 border-b border-l border-current"
             />
-            <span className="text-base font-extrabold text-slate-900 tracking-tight">
-              Teratur.<span className="text-[#84C163]">ID</span>
-            </span>
-          </Link>
-        </div>
+            Kembali
+          </button>
+        )}
+      </div>
 
+      <div className="mx-auto mt-7 w-full max-w-[420px]">
         <MobileProgressBar currentStep={step} />
 
         {step === 1 && (
@@ -78,7 +59,6 @@ export const RegisterMobileView: React.FC<RegisterMobileViewProps> = ({
             isVerifying={flow.isVerifyingOtp}
             isResending={flow.isResendingOtp}
             email={formData.email}
-            variant="mobile"
           />
         )}
         {step === 3 && (
@@ -90,24 +70,17 @@ export const RegisterMobileView: React.FC<RegisterMobileViewProps> = ({
             variant="mobile"
           />
         )}
-      </div>
 
-      <div className="relative z-10 pt-8 text-center space-y-3">
-        {step === 1 && (
-          <p className="text-xs text-slate-600 font-medium">
-            Sudah punya akun?{" "}
-            <NavLink
-              to={ROUTES.AUTH.LOGIN}
-              className="font-bold text-[#558637] hover:text-[#84C163] transition-colors"
-            >
-              Masuk sekarang
-            </NavLink>
-          </p>
-        )}
-
-        <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
-          <ShieldCheck className="w-3.5 h-3.5 text-[#84C163]" />
-          <span>Terenkripsi SSL 256-bit</span>
+        <div className="mt-7">
+          {step === 1 && (
+            <p className="text-center text-[13px] leading-[1.5] text-[#5f5f5f]">
+              Sudah punya akun?{" "}
+              <NavLink to={ROUTES.AUTH.LOGIN} className={AUTH_TEXT_LINK_CLASS}>
+                Masuk
+              </NavLink>
+            </p>
+          )}
+          <RegisterLegalNote className={step === 1 ? "mt-5" : ""} />
         </div>
       </div>
     </div>

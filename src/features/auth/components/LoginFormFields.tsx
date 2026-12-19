@@ -3,7 +3,6 @@ import { LoginEmailField } from "./LoginEmailField";
 import { LoginPasswordField } from "./LoginPasswordField";
 import { LoginRememberRow } from "./LoginRememberRow";
 import { LoginSubmitButton } from "./LoginSubmitButton";
-import { LoginDesktopFooter } from "./LoginDesktopFooter";
 
 export interface LoginFormFieldsProps {
   email: string;
@@ -35,28 +34,21 @@ export const LoginFormFields: React.FC<LoginFormFieldsProps> = ({
   const isMobile = inputVariant === "mobile";
 
   return (
-    <>
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <LoginEmailField email={email} setEmail={setEmail} isMobile={isMobile} />
-
-        <LoginPasswordField
-          password={password}
-          setPassword={setPassword}
-          showPassword={showPassword}
-          setShowPassword={setShowPassword}
-          isMobile={isMobile}
-        />
-
-        <LoginRememberRow
-          rememberMe={rememberMe}
-          setRememberMe={setRememberMe}
-          isMobile={isMobile}
-        />
-
-        <LoginSubmitButton loading={loading} isMobile={isMobile} />
-      </form>
-
-      {!isMobile && <LoginDesktopFooter />}
-    </>
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <LoginEmailField email={email} setEmail={setEmail} isMobile={isMobile} />
+      <LoginPasswordField
+        password={password}
+        setPassword={setPassword}
+        showPassword={showPassword}
+        setShowPassword={setShowPassword}
+        isMobile={isMobile}
+      />
+      <LoginRememberRow
+        rememberMe={rememberMe}
+        setRememberMe={setRememberMe}
+        isMobile={isMobile}
+      />
+      <LoginSubmitButton loading={loading} isMobile={isMobile} />
+    </form>
   );
 };

@@ -1,5 +1,6 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
+import { AuthCheckbox } from "./ui/AuthCheckbox";
 
 interface LoginRememberRowProps {
   rememberMe: boolean;
@@ -11,47 +12,20 @@ export const LoginRememberRow: React.FC<LoginRememberRowProps> = ({
   rememberMe,
   setRememberMe,
   isMobile,
-}) => {
-  return (
-    <div
-      className={`flex items-center justify-between ${
-        isMobile ? "pt-1 pb-2 px-1" : "pt-0.5 pb-1"
-      }`}
+}) => (
+  <div className="flex items-center justify-between gap-4 pb-1">
+    <AuthCheckbox
+      id={isMobile ? "login-remember-mobile" : "login-remember-desktop"}
+      checked={rememberMe}
+      onChange={setRememberMe}
     >
-      <div className="inline-flex items-center gap-2.5 select-none">
-        <button
-          type="button"
-          role="switch"
-          aria-checked={rememberMe}
-          onClick={() => setRememberMe(!rememberMe)}
-          className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-[#84C163]/30 ${
-            rememberMe ? "bg-[#84C163]" : "bg-slate-300"
-          }`}
-        >
-          <span
-            className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out ${
-              rememberMe ? "translate-x-5" : "translate-x-0"
-            }`}
-          />
-        </button>
-        <span
-          onClick={() => setRememberMe(!rememberMe)}
-          className={`cursor-pointer font-medium text-slate-600 ${
-            isMobile ? "text-xs" : "text-sm"
-          }`}
-        >
-          {isMobile ? "Ingat Saya" : "Ingat Saya "}
-        </span>
-      </div>
-
-      <NavLink
-        to="/forgot-password"
-        className={`font-bold text-[#558637] hover:text-[#84C163] transition-colors ${
-          isMobile ? "text-xs" : "text-xs hover:underline"
-        }`}
-      >
-        Lupa Password?
-      </NavLink>
-    </div>
-  );
-};
+      Ingat saya
+    </AuthCheckbox>
+    <NavLink
+      to="/forgot-password"
+      className="shrink-0 rounded-sm text-[12px] font-medium text-[#030303] underline decoration-[#030303] underline-offset-[3px] transition-opacity duration-200 hover:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#030303] motion-reduce:transition-none"
+    >
+      Lupa password?
+    </NavLink>
+  </div>
+);
