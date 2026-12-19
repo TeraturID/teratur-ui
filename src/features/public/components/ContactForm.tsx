@@ -1,11 +1,12 @@
 import React, { useState } from "react";
-import { CheckCircle2, Send } from "lucide-react";
+import { Send } from "lucide-react";
 import { toast } from "sonner";
+import { ContactSuccessState } from "./ContactSuccessState";
 
 const INPUT_CLASS =
-  "w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:border-[#84C163] focus:bg-white transition";
+  "w-full rounded-[0.9rem] border border-black/10 bg-[#f7f6f5] px-4 py-3.5 text-[0.86rem] text-[#030303] outline-none transition-[border-color,background-color,box-shadow] duration-200 placeholder:text-[#a0a0a0] focus:border-[#006aff] focus:bg-white focus:ring-4 focus:ring-[#006aff]/10";
 const LABEL_CLASS =
-  "block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wide";
+  "mb-1.5 block text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-[#5f5f5f]";
 
 export const ContactForm: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
@@ -21,7 +22,7 @@ export const ContactForm: React.FC = () => {
     if (!formData.nama || !formData.email) return;
     setSubmitted(true);
     toast.success(
-      "Pesan Anda sudah diterima. Tim Teratur.Id akan menghubungi Anda."
+      "Pesan Anda sudah diterima. Tim Teratur.Id akan menghubungi Anda.",
     );
     setTimeout(() => {
       setSubmitted(false);
@@ -30,94 +31,86 @@ export const ContactForm: React.FC = () => {
   };
 
   return (
-    <div className="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-lg">
-      <h3 className="text-2xl font-extrabold text-slate-900 mb-2">
-        Kirim Pesan ke Kami
-      </h3>
-      <p className="text-sm text-slate-500 mb-8">
+    <div className="rounded-[1.65rem] border border-black/10 bg-white p-6 sm:p-8 lg:col-span-7 lg:p-10">
+      <span className="public-eyebrow text-[#006aff]">Kirim Pesan</span>
+      <h2 className="public-h3 mt-3">Kirim Pesan ke Kami</h2>
+      <p className="mt-2 text-[0.86rem] leading-relaxed text-[#737373]">
         Isi form di bawah ini dan konsultan kami akan menghubungi Anda segera.
       </p>
 
-      {submitted ? (
-        <div className="p-8 bg-emerald-50 border border-emerald-200 rounded-2xl text-center space-y-3">
-          <CheckCircle2 className="w-12 h-12 text-[#84C163] mx-auto" />
-          <h4 className="text-lg font-black text-emerald-900">
-            Pesan Terkirim!
-          </h4>
-          <p className="text-xs text-emerald-700">
-            Terima kasih telah menghubungi TERATUR. Tim konsultan kami akan
-            membalas via Email / WhatsApp dalam waktu maksimal 30 menit.
-          </p>
-        </div>
-      ) : (
-        <form onSubmit={handleSubmit} className="space-y-5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div className="mt-7">
+        {submitted ? (
+          <ContactSuccessState />
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div>
+                <label className={LABEL_CLASS}>Nama Lengkap</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="Contoh: Budi Santoso"
+                  value={formData.nama}
+                  onChange={(e) =>
+                    setFormData({ ...formData, nama: e.target.value })
+                  }
+                  className={INPUT_CLASS}
+                />
+              </div>
+              <div>
+                <label className={LABEL_CLASS}>Nomor WhatsApp</label>
+                <input
+                  type="text"
+                  placeholder="0812xxxxxxx"
+                  value={formData.whatsapp}
+                  onChange={(e) =>
+                    setFormData({ ...formData, whatsapp: e.target.value })
+                  }
+                  className={INPUT_CLASS}
+                />
+              </div>
+            </div>
+
             <div>
-              <label className={LABEL_CLASS}>Nama Lengkap</label>
+              <label className={LABEL_CLASS}>Alamat Email</label>
               <input
-                type="text"
+                type="email"
                 required
-                placeholder="Contoh: Budi Santoso"
-                value={formData.nama}
+                placeholder="budi@outletkopi.com"
+                value={formData.email}
                 onChange={(e) =>
-                  setFormData({ ...formData, nama: e.target.value })
+                  setFormData({ ...formData, email: e.target.value })
                 }
                 className={INPUT_CLASS}
               />
             </div>
 
             <div>
-              <label className={LABEL_CLASS}>Nomor WhatsApp</label>
-              <input
-                type="text"
-                placeholder="0812xxxxxxx"
-                value={formData.whatsapp}
+              <label className={LABEL_CLASS}>
+                Pesan / Jenis Usaha Anda
+              </label>
+              <textarea
+                rows={4}
+                required
+                placeholder="Ceritakan tentang jenis bisnis Anda (misal: Coffee shop 2 cabang) dan kebutuhan aplikasi Anda..."
+                value={formData.pesan}
                 onChange={(e) =>
-                  setFormData({ ...formData, whatsapp: e.target.value })
+                  setFormData({ ...formData, pesan: e.target.value })
                 }
                 className={INPUT_CLASS}
               />
             </div>
-          </div>
 
-          <div>
-            <label className={LABEL_CLASS}>Alamat Email</label>
-            <input
-              type="email"
-              required
-              placeholder="budi@outletkopi.com"
-              value={formData.email}
-              onChange={(e) =>
-                setFormData({ ...formData, email: e.target.value })
-              }
-              className={INPUT_CLASS}
-            />
-          </div>
-
-          <div>
-            <label className={LABEL_CLASS}>
-              Pesan / Jenis Usaha Anda
-            </label>
-            <textarea
-              rows={4}
-              required
-              placeholder="Ceritakan tentang jenis bisnis Anda (misal: Coffee shop 2 cabang) dan kebutuhan aplikasi Anda..."
-              value={formData.pesan}
-              onChange={(e) =>
-                setFormData({ ...formData, pesan: e.target.value })
-              }
-              className={INPUT_CLASS}
-            />
-          </div>
-
-          <button
-            type="submit"
-            className="w-full bg-[#84C163] hover:bg-[#72ad52] text-white font-extrabold text-sm py-4 px-6 rounded-xl transition shadow-md shadow-[#84C163]/25 flex items-center justify-center gap-2"
-          >
-            Kirim Pesan Sekarang <Send className="w-4 h-4" />
-          </button>
-        </form>
-      )}
+            <button
+              type="submit"
+              className="btn-site btn-site-primary btn-site-lg w-full"
+            >
+              Kirim Pesan Sekarang
+              <Send className="h-4 w-4" />
+            </button>
+          </form>
+        )}
+      </div>
     </div>
   );
 };

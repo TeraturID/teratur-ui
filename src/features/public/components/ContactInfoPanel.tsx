@@ -1,79 +1,78 @@
 import React from "react";
 import { Clock, Mail, MapPin, MessageSquare, Phone } from "lucide-react";
 
+const CONTACT_ITEMS = [
+  {
+    icon: MapPin,
+    title: "Kantor Pusat",
+    detail: "Jl. Trans Sulawesi No. 88, Kota Palu, Sulawesi Tengah 94111",
+  },
+  {
+    icon: Phone,
+    title: "WhatsApp Sales & Support",
+    detail: "+62 821-9988-7766",
+    note: "Respon Cepat (< 5 Menit)",
+  },
+  {
+    icon: Mail,
+    title: "Email Resmi",
+    detail: "info@teratur.id / support@teratur.id",
+  },
+  {
+    icon: Clock,
+    title: "Jam Operasional Support",
+    detail: "Senin - Minggu: 08:00 - 22:00 WITA",
+  },
+];
+
 export const ContactInfoPanel: React.FC = () => {
   return (
-    <div className="lg:col-span-5 space-y-6">
-      <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm space-y-6">
-        <h3 className="text-2xl font-extrabold text-slate-900">
-          Kantor &amp; Support
-        </h3>
+    <div className="flex flex-col gap-3 lg:col-span-5">
+      <div className="relative overflow-hidden rounded-[1.65rem] bg-[#030303] p-7 text-white sm:p-8">
+        <div className="site-dot-grid pointer-events-none absolute inset-0 opacity-15" />
+        <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#006aff]/25 blur-[90px]" />
 
-        <div className="space-y-5">
-          <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#84C163]/15 text-[#84C163] flex items-center justify-center shrink-0">
-              <MapPin className="w-6 h-6" />
-            </div>
-            <div>
-              <h4 className="text-sm font-bold text-slate-900">Kantor Pusat</h4>
-              <p className="text-sm text-slate-500 leading-relaxed mt-0.5">
-                Jl. Trans Sulawesi No. 88, Kota Palu, Sulawesi Tengah 94111
-              </p>
-            </div>
-          </div>
+        <div className="relative">
+          <span className="public-eyebrow text-[#84c163]">Kontak Resmi</span>
+          <h2 className="public-h3 mt-3 text-white">Kantor &amp; Support</h2>
 
-          <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-[#84C163] flex items-center justify-center shrink-0">
-              <Phone className="w-6 h-6" />
-            </div>
-            <div>
-              <h4 className="text-sm font-bold text-slate-900">
-                WhatsApp Sales &amp; Support
-              </h4>
-              <p className="text-sm text-slate-500 mt-0.5">+62 821-9988-7766</p>
-              <span className="text-[11px] text-[#84C163] font-bold">
-                Respon Cepat (&lt; 5 Menit)
-              </span>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
-              <Mail className="w-6 h-6" />
-            </div>
-            <div>
-              <h4 className="text-sm font-bold text-slate-900">Email Resmi</h4>
-              <p className="text-sm text-slate-500 mt-0.5">
-                info@teratur.id / support@teratur.id
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-              <Clock className="w-6 h-6" />
-            </div>
-            <div>
-              <h4 className="text-sm font-bold text-slate-900">
-                Jam Operasional Support
-              </h4>
-              <p className="text-sm text-slate-500 mt-0.5">
-                Senin - Minggu: 08:00 - 22:00 WITA
-              </p>
-            </div>
+          <div className="mt-7 space-y-6">
+            {CONTACT_ITEMS.map((item) => {
+              const IconComp = item.icon;
+              return (
+                <div key={item.title} className="flex items-start gap-4">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[0.95rem] border border-white/10 bg-white/[0.05] text-[#84c163]">
+                    <IconComp className="h-5 w-5" />
+                  </span>
+                  <span>
+                    <span className="block text-[0.8rem] font-semibold text-white">
+                      {item.title}
+                    </span>
+                    <span className="mt-1 block text-[0.8rem] leading-relaxed text-white/55">
+                      {item.detail}
+                    </span>
+                    {item.note && (
+                      <span className="mt-1 block text-[0.68rem] font-semibold text-[#84c163]">
+                        {item.note}
+                      </span>
+                    )}
+                  </span>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
 
-      <div className="bg-[#84C163]/15 border border-[#84C163]/30 rounded-3xl p-6 flex items-center gap-4">
-        <div className="w-12 h-12 rounded-2xl bg-[#84C163] text-white flex items-center justify-center shrink-0 font-black">
-          <MessageSquare className="w-6 h-6" />
-        </div>
+      <div className="flex items-center gap-4 rounded-[1.4rem] border border-black/10 bg-white p-5">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[0.95rem] bg-[#006aff] text-white">
+          <MessageSquare className="h-5 w-5" />
+        </span>
         <div>
-          <h4 className="text-sm font-extrabold text-slate-900">
+          <h3 className="font-display text-[0.9rem] font-semibold leading-snug text-[#030303]">
             Butuh Demo Langsung di Outlet Anda?
-          </h4>
-          <p className="text-xs text-slate-600 mt-0.5">
+          </h3>
+          <p className="mt-1 text-[0.74rem] leading-relaxed text-[#737373]">
             Tim kami dapat menjadwalkan kunjungan atau sesi Zoom online gratis.
           </p>
         </div>

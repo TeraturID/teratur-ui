@@ -10,7 +10,7 @@ export const VideoTutorialPlayer: React.FC = () => {
   return (
     <div
       id="video-rounded-box"
-      className="relative w-full aspect-video rounded-[24px] sm:rounded-[32px] lg:rounded-[36px] bg-neutral-950 shadow-2xl shadow-black/25 overflow-hidden transition-colors duration-500 border border-neutral-800"
+      className="relative aspect-video w-full overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#030303] shadow-[0_30px_70px_rgba(0,0,0,0.45)] transition-colors duration-500 sm:rounded-[2rem]"
     >
       <VideoIdleScreen
         isActive={player.isActive}

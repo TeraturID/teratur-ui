@@ -7,14 +7,11 @@ import { FooterBottomBar } from "./FooterBottomBar";
 
 export const Footer: React.FC = () => {
   return (
-    <footer
-      id="contact"
-      className="bg-slate-900 text-white pt-12 sm:pt-16 pb-8 mt-10 sm:mt-16 rounded-t-2xl sm:rounded-t-3xl"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
+    <footer id="contact" className="bg-[#030303] text-white">
+      <div className="public-container pb-8 pt-16 sm:pt-24">
         <FooterNewsletter />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-slate-800 text-xs">
+        <div className="grid grid-cols-1 gap-10 border-b border-white/12 pb-12 pt-14 sm:grid-cols-2 lg:grid-cols-12">
           <FooterBrandColumn />
           <FooterNavColumns />
           <FooterContactColumn />

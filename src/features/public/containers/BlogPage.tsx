@@ -1,15 +1,19 @@
 import React, { useEffect } from "react";
 import { PublicLayout } from "@/app/layouts/PublicLayout";
 import { Seo } from "@/shared/ui/Seo";
-import { Clock, ArrowRight, User, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ROUTES } from "@/shared/constants/routes";
 import { BLOG_POSTS } from "@/features/public/data/blogData";
+import { BlogFeaturedPost } from "@/features/public/components/BlogFeaturedPost";
+import { BlogPostCard } from "@/features/public/components/BlogPostCard";
 
 export const BlogPage: React.FC = () => {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
+
+  const [featuredPost, ...otherPosts] = BLOG_POSTS;
 
   return (
     <PublicLayout>
@@ -18,94 +22,60 @@ export const BlogPage: React.FC = () => {
         description="Artikel praktis seputar manajemen kasir, efisiensi bahan baku, HPP, stok, dan strategi meningkatkan profitabilitas bisnis F&B."
         path={ROUTES.BLOG}
       />
-      <div className="pt-2 sm:pt-4 pb-20 bg-slate-50 min-h-screen">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
 
-          {/* Breadcrumb Nav */}
+      <section className="relative overflow-hidden bg-[#f7f6f5] pb-12 pt-[7.5rem] sm:pb-16 sm:pt-[8.5rem]">
+        <div className="site-dot-grid pointer-events-none absolute inset-0 opacity-[0.35]" />
+        <div className="public-container relative">
           <nav
-            className="flex items-center gap-2 text-xs font-semibold text-slate-500 max-w-6xl mx-auto"
+            className="flex items-center gap-2 text-[0.72rem] font-medium text-[#737373]"
             aria-label="Breadcrumb"
           >
             <Link
               to={ROUTES.LANDING}
-              className="hover:text-[#84C163] transition-colors"
+              className="transition-colors hover:text-[#006aff]"
             >
               Beranda
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-            <span className="text-slate-800">Blog & Insight</span>
+            <ChevronRight className="h-3.5 w-3.5 text-black/25" />
+            <span className="text-[#030303]">Blog &amp; Insight</span>
           </nav>
 
-          {/* Header */}
-          <div className="text-center space-y-4 max-w-3xl mx-auto" data-reveal="fade-up">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#84C163]/15 text-[#84C163] border border-[#84C163]/30 text-xs font-extrabold uppercase tracking-wider">
-              📚 Blog &amp; Insight Bisnis TERATUR
-            </span>
-            <h1 className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight">
-              Edukasi &amp; Tips Kelola Bisnis F&amp;B Modern
-            </h1>
-            <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-              Kumpulan artikel praktis seputar manajemen kasir, efisiensi bahan baku, dan strategi menaikkan profitabilitas usaha.
+          <div
+            className="mt-8 grid gap-6 lg:grid-cols-12 lg:items-end"
+            data-reveal="fade-up"
+          >
+            <div className="lg:col-span-8">
+              <span className="public-eyebrow text-[#006aff]">
+                Blog &amp; Insight Bisnis TERATUR
+              </span>
+              <h1 className="public-h1-page mt-4 max-w-4xl">
+                Edukasi &amp; Tips Kelola Bisnis{" "}
+                <span className="text-[#006aff]">F&amp;B Modern</span>
+              </h1>
+            </div>
+            <p className="public-lead lg:col-span-4">
+              Kumpulan artikel praktis seputar manajemen kasir, efisiensi bahan
+              baku, dan strategi menaikkan profitabilitas usaha.
             </p>
           </div>
+        </div>
+      </section>
 
-          {/* Grid Artikel */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {BLOG_POSTS.map((post, idx) => (
-              <article
+      <section className="bg-white pb-[clamp(4rem,7vw,7rem)] pt-10 sm:pt-14">
+        <div className="public-container">
+          <BlogFeaturedPost post={featuredPost} />
+
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-8 lg:grid-cols-3">
+            {otherPosts.map((post, index) => (
+              <BlogPostCard
                 key={post.id}
-                data-reveal
-                data-reveal-delay={String((idx % 2) * 80)}
-                className="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-[translate,box-shadow,border-color] duration-300 ease-out flex flex-col justify-between group"
-              >
-                <div>
-                  <div className="h-56 overflow-hidden relative">
-                    <img
-                      src={post.image}
-                      alt={post.title}
-                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                    />
-                    <span className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-[#84C163]">
-                      {post.category}
-                    </span>
-                  </div>
-
-                  <div className="p-6 sm:p-8 space-y-3">
-                    <div className="flex items-center gap-4 text-xs text-slate-400 font-medium">
-                      <span className="flex items-center gap-1">
-                        <User className="w-3.5 h-3.5 text-[#84C163]" /> {post.author}
-                      </span>
-                      <span>•</span>
-                      <span className="flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5" /> {post.readTime}
-                      </span>
-                    </div>
-
-                    <h2 className="text-xl font-extrabold text-slate-900 leading-snug group-hover:text-[#84C163] transition">
-                      <Link to={`/blog/${post.id}`}>{post.title}</Link>
-                    </h2>
-
-                    <p className="text-slate-600 text-sm leading-relaxed">
-                      {post.snippet}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="px-6 sm:px-8 pb-6 pt-2">
-                  <Link
-                    to={`/blog/${post.id}`}
-                    className="inline-flex items-center gap-2 text-xs font-extrabold text-[#84C163] hover:text-[#72ad52] transition"
-                  >
-                    Baca Selengkapnya <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </article>
+                post={post}
+                delay={(index % 3) * 80}
+              />
             ))}
           </div>
-
         </div>
-      </div>
+      </section>
     </PublicLayout>
   );
 };
-

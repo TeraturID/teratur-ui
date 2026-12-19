@@ -1,9 +1,9 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import { ShieldCheck } from "lucide-react";
 import { PublicLayout } from "@/app/layouts/PublicLayout";
 import { Seo } from "@/shared/ui/Seo";
 import { ROUTES } from "@/shared/constants/routes";
+import { LegalDocument } from "@/features/public/components/LegalDocument";
 
 const sections = [
   {
@@ -56,54 +56,15 @@ export const PrivacyPage: React.FC = () => {
         description="Kebijakan Privasi Teratur.Id menjelaskan bagaimana data pribadi dan data bisnis Anda dikumpulkan, digunakan, disimpan, dan dilindungi."
         path={ROUTES.PRIVACY}
       />
-
-      <div className="pt-16 pb-16 sm:pt-20 sm:pb-20 max-w-4xl mx-auto">
-        <div className="text-center space-y-4 mb-10">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#84C163]/15 text-[#84C163] border border-[#84C163]/30 text-xs font-extrabold uppercase tracking-wider">
-            <ShieldCheck className="w-4 h-4" />
-            Kebijakan Privasi
-          </span>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight">
-            Privasi Anda, Prioritas Kami
-          </h1>
-          <p className="text-sm sm:text-base text-slate-500 max-w-2xl mx-auto leading-relaxed">
-            Terakhir diperbarui: 1 Oktober 2026. Halaman ini menjelaskan
-            bagaimana Teratur.Id mengelola dan melindungi data Anda.
-          </p>
-        </div>
-
-        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10 space-y-8">
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Dengan menggunakan layanan Teratur.Id, Anda menyetujui praktik yang
-            dijelaskan dalam kebijakan ini. Kami berkomitmen menjaga kerahasiaan
-            data pribadi maupun data operasional bisnis Anda.
-          </p>
-
-          {sections.map((section) => (
-            <section key={section.title} className="space-y-2">
-              <h2 className="text-lg sm:text-xl font-bold text-slate-900">
-                {section.title}
-              </h2>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                {section.body}
-              </p>
-            </section>
-          ))}
-
-          <div className="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <p className="text-xs text-slate-500">
-              Ada pertanyaan tentang privasi data Anda?
-            </p>
-            <Link
-              to={ROUTES.KONTAK}
-              className="inline-flex items-center justify-center bg-[#84C163] hover:bg-[#72ad52] text-white font-bold text-xs px-5 py-3 rounded-xl transition-colors"
-            >
-              Hubungi Tim Kami
-            </Link>
-          </div>
-        </div>
-      </div>
+      <LegalDocument
+        icon={ShieldCheck}
+        badge="Kebijakan Privasi"
+        title="Privasi Anda, Prioritas Kami"
+        updatedText="Terakhir diperbarui: 1 Oktober 2026. Halaman ini menjelaskan bagaimana Teratur.Id mengelola dan melindungi data Anda."
+        intro="Dengan menggunakan layanan Teratur.Id, Anda menyetujui praktik yang dijelaskan dalam kebijakan ini. Kami berkomitmen menjaga kerahasiaan data pribadi maupun data operasional bisnis Anda."
+        sections={sections}
+        footerQuestion="Ada pertanyaan tentang privasi data Anda?"
+      />
     </PublicLayout>
   );
 };
-

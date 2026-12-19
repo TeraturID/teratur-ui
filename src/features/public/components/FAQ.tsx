@@ -1,6 +1,8 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight, Plus } from "lucide-react";
+import { ROUTES } from "@/shared/constants/routes";
 
-// Data FAQ
 const faqData = [
   {
     question: "Apakah tetap bisa digunakan jika internet mati?",
@@ -44,42 +46,62 @@ export const FAQ: React.FC = () => {
   };
 
   return (
-    <section id="faq" className="w-full bg-transparent flex flex-col justify-center items-center px-2 sm:px-6 py-12 sm:py-16">
-      <div className="max-w-3xl w-full">
-        <h2
-          className="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-8 sm:mb-10 md:mb-12 tracking-tight text-slate-900"
-          data-reveal
-        >
-          Hal yang Sering Ditanyakan
-        </h2>
-        <div className="space-y-3 sm:space-y-4">
+    <section id="faq" className="public-section bg-[#f7f6f5]">
+      <div className="public-container grid gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-4" data-reveal="fade-up">
+          <span className="public-eyebrow text-[#006aff]">FAQ</span>
+          <h2 className="public-h2 mt-4">Hal yang Sering Ditanyakan</h2>
+          <p className="public-body mt-5 max-w-sm">
+            Masih punya pertanyaan lain? Lihat pusat bantuan atau hubungi tim
+            kami langsung.
+          </p>
+          <div className="mt-6 flex flex-col items-start gap-3">
+            <Link to={ROUTES.BANTUAN} className="site-link">
+              Kunjungi Pusat Bantuan
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            <Link to={ROUTES.KONTAK} className="site-link">
+              Hubungi tim kami
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </div>
+
+        <div className="border-t border-black/10 lg:col-span-8">
           {faqData.map((item, index) => {
             const isOpen = openIndexes.includes(index);
             return (
               <div
-                key={index}
-                data-reveal
-                data-reveal-delay={String(index * 55)}
-                className="bg-softbg p-4 sm:p-5 md:p-6 rounded-2xl border border-slate-100 shadow-sm transition-[translate,border-color,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:border-[#84C163]/25 hover:shadow-md active:translate-y-0 focus-within:border-[#84C163]/30 focus-within:ring-2 focus-within:ring-[#84C163]/20"
+                key={item.question}
+                data-reveal="fade-up"
+                data-reveal-delay={String(index * 45)}
+                className="border-b border-black/10"
               >
-                {/* Tombol pertanyaan */}
                 <button
                   type="button"
                   onClick={() => toggleFAQ(index)}
                   aria-expanded={isOpen}
-                  className="w-full font-semibold text-base sm:text-lg flex justify-between items-center gap-4 outline-none text-textdark text-left"
+                  className="flex w-full items-start justify-between gap-5 py-5 text-left sm:py-6"
                 >
-                  <span className="flex-1 break-words">{item.question}</span>
+                  <span className="flex items-start gap-4">
+                    <span className="mt-1 font-mono text-[0.66rem] text-black/35">
+                      0{index + 1}
+                    </span>
+                    <span className="text-[0.94rem] font-semibold leading-snug text-[#030303] sm:text-[1.04rem]">
+                      {item.question}
+                    </span>
+                  </span>
                   <span
-                    className={`text-white bg-[#84C163] p-1.5 sm:p-2 rounded-full transition-transform duration-300 ease-out flex-shrink-0 text-xs ${
-                      isOpen ? "rotate-180" : "rotate-0"
+                    className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-[transform,background-color,border-color,color] duration-300 ${
+                      isOpen
+                        ? "rotate-45 border-[#006aff] bg-[#006aff] text-white"
+                        : "border-black/15 text-[#030303]"
                     }`}
                   >
-                    ▼
+                    <Plus className="h-3.5 w-3.5" />
                   </span>
                 </button>
 
-                {/* Konten jawaban */}
                 <div
                   className="grid transition-[grid-template-rows,opacity] duration-300 ease-out"
                   style={{
@@ -88,7 +110,7 @@ export const FAQ: React.FC = () => {
                   }}
                 >
                   <div className="overflow-hidden">
-                    <p className="text-textlight mt-3 sm:mt-4 leading-relaxed pr-2 sm:pr-8 text-sm sm:text-base break-words">
+                    <p className="max-w-2xl pb-6 text-[0.86rem] leading-relaxed text-[#5f5f5f] sm:pl-9">
                       {item.answer}
                     </p>
                   </div>
@@ -101,4 +123,3 @@ export const FAQ: React.FC = () => {
     </section>
   );
 };
-

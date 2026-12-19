@@ -3,7 +3,9 @@ import { useLocation } from "react-router-dom";
 import { PublicLayout } from "@/app/layouts/PublicLayout";
 import { Seo } from "@/shared/ui/Seo";
 import { LandingHero } from "@/features/public/components/LandingHero";
+import { SiteMarquee } from "@/features/public/components/SiteMarquee";
 import { FinancialReportSection } from "@/features/public/components/FinancialReportSection";
+import { AudienceShowcase } from "@/features/public/components/AudienceShowcase";
 import { FeaturesShowcase } from "@/features/public/components/FeaturesSlider";
 import { WorkflowSection } from "@/features/public/components/WorkflowSection";
 import { PosSimulation } from "@/features/public/components/PosSimulation";
@@ -38,7 +40,11 @@ export const LandingPage: React.FC = () => {
         path="/"
       />
       <LandingHero />
+      <div className="overflow-hidden border-y border-white/10 bg-[#030303] py-4 text-white">
+        <SiteMarquee />
+      </div>
       <FinancialReportSection />
+      <AudienceShowcase />
       <FeaturesShowcase />
       <WorkflowSection />
       <PosSimulation />

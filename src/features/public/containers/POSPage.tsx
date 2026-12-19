@@ -23,34 +23,30 @@ export const POSPage: React.FC = () => {
       />
       <PosHero />
 
-      <div className="bg-slate-50 pb-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20 pt-20">
-          <MarketingFeatureGrid
-            tag="FITUR UNGGULAN POS"
-            title="Semua yang Anda Butuhkan untuk Kasir Modern"
-            description="Dirancang khusus untuk bisnis F&B dan Retail Indonesia — lengkap, cepat, dan bisa langsung dipakai."
-            features={FEATURES}
-          />
+      <MarketingFeatureGrid
+        tag="FITUR UNGGULAN POS"
+        title="Semua yang Anda Butuhkan untuk Kasir Modern"
+        description="Dirancang khusus untuk bisnis F&B dan Retail Indonesia — lengkap, cepat, dan bisa langsung dipakai."
+        features={FEATURES}
+      />
 
-          <MarketingHowItWorks
-            title="3 Langkah Mudah Transaksi di Kasir"
-            steps={HOW_IT_WORKS}
-            showConnector
-          />
+      <MarketingHowItWorks
+        title="3 Langkah Mudah Transaksi di Kasir"
+        steps={HOW_IT_WORKS}
+        showConnector
+      />
 
-          <MarketingTestimonials
-            title="Kata Mereka yang Sudah Pakai"
-            testimonials={TESTIMONIALS}
-          />
+      <MarketingTestimonials
+        title="Kata Mereka yang Sudah Pakai"
+        testimonials={TESTIMONIALS}
+      />
 
-          <MarketingCtaBanner
-            tag="Siap Mulai?"
-            title="Coba Kasir POS TERATUR Gratis Sekarang"
-            description="14 hari uji coba penuh tanpa kartu kredit. Setup dalam 15 menit, langsung bisa melayani pelanggan."
-            showLoginLink
-          />
-        </div>
-      </div>
+      <MarketingCtaBanner
+        tag="Siap Mulai?"
+        title="Coba Kasir POS TERATUR Gratis Sekarang"
+        description="14 hari uji coba penuh tanpa kartu kredit. Setup dalam 15 menit, langsung bisa melayani pelanggan."
+        showLoginLink
+      />
     </PublicLayout>
   );
 };

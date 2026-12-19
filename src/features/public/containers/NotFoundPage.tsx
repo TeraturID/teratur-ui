@@ -5,6 +5,14 @@ import { PublicLayout } from "@/app/layouts/PublicLayout";
 import { Seo } from "@/shared/ui/Seo";
 import { ROUTES } from "@/shared/constants/routes";
 
+const QUICK_LINKS = [
+  { label: "POS", to: ROUTES.POS },
+  { label: "Inventaris", to: ROUTES.INVENTARIS },
+  { label: "Hardware", to: ROUTES.HARDWARE },
+  { label: "Blog", to: ROUTES.BLOG },
+  { label: "Kontak", to: ROUTES.KONTAK },
+];
+
 export const NotFoundPage: React.FC = () => {
   return (
     <PublicLayout>
@@ -14,56 +22,62 @@ export const NotFoundPage: React.FC = () => {
         noIndex
       />
 
-      <div className="py-16 sm:py-24 max-w-3xl mx-auto text-center">
-        <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-[#84C163]/15 text-[#84C163] flex items-center justify-center mx-auto mb-6 border border-[#84C163]/25">
-          <Compass className="w-10 h-10 sm:w-12 sm:h-12" />
-        </div>
+      <section className="relative overflow-hidden bg-[#f7f6f5]">
+        <div className="site-dot-grid pointer-events-none absolute inset-0 opacity-40" />
+        <div className="public-container relative flex min-h-[78vh] flex-col items-center justify-center py-[clamp(5rem,10vw,8rem)] text-center">
+          <div className="relative" data-reveal="zoom">
+            <span className="public-display block text-[7rem] leading-none text-black/[0.07] sm:text-[10rem]">
+              404
+            </span>
+            <span className="absolute inset-0 flex items-center justify-center">
+              <span className="flex h-16 w-16 items-center justify-center rounded-[1.25rem] bg-[#006aff] text-white shadow-[0_18px_40px_rgba(0,106,255,0.28)] sm:h-20 sm:w-20">
+                <Compass className="h-8 w-8 sm:h-10 sm:w-10" />
+              </span>
+            </span>
+          </div>
 
-        <span className="inline-block px-4 py-1.5 rounded-full bg-slate-100 text-slate-500 text-xs font-extrabold uppercase tracking-widest mb-4">
-          Error 404
-        </span>
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tight mb-4">
-          Halaman Tidak Ditemukan
-        </h1>
-        <p className="text-sm sm:text-base text-slate-500 leading-relaxed max-w-xl mx-auto mb-8">
-          Sepertinya halaman yang Anda tuju sudah dipindahkan atau tidak pernah
-          ada. Mari kembali ke jalur yang teratur.
-        </p>
+          <span className="mt-4 rounded-full border border-black/10 bg-white px-3.5 py-1 public-eyebrow text-[#006aff]">
+            Error 404
+          </span>
+          <h1 className="public-h2 mt-4" data-reveal="fade-up">
+            Halaman Tidak Ditemukan
+          </h1>
+          <p className="public-lead mx-auto mt-4 max-w-xl" data-reveal="fade-up">
+            Sepertinya halaman yang Anda tuju sudah dipindahkan atau tidak
+            pernah ada. Mari kembali ke jalur yang teratur.
+          </p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-          <Link
-            to={ROUTES.LANDING}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#84C163] hover:bg-[#72ad52] text-white font-bold text-sm px-6 py-3.5 rounded-full transition-colors shadow-md shadow-[#84C163]/25"
+          <div
+            className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center"
+            data-reveal="fade-up"
           >
-            <Home className="w-4 h-4" /> Kembali ke Beranda
-          </Link>
-          <Link
-            to={ROUTES.BANTUAN}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm px-6 py-3.5 rounded-full border border-slate-200 transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4 text-[#84C163]" /> Pusat Bantuan
-          </Link>
-        </div>
-
-        <div className="mt-12 flex flex-wrap items-center justify-center gap-2 text-xs font-semibold">
-          {[
-            { label: "POS", to: ROUTES.POS },
-            { label: "Inventaris", to: ROUTES.INVENTARIS },
-            { label: "Hardware", to: ROUTES.HARDWARE },
-            { label: "Blog", to: ROUTES.BLOG },
-            { label: "Kontak", to: ROUTES.KONTAK },
-          ].map((item) => (
             <Link
-              key={item.label}
-              to={item.to}
-              className="px-4 py-2 rounded-full bg-white border border-slate-200 text-slate-600 hover:text-[#84C163] hover:border-[#84C163]/40 transition-colors"
+              to={ROUTES.LANDING}
+              className="btn-site btn-site-primary"
             >
-              {item.label}
+              <Home className="h-4 w-4" /> Kembali ke Beranda
             </Link>
-          ))}
+            <Link
+              to={ROUTES.BANTUAN}
+              className="btn-site btn-site-outline-dark"
+            >
+              <ArrowLeft className="h-4 w-4" /> Pusat Bantuan
+            </Link>
+          </div>
+
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
+            {QUICK_LINKS.map((item) => (
+              <Link
+                key={item.label}
+                to={item.to}
+                className="rounded-full border border-black/10 bg-white px-4 py-2 text-[0.72rem] font-semibold text-[#5f5f5f] transition-[border-color,color,transform] duration-300 hover:-translate-y-0.5 hover:border-[#006aff]/30 hover:text-[#006aff]"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
     </PublicLayout>
   );
 };
-

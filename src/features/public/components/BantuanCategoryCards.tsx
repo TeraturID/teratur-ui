@@ -10,21 +10,23 @@ const CATEGORIES = [
 
 export const BantuanCategoryCards: React.FC = () => {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+    <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
       {CATEGORIES.map((cat, idx) => {
         const IconComp = cat.icon;
         return (
           <div
-            key={idx}
-            data-reveal
+            key={cat.label}
+            data-reveal="fade-up"
             data-reveal-delay={String(idx * 60)}
-            className="bg-white p-4 rounded-2xl border border-slate-200 text-center transition-[translate,border-color,box-shadow] duration-200 ease-out hover:-translate-y-1 hover:border-[#84C163]/50 hover:shadow-md group cursor-pointer"
+            className="group rounded-[1.35rem] border border-black/10 bg-[#f7f6f5] p-4 transition-[transform,border-color,background-color,box-shadow] duration-500 hover:-translate-y-1 hover:border-black/20 hover:bg-white hover:shadow-[0_20px_50px_rgba(3,3,3,0.07)] sm:p-5"
           >
-            <IconComp className="w-6 h-6 text-[#84C163] mx-auto mb-2 transition-transform duration-200 group-hover:scale-[1.06]" />
-            <h4 className="text-xs font-extrabold text-slate-900">
+            <span className="site-icon-tile transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-105">
+              <IconComp className="h-5 w-5" />
+            </span>
+            <h2 className="mt-5 font-display text-[0.95rem] font-semibold leading-tight text-[#030303]">
               {cat.label}
-            </h4>
-            <p className="text-[10px] text-slate-400 mt-0.5">{cat.desc}</p>
+            </h2>
+            <p className="mt-1 text-[0.72rem] text-[#737373]">{cat.desc}</p>
           </div>
         );
       })}

@@ -2,128 +2,90 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ROUTES } from "@/shared/constants/routes";
 
+const linkClass =
+  "inline-block text-[0.82rem] text-white/65 transition-[color,transform] duration-200 hover:translate-x-0.5 hover:text-white";
+
 export const FooterNavColumns: React.FC = () => (
   <>
-          {/* Modul Utama */}
-          <div className="lg:col-span-2 space-y-3">
-            <h4 className="font-bold text-white tracking-wider uppercase">
-              Modul Utama
-            </h4>
-            <ul className="space-y-2 text-slate-400 font-medium">
-              <li>
-                <a
-                  href="/#master"
-                  className="hover:text-[#84C163] transition-colors"
-                >
-                  Master Bahan Baku
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/#master"
-                  className="hover:text-[#84C163] transition-colors"
-                >
-                  Master Resep HPP
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/#inventory"
-                  className="hover:text-[#84C163] transition-colors"
-                >
-                  Auto Stock Deduction
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/#inventory"
-                  className="hover:text-[#84C163] transition-colors"
-                >
-                  Just In Time (JIT)
-                </a>
-              </li>
-              <li>
-                <Link
-                  to="/#pricing"
-                  className="hover:text-[#84C163] transition-colors"
-                >
-                  Harga &amp; Paket
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/#faq"
-                  className="hover:text-[#84C163] transition-colors"
-                >
-                  FAQ
-                </Link>
-              </li>
-            </ul>
-          </div>
+    <div className="space-y-4 lg:col-span-2">
+      <h4 className="text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-white/40">
+        Modul Utama
+      </h4>
+      <ul className="space-y-2.5">
+        <li>
+          <a href="/#master" className={linkClass}>
+            Master Bahan Baku
+          </a>
+        </li>
+        <li>
+          <a href="/#master" className={linkClass}>
+            Master Resep HPP
+          </a>
+        </li>
+        <li>
+          <a href="/#inventory" className={linkClass}>
+            Auto Stock Deduction
+          </a>
+        </li>
+        <li>
+          <a href="/#inventory" className={linkClass}>
+            Just In Time (JIT)
+          </a>
+        </li>
+        <li>
+          <Link to="/#pricing" className={linkClass}>
+            Harga &amp; Paket
+          </Link>
+        </li>
+        <li>
+          <Link to="/#faq" className={linkClass}>
+            FAQ
+          </Link>
+        </li>
+      </ul>
+    </div>
 
-          {/* Ekosistem */}
-          <div className="lg:col-span-2 space-y-3">
-            <h4 className="font-bold text-white tracking-wider uppercase">
-              Ekosistem
-            </h4>
-            <ul className="space-y-2 text-slate-400 font-medium">
-              <li>
-                <Link
-                  to={ROUTES.POS}
-                  className="hover:text-[#84C163] transition-colors"
-                >
-                  Point of Sale (POS)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to={ROUTES.INVENTARIS}
-                  className="hover:text-[#84C163] transition-colors"
-                >
-                  Smart Inventory
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to={ROUTES.TUTORIAL}
-                  className="hover:text-[#84C163] transition-colors"
-                >
-                  Video Tutorial
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to={ROUTES.HARDWARE}
-                  className="hover:text-[#84C163] transition-colors"
-                >
-                  Hardware POS
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to={ROUTES.BLOG}
-                  className="hover:text-[#84C163] transition-colors"
-                >
-                  Blog &amp; Edukasi
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/#tentang"
-                  className="hover:text-[#84C163] transition-colors"
-                >
-                  Tentang Kami
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to={ROUTES.KONTAK}
-                  className="hover:text-[#84C163] transition-colors"
-                >
-                  Hubungi Kami
-                </Link>
-              </li>
-            </ul>
-          </div>
+    <div className="space-y-4 lg:col-span-2">
+      <h4 className="text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-white/40">
+        Ekosistem
+      </h4>
+      <ul className="space-y-2.5">
+        <li>
+          <Link to={ROUTES.POS} className={linkClass}>
+            Point of Sale (POS)
+          </Link>
+        </li>
+        <li>
+          <Link to={ROUTES.INVENTARIS} className={linkClass}>
+            Smart Inventory
+          </Link>
+        </li>
+        <li>
+          <Link to={ROUTES.TUTORIAL} className={linkClass}>
+            Video Tutorial
+          </Link>
+        </li>
+        <li>
+          <Link to={ROUTES.HARDWARE} className={linkClass}>
+            Hardware POS
+          </Link>
+        </li>
+        <li>
+          <Link to={ROUTES.BLOG} className={linkClass}>
+            Blog &amp; Edukasi
+          </Link>
+        </li>
+        <li>
+          <Link to="/#tentang" className={linkClass}>
+            Tentang Kami
+          </Link>
+        </li>
+        <li>
+          <Link to={ROUTES.KONTAK} className={linkClass}>
+            Hubungi Kami
+          </Link>
+        </li>
+      </ul>
+    </div>
   </>
 );

@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { Flattext } from "@/shared/ui/Flattext";
 import {
   INITIAL_STOCK,
   type Recipe,
@@ -19,7 +18,7 @@ export const PosSimulation: React.FC = () => {
   const handleSimulateTransaction = (
     menuName: string,
     price: number,
-    recipe: Recipe
+    recipe: Recipe,
   ) => {
     const missing: string[] = [];
     if (recipe.kopi && currentStock.kopi < recipe.kopi)
@@ -36,7 +35,7 @@ export const PosSimulation: React.FC = () => {
         ...prev.slice(0, 15),
       ]);
       alert(
-        `Stok ${missing.join(", ")} tidak mencukupi! Peringatan pengadaan bahan (JIT) otomatis dipicu.`
+        `Stok ${missing.join(", ")} tidak mencukupi! Peringatan pengadaan bahan (JIT) otomatis dipicu.`,
       );
       return;
     }
@@ -69,44 +68,62 @@ export const PosSimulation: React.FC = () => {
     handleSimulateTransaction(menu.txName, menu.price, menu.recipe);
 
   return (
-    <section id="simulasi" className="py-10 sm:py-16">
-      <div className="p-2 py-2 sm:p-2 sm:py-2 mb-2">
-        <Flattext text="SIMULASI STOK OTOMATIS" />
-      </div>
+    <section
+      id="simulasi"
+      className="relative overflow-hidden bg-[#030303] text-white"
+    >
+      <div className="site-dot-grid pointer-events-none absolute inset-0 opacity-15" />
+      <div className="pointer-events-none absolute -left-32 top-1/3 h-96 w-96 rounded-full bg-[#006aff]/15 blur-[120px]" />
 
-      <div
-        className="bg-slate-900 text-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 shadow-2xl border border-slate-800"
-        data-reveal="fade-up"
-      >
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6 border-b border-slate-800 pb-5">
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold mt-2">
+      <div className="public-container relative py-[clamp(4rem,7.5vw,7.5rem)]">
+        <div
+          className="mb-10 grid gap-6 lg:grid-cols-12 lg:items-end"
+          data-reveal="fade-up"
+        >
+          <div className="lg:col-span-8">
+            <span className="public-eyebrow text-[#84c163]">
+              SIMULASI STOK OTOMATIS
+            </span>
+            <h2 className="public-h2 mt-4 max-w-3xl">
               Simulasi Real-Time Auto Stock Deduction
             </h2>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="mt-4 max-w-2xl text-[0.92rem] leading-relaxed text-white/55">
               Klik menu pesanan di bawah untuk melihat stok bahan baku terpotong
               secara otomatis &amp; presisi!
             </p>
           </div>
-          <div className="text-xs text-slate-400 bg-slate-800/90 px-3.5 py-2 rounded-xl border border-slate-700 shrink-0 flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-            <span>
-              <strong className="text-slate-200">Kasir Shift 1:</strong> Siti
-              Rahma (Aktif)
-            </span>
+          <div className="lg:col-span-4 lg:flex lg:justify-end">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.05] px-4 py-2.5 text-[0.72rem] text-white/65">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#84c163] opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#84c163]" />
+              </span>
+              <span>
+                <strong className="font-semibold text-white">
+                  Kasir Shift 1:
+                </strong>{" "}
+                Siti Rahma (Aktif)
+              </span>
+            </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <PosSimulationMenu
-            onSimulate={handleSimulateMenu}
-            onReset={handleResetSimulation}
-          />
-          <PosStockMonitor
-            currentStock={currentStock}
-            txCount={txCount}
-            logs={logs}
-          />
+        <div
+          className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-4 sm:p-6 lg:p-8"
+          data-reveal="fade-up"
+          data-reveal-delay="100"
+        >
+          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+            <PosSimulationMenu
+              onSimulate={handleSimulateMenu}
+              onReset={handleResetSimulation}
+            />
+            <PosStockMonitor
+              currentStock={currentStock}
+              txCount={txCount}
+              logs={logs}
+            />
+          </div>
         </div>
       </div>
     </section>

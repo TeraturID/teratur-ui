@@ -6,67 +6,77 @@ import { TUTORIAL_MODULES } from "@/features/public/data/tutorialData";
 
 export const TutorialModulesSection: React.FC = () => {
   return (
-    <section className="max-w-6xl mx-auto bg-linear-to-br from-slate-900 via-neutral-900 to-slate-950 text-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-xl">
-      <div
-        className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 mb-8 border-b border-white/10 pb-6"
-        data-reveal
-      >
-        <div className="space-y-2">
-          <span className="text-[10px] font-bold text-[#84C163] tracking-widest uppercase bg-[#84C163]/15 px-2.5 py-1 rounded">
-            KURIKULUM SISTEM TERATUR
-          </span>
-          <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight">
-            Topik Pelatihan Utama untuk Tim Anda
-          </h3>
-        </div>
-        <Link
-          to={ROUTES.BANTUAN}
-          className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#84C163] hover:text-[#72ad52] transition-colors"
+    <section className="public-section bg-white">
+      <div className="public-container">
+        <div
+          className="relative overflow-hidden rounded-[2rem] bg-[#030303] p-6 text-white sm:p-10 lg:p-12"
+          data-reveal="fade-up"
         >
-          <span>Lihat Dokumentasi &amp; Tanya Jawab</span>
-          <ArrowRight className="w-4 h-4" />
-        </Link>
-      </div>
+          <div className="site-dot-grid pointer-events-none absolute inset-0 opacity-15" />
+          <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-[#006aff]/25 blur-[100px]" />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-        {TUTORIAL_MODULES.map((mod, idx) => {
-          const IconComp = mod.icon;
-          return (
-            <div
-              key={idx}
-              data-reveal
-              data-reveal-delay={String((idx % 2) * 70)}
-              className="bg-white/5 border border-white/10 rounded-2xl p-4 sm:p-5 flex items-start gap-4 transition-[background-color,border-color,translate] duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/[0.08] hover:border-[#84C163]/30"
-            >
-              <div className="w-10 h-10 rounded-xl bg-[#84C163]/20 text-[#84C163] flex items-center justify-center shrink-0">
-                <IconComp className="w-5 h-5" />
-              </div>
-              <div className="space-y-1">
-                <h4 className="text-sm font-bold text-white">{mod.title}</h4>
-                <p className="text-xs text-neutral-300 leading-relaxed">
-                  {mod.desc}
-                </p>
-              </div>
+          <div className="relative flex flex-col gap-5 border-b border-white/10 pb-7 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <span className="public-eyebrow text-[#84c163]">
+                Kurikulum Sistem Teratur
+              </span>
+              <h2 className="public-h2 mt-3 max-w-2xl text-white">
+                Topik Pelatihan Utama untuk Tim Anda
+              </h2>
             </div>
-          );
-        })}
-      </div>
-
-      <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
-            <Headphones className="w-4 h-4" />
+            <Link
+              to={ROUTES.BANTUAN}
+              className="site-link shrink-0 text-[#84c163] hover:text-white"
+            >
+              <span>Lihat Dokumentasi &amp; Tanya Jawab</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
-          <p className="text-xs text-neutral-300 font-medium">
-            Butuh panduan tatap muka langsung atau pelatihan staf outlet Anda?
-          </p>
+
+          <div className="relative mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5">
+            {TUTORIAL_MODULES.map((mod, index) => {
+              const IconComp = mod.icon;
+              return (
+                <div
+                  key={mod.title}
+                  data-reveal="fade-up"
+                  data-reveal-delay={String((index % 2) * 80)}
+                  className="flex items-start gap-4 rounded-[1.4rem] border border-white/10 bg-white/[0.04] p-5 transition-[background-color,border-color,transform] duration-500 hover:-translate-y-0.5 hover:border-[#84c163]/30 hover:bg-white/[0.07] sm:p-6"
+                >
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#84c163]/15 text-[#84c163]">
+                    <IconComp className="h-5 w-5" />
+                  </span>
+                  <span>
+                    <span className="block text-[0.95rem] font-semibold leading-snug text-white">
+                      {mod.title}
+                    </span>
+                    <span className="mt-1.5 block text-[0.82rem] leading-relaxed text-white/55">
+                      {mod.desc}
+                    </span>
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="relative mt-8 flex flex-col items-start justify-between gap-5 border-t border-white/10 pt-7 sm:flex-row sm:items-center">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-[#84c163]">
+                <Headphones className="h-4 w-4" />
+              </span>
+              <p className="max-w-md text-[0.82rem] leading-snug text-white/65">
+                Butuh panduan tatap muka langsung atau pelatihan staf outlet
+                Anda?
+              </p>
+            </div>
+            <Link
+              to={ROUTES.KONTAK}
+              className="btn-site btn-site-green btn-site-sm shrink-0"
+            >
+              Jadwalkan Demo &amp; Pelatihan
+            </Link>
+          </div>
         </div>
-        <Link
-          to={ROUTES.KONTAK}
-          className="w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#84C163] hover:bg-[#72ad52] text-white font-bold text-xs transition-colors text-center shadow-md shadow-[#84C163]/20"
-        >
-          Jadwalkan Demo &amp; Pelatihan
-        </Link>
       </div>
     </section>
   );

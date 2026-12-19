@@ -3,46 +3,42 @@ import { STEP_GUIDES } from "@/features/public/data/tutorialData";
 
 export const TutorialStepGuides: React.FC = () => {
   return (
-    <section className="max-w-6xl mx-auto space-y-8">
-      <div className="text-center space-y-2" data-reveal>
-        <span className="text-[10px] sm:text-xs font-bold text-[#84C163] uppercase tracking-wider bg-[#84C163]/10 px-3 py-1 rounded-full">
-          WORKFLOW CEPAT
-        </span>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          4 Langkah Cepat Menuju Operasional Bebas Pusing
-        </h2>
-        <p className="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
-          Ikuti alur praktis ini agar seluruh sistem kasir dan inventaris Anda
-          langsung terhubung siap pakai.
-        </p>
-      </div>
+    <section className="public-section bg-[#f7f6f5]">
+      <div className="public-container">
+        <div className="mb-10 max-w-3xl sm:mb-14" data-reveal="fade-up">
+          <span className="public-eyebrow text-[#006aff]">WORKFLOW CEPAT</span>
+          <h2 className="public-h2 mt-4">
+            4 Langkah Cepat Menuju Operasional Bebas Pusing
+          </h2>
+          <p className="public-lead mt-4">
+            Ikuti alur praktis ini agar seluruh sistem kasir dan inventaris Anda
+            langsung terhubung siap pakai.
+          </p>
+        </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        {STEP_GUIDES.map((item) => (
-          <div
-            key={item.step}
-            data-reveal
-            data-reveal-delay={String((Number(item.step) - 1) * 70)}
-            className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-xs transition-[translate,border-color,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-md hover:border-[#84C163]/40 flex flex-col justify-between group"
-          >
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-2xl font-black text-slate-300 group-hover:text-[#84C163] transition-colors">
+        <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {STEP_GUIDES.map((item, index) => (
+            <article
+              key={item.step}
+              data-reveal="fade-up"
+              data-reveal-delay={String(index * 80)}
+              className="group border-t border-black/10 pt-6"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <span className="public-display text-[2.6rem] leading-none text-black/20 transition-colors duration-500 group-hover:text-[#006aff]">
                   {item.step}
                 </span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">
+                <span className="mt-1 rounded-full border border-black/10 bg-white px-2.5 py-1 text-[0.62rem] font-semibold text-[#5f5f5f]">
                   {item.highlight}
                 </span>
               </div>
-              <h3 className="text-sm sm:text-base font-bold text-slate-900">
-                {item.title}
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <h3 className="public-h4 mt-5 text-[1.18rem]">{item.title}</h3>
+              <p className="mt-2.5 text-[0.83rem] leading-relaxed text-[#5f5f5f]">
                 {item.desc}
               </p>
-            </div>
-          </div>
-        ))}
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

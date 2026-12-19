@@ -1,4 +1,5 @@
 import React from "react";
+import { ArrowRight } from "lucide-react";
 
 export interface MarketingStep {
   step: string;
@@ -12,60 +13,43 @@ interface MarketingHowItWorksProps {
   showConnector?: boolean;
 }
 
-const HowItWorksItem: React.FC<{ step: MarketingStep; className: string }> = ({
-  step,
-  className,
-}) => {
-  return (
-    <div className={className}>
-      <div className="w-12 h-12 rounded-2xl bg-[#84C163] text-white flex items-center justify-center font-black text-base shadow-md shadow-[#84C163]/25">
-        {step.step}
-      </div>
-      <h3 className="text-base font-extrabold text-slate-900">{step.title}</h3>
-      <p className="text-sm text-slate-500 leading-relaxed">{step.desc}</p>
-    </div>
-  );
-};
-
 export const MarketingHowItWorks: React.FC<MarketingHowItWorksProps> = ({
   title,
   steps,
   showConnector = false,
 }) => {
   return (
-    <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-sm space-y-8">
-      <div className="text-center space-y-2" data-reveal>
-        <span className="text-[11px] font-bold text-[#84C163] uppercase tracking-wider bg-[#84C163]/10 px-2.5 py-1 rounded-md inline-block">
-          CARA KERJA
-        </span>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-          {title}
-        </h2>
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {steps.map((step, i) =>
-          showConnector ? (
+    <section className="public-section bg-[#f7f6f5]">
+      <div className="public-container">
+        <div className="mb-10 max-w-3xl sm:mb-14" data-reveal="fade-up">
+          <span className="public-eyebrow text-[#006aff]">CARA KERJA</span>
+          <h2 className="public-h2 mt-4">{title}</h2>
+        </div>
+
+        <div className="grid gap-x-6 gap-y-10 md:grid-cols-3">
+          {steps.map((step, index) => (
             <div
-              key={i}
-              className="relative"
-              data-reveal
-              data-reveal-delay={String(i * 70)}
+              key={step.step}
+              data-reveal="fade-up"
+              data-reveal-delay={String(index * 90)}
+              className="border-t border-black/10 pt-6"
             >
-              {i < steps.length - 1 && (
-                <div className="hidden md:block absolute top-6 left-full w-full border-t-2 border-dashed border-slate-200 z-0" />
-              )}
-              <HowItWorksItem
-                step={step}
-                className="relative z-10 space-y-3"
-              />
+              <div className="flex items-center justify-between">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#030303] font-mono text-[0.72rem] font-semibold text-[#84c163]">
+                  {step.step}
+                </span>
+                {showConnector && index < steps.length - 1 && (
+                  <ArrowRight className="hidden h-4 w-4 text-black/25 md:block" />
+                )}
+              </div>
+              <h3 className="public-h4 mt-5 text-[1.35rem]">{step.title}</h3>
+              <p className="mt-2.5 max-w-sm text-[0.86rem] leading-relaxed text-[#5f5f5f]">
+                {step.desc}
+              </p>
             </div>
-          ) : (
-            <div key={i} data-reveal data-reveal-delay={String(i * 70)}>
-              <HowItWorksItem step={step} className="space-y-3" />
-            </div>
-          )
-        )}
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };

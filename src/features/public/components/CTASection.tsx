@@ -8,61 +8,54 @@ export const CTASection: React.FC = () => {
   return (
     <section
       id="demo"
-      className="py-20 bg-slate-900 relative overflow-hidden text-white rounded-4xl"
+      className="relative overflow-hidden bg-[#006aff] text-white"
     >
-      {/* Background radial effects */}
-      <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-[#84C163]/10 blur-3xl"></div>
-      <div className="absolute bottom-0 left-0 w-96 h-96 rounded-full bg-[#337DBC]/10 blur-3xl"></div>
+      <div className="site-dot-grid pointer-events-none absolute inset-0 opacity-25" />
+      <div className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full border border-white/15" />
+      <div className="pointer-events-none absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-[#0055cc] blur-[90px]" />
 
-      {/* Grid Pattern */}
-      <div className="pointer-events-none absolute inset-0 opacity-[0.02] bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-size-[40px_40px]"></div>
-
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center" data-reveal>
-        {/* Sparkles Icon */}
-        <div className="inline-flex items-center justify-center p-2.5 bg-white rounded-2xl border border-white/10 mb-6 backdrop-blur-sm shadow-inner transition-transform duration-300 ease-out hover:scale-[1.03]">
-          {/* logo teratur */}
-          <div className="w-12 h-12 flex items-center justify-center">
-            <img
-              src={IloveTeraturLogo}
-              alt="Teratur Logo"
-              className="w-full h-full object-contain"
-            />
-          </div>
+      <div
+        className="public-container relative py-[clamp(4.5rem,8vw,8.5rem)] text-center"
+        data-reveal="fade-up"
+      >
+        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-white p-2.5 shadow-[0_16px_40px_rgba(0,0,0,0.18)]">
+          <img
+            src={IloveTeraturLogo}
+            alt="Teratur Logo"
+            className="h-full w-full object-contain"
+          />
         </div>
 
-        {/* Heading */}
-        <h2 className="text-2xl sm:text-4xl font-bold tracking-tight mb-4">
+        <h2 className="public-h2 mx-auto max-w-4xl text-white">
           Siap Mengatur Bisnis Anda Menjadi Lebih Baik?
         </h2>
 
-        {/* Description */}
-        <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto mb-8 leading-relaxed">
+        <p className="mx-auto mt-5 max-w-2xl text-[0.94rem] leading-relaxed text-white/75 sm:text-[1.02rem]">
           Bergabunglah bersama ribuan pengusaha lainnya yang telah berhasil
-          menghemat waktu dan meningkatkan efisiensi operasional dengan TERATUR.
+          menghemat waktu dan meningkatkan efisiensi operasional dengan
+          TERATUR.
         </p>
 
-        {/* CTAs */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
           <Link
             to={ROUTES.AUTH.REGISTER}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-[#84C163] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#84C163]/20 transition-all duration-200 hover:-translate-y-1 hover:shadow-[#84C163]/40 active:scale-[0.98]"
+            className="btn-site btn-site-light btn-site-lg"
           >
-            Mulai Coba Gratis <ArrowRight className="w-4 h-4" />
+            Mulai Coba Gratis
+            <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
             to={ROUTES.KONTAK}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-700 bg-white/5 px-6 py-3.5 text-sm font-semibold text-slate-200 backdrop-blur-sm transition-all duration-200 hover:bg-white/10 hover:border-slate-600 hover:-translate-y-1 active:scale-[0.98]"
+            className="btn-site btn-site-outline-light btn-site-lg"
           >
             Hubungi Sales
           </Link>
         </div>
 
-        {/* Extra info */}
-        <p className="mt-6 text-xs text-slate-500">
+        <p className="mt-7 text-[0.7rem] font-medium text-white/55">
           Uji coba gratis 14 hari • Tanpa kartu kredit • Batalkan kapan saja
         </p>
       </div>
     </section>
   );
 };
-

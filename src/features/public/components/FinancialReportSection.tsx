@@ -5,55 +5,59 @@ import { ROUTES } from "@/shared/constants/routes";
 
 export const FinancialReportSection: React.FC = () => {
   return (
-    <section id="laporan" className="py-10 sm:py-16 border-t border-slate-100">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
-        {/* Image Box Fluid */}
-        <div className="lg:col-span-5 relative w-full" data-reveal="fade-up">
-          <div className="rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-100 shadow-md aspect-[4/3] sm:aspect-video lg:aspect-[4/5]">
+    <section id="laporan" className="public-section bg-white">
+      <div className="public-container grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+        <div
+          className="relative lg:col-span-5"
+          data-reveal="clip"
+        >
+          <div className="site-image-frame aspect-[4/5] w-full shadow-[0_30px_70px_rgba(0,0,0,0.1)]">
             <img
-              src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=800&auto=format&fit=crop"
+              src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=1000&auto=format&fit=crop"
               alt="Manajemen Keuangan Outlet"
-              className="w-full h-full object-cover"
+              loading="lazy"
+              className="site-parallax h-full w-full object-cover"
             />
           </div>
-          <div className="absolute bottom-4 left-4 rounded-xl bg-slate-900/80 backdrop-blur-md px-3.5 py-2 text-xs font-semibold text-white">
+          <div className="absolute bottom-5 left-5 right-5 flex items-center gap-3 rounded-2xl bg-white/95 px-4 py-3 text-[0.72rem] font-semibold text-[#030303] shadow-lg backdrop-blur sm:right-auto">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[#84c163]" />
             Kelola usaha Anda dengan Teratur.Id
           </div>
         </div>
 
-        {/* Content Fluid */}
         <div
-          className="lg:col-span-7 space-y-4 lg:pl-4 text-center lg:text-left"
+          className="lg:col-span-7 lg:pl-4"
           data-reveal="fade-up"
+          data-reveal-delay="120"
         >
-          <span className="text-lg font-extrabold text-[#84C163] uppercase tracking-wider  px-2.5 py-1 rounded-md inline-block">
+          <span className="public-eyebrow text-[#006aff]">
             TERATUR POINT OF SALE
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-            Kelola Operasional <br />
-            Bisnis Dengan <br />
-            <span className="text-[#84C163]">Teratur!</span>
+          <h2 className="public-h2 mt-4 max-w-3xl">
+            Kelola Operasional Bisnis Dengan{" "}
+            <span className="text-[#5f9c42]">Teratur!</span>
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 leading-relaxed max-w-xl mx-auto lg:mx-0">
+          <p className="public-lead mt-5 max-w-2xl">
             Integrasi penuh dari pembukuan kasir per-shift, diferensiasi
             pembayaran (QRIS vs Tunai), hingga pencatatan Just In Time dan Food
             Waste management system. Pantau marjin profit bersih tanpa perlu
             rekap nota manual lagi.
           </p>
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+
+          <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
             <Link
               to={ROUTES.AUTH.REGISTER}
-              className="w-full sm:w-auto bg-slate-900 hover:bg-[#84C163] text-white font-bold text-xs sm:text-sm px-7 py-3.5 rounded-full flex items-center justify-center space-x-2 transition-all shadow-md active:scale-95"
+              className="btn-site btn-site-primary"
             >
               <span>Mulai Pakai Teratur.Id</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               to={ROUTES.KONTAK}
-              className="w-full sm:w-auto  hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm px-6 py-3.5 rounded-full  transition-colors flex items-center justify-center gap-2"
+              className="btn-site btn-site-outline-dark"
             >
-              <MoveRight className="w-4 h-4 text-[#84C163]" />
-              <span>Pelajari Lebih Lanjut </span>
+              <MoveRight className="h-4 w-4" />
+              <span>Pelajari Lebih Lanjut</span>
             </Link>
           </div>
         </div>
@@ -61,4 +65,3 @@ export const FinancialReportSection: React.FC = () => {
     </section>
   );
 };
-

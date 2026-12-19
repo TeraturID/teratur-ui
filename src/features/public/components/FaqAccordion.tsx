@@ -12,50 +12,54 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({ searchTerm }) => {
   const filteredFaqs = FAQ_ITEMS.filter(
     (item) =>
       item.question.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      item.answer.toLowerCase().includes(searchTerm.toLowerCase())
+      item.answer.toLowerCase().includes(searchTerm.toLowerCase()),
   );
 
   return (
-    <div
-      className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4"
-      data-reveal="fade-up"
-    >
-      <h3 className="text-xl font-black text-slate-900 mb-6">
-        Pertanyaan Populer
-      </h3>
+    <div data-reveal="fade-up">
+      <div className="mb-6">
+        <span className="public-eyebrow text-[#006aff]">FAQ</span>
+        <h2 className="public-h3 mt-3">Pertanyaan Populer</h2>
+      </div>
 
-      {filteredFaqs.length === 0 ? (
-        <p className="text-center py-8 text-slate-400 text-sm">
-          Tidak ditemukan jawaban untuk kata kunci tersebut.
-        </p>
-      ) : (
-        filteredFaqs.map((faq, idx) => {
-          const isOpen = openIndex === idx;
-          return (
-            <div
-              key={idx}
-              className="border border-slate-100 rounded-2xl overflow-hidden bg-slate-50/50 transition-[border-color,box-shadow] duration-200 hover:border-slate-200"
-            >
-              <button
-                onClick={() => setOpenIndex(isOpen ? null : idx)}
-                className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-slate-900 hover:text-[#84C163] transition-colors duration-200"
+      <div className="overflow-hidden rounded-[1.6rem] border border-black/10 bg-white">
+        {filteredFaqs.length === 0 ? (
+          <p className="px-6 py-12 text-center text-[0.86rem] text-[#8a8a8a]">
+            Tidak ditemukan jawaban untuk kata kunci tersebut.
+          </p>
+        ) : (
+          filteredFaqs.map((faq, idx) => {
+            const isOpen = openIndex === idx;
+            return (
+              <div
+                key={faq.question}
+                className="border-b border-black/10 last:border-b-0"
               >
-                <span className="flex-1">{faq.question}</span>
-                <ChevronDown
-                  className={`w-5 h-5 text-slate-400 transition-transform duration-300 ease-out ${
-                    isOpen ? "rotate-180 text-[#84C163]" : ""
-                  }`}
-                />
-              </button>
-              {isOpen && (
-                <div className="motion-enter p-4 sm:p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-100 bg-white">
-                  {faq.answer}
-                </div>
-              )}
-            </div>
-          );
-        })
-      )}
+                <button
+                  onClick={() => setOpenIndex(isOpen ? null : idx)}
+                  className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left font-display text-[1.02rem] font-medium text-[#030303] transition-colors duration-200 hover:text-[#006aff] sm:px-7 sm:py-6 sm:text-[1.1rem]"
+                >
+                  <span className="flex-1">{faq.question}</span>
+                  <span
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-[background-color,color,transform] duration-300 ${
+                      isOpen
+                        ? "rotate-180 bg-[#006aff] text-white"
+                        : "bg-[#f7f6f5] text-[#5f5f5f]"
+                    }`}
+                  >
+                    <ChevronDown className="h-4 w-4" />
+                  </span>
+                </button>
+                {isOpen && (
+                  <div className="motion-enter border-t border-black/10 bg-[#f7f6f5] px-5 py-5 text-[0.86rem] leading-relaxed text-[#5f5f5f] sm:px-7 sm:py-6">
+                    {faq.answer}
+                  </div>
+                )}
+              </div>
+            );
+          })
+        )}
+      </div>
     </div>
   );
 };

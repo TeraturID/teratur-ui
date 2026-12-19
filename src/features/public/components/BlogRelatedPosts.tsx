@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { Clock } from "lucide-react";
 import type { BlogPost } from "@/features/public/data/blogData";
 
 interface BlogRelatedPostsProps {
@@ -10,34 +11,38 @@ export const BlogRelatedPosts: React.FC<BlogRelatedPostsProps> = ({
   relatedPosts,
 }) => {
   return (
-    <div className="space-y-6 pt-6">
-      <h3 className="text-2xl font-black text-slate-900">
-        Artikel Terkait Lainnya
-      </h3>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <section className="border-t border-black/10 pt-10" data-reveal="fade-up">
+      <span className="public-eyebrow text-[#006aff]">Baca Juga</span>
+      <h2 className="public-h3 mt-3">Artikel Terkait Lainnya</h2>
+
+      <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
         {relatedPosts.map((rel) => (
           <Link
             key={rel.id}
             to={`/blog/${rel.id}`}
-            className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md hover:border-[#84C163] transition flex gap-4 group"
+            className="group flex gap-4 rounded-[1.4rem] border border-black/10 bg-white p-4 transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-0.5 hover:border-black/20 hover:shadow-[0_20px_50px_rgba(3,3,3,0.07)]"
           >
-            <img
-              src={rel.image}
-              alt={rel.title}
-              className="w-24 h-24 rounded-xl object-cover shrink-0 group-hover:scale-105 transition"
-            />
-            <div className="space-y-1.5">
-              <span className="text-[10px] font-bold text-[#84C163] uppercase">
+            <div className="h-24 w-24 shrink-0 overflow-hidden rounded-[1rem] bg-[#f7f6f5] sm:h-28 sm:w-28">
+              <img
+                src={rel.image}
+                alt={rel.title}
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+              />
+            </div>
+            <span className="flex min-w-0 flex-col justify-center">
+              <span className="public-eyebrow text-[#006aff]">
                 {rel.category}
               </span>
-              <h4 className="text-sm font-extrabold text-slate-900 leading-snug group-hover:text-[#84C163] line-clamp-2">
+              <span className="mt-2 line-clamp-2 font-display text-[0.92rem] font-semibold leading-snug text-[#030303] transition-colors group-hover:text-[#006aff]">
                 {rel.title}
-              </h4>
-              <p className="text-[11px] text-slate-400">{rel.readTime}</p>
-            </div>
+              </span>
+              <span className="mt-2 flex items-center gap-1.5 text-[0.68rem] text-[#8a8a8a]">
+                <Clock className="h-3 w-3" /> {rel.readTime}
+              </span>
+            </span>
           </Link>
         ))}
       </div>
-    </div>
+    </section>
   );
 };

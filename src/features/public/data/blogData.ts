@@ -76,7 +76,7 @@ export const BLOG_POSTS: BlogPost[] = [
     authorRole: "Senior Software Architect TERATUR",
     readTime: "4 menit baca",
     snippet: "Ulasan teknis bagaimana fitur sinkronisasi otomatis TERATUR memastikan antrean tetap berjalan lancar meski koneksi Wi-Fi terputus.",
-    image: "https://images.unsplash.com/photo-1556742049-0a67daf4005a?auto=format&fit=crop&w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=1200&q=80",
     tags: ["Offline Mode", "Cloud POS", "Teknologi Kasir", "Keamanan Data"],
     content: [
       "Koneksi internet mati di tengah-tengah antrean kasir yang mengular adalah mimpi buruk setiap pemilik toko. Jika sistem kasir berbasis web biasa (cloud-only) kehilangan jaringan, seluruh transaksi dapat terhenti total.",

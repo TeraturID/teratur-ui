@@ -34,28 +34,50 @@
 @media (prefers-reduced-motion: no-preference) {
   html.motion-ready [data-reveal] {
     --reveal-x: 0px;
-    --reveal-y: 18px;
+    --reveal-y: 28px;
+    --reveal-scale: 1;
     opacity: 0;
-    transform: translate3d(var(--reveal-x), var(--reveal-y), 0);
+    transform: translate3d(var(--reveal-x), var(--reveal-y), 0)
+      scale(var(--reveal-scale));
+  }
+
+  html.motion-ready [data-reveal="fade-up"] {
+    --reveal-y: 34px;
+  }
+
+  html.motion-ready [data-reveal="zoom"] {
+    --reveal-y: 22px;
+    --reveal-scale: 0.94;
   }
 
   html.motion-ready [data-reveal="fade-down"] {
-    --reveal-y: -14px;
+    --reveal-y: -16px;
   }
 
   html.motion-ready [data-reveal="fade-right"] {
-    --reveal-x: -22px;
+    --reveal-x: -26px;
     --reveal-y: 0px;
   }
 
   html.motion-ready [data-reveal="fade-left"] {
-    --reveal-x: 22px;
+    --reveal-x: 26px;
     --reveal-y: 0px;
   }
 
+  html.motion-ready [data-reveal="clip"] {
+    opacity: 0;
+    clip-path: inset(14% 8% 14% 8% round 1.5rem);
+    transform: scale(1.03);
+  }
+
   html.motion-ready [data-reveal].is-revealed {
-    animation: motion-reveal 620ms var(--ease-premium) var(--reveal-delay, 0ms)
+    animation: motion-reveal 780ms var(--ease-premium) var(--reveal-delay, 0ms)
       both;
+  }
+
+  html.motion-ready [data-reveal="clip"].is-revealed {
+    animation: motion-clip-reveal 920ms var(--ease-premium)
+      var(--reveal-delay, 0ms) both;
   }
 
   .motion-hero {
@@ -112,11 +134,25 @@
 @keyframes motion-reveal {
   from {
     opacity: 0;
-    transform: translate3d(var(--reveal-x, 0px), var(--reveal-y, 18px), 0);
+    transform: translate3d(var(--reveal-x, 0px), var(--reveal-y, 28px), 0)
+      scale(var(--reveal-scale, 1));
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes motion-clip-reveal {
+  from {
+    opacity: 0;
+    clip-path: inset(14% 8% 14% 8% round 1.5rem);
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round 0px);
+    transform: scale(1);
   }
 }
 

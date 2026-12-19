@@ -11,26 +11,29 @@ export const BantuanHeader: React.FC<BantuanHeaderProps> = ({
   onSearchChange,
 }) => {
   return (
-    <div className="text-center space-y-4" data-reveal="fade-up">
-      <span className="inline-block px-4 py-1.5 rounded-full bg-[#84C163]/15 text-[#84C163] border border-[#84C163]/30 text-xs font-extrabold uppercase tracking-wider">
-        ❓ Pusat Bantuan &amp; FAQ
+    <div className="pt-10 text-center sm:pt-14" data-reveal="fade-up">
+      <span className="public-eyebrow text-[#006aff]">
+        Pusat Bantuan &amp; FAQ
       </span>
-      <h1 className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight">
-        Bagaimana Kami Bisa Membantu Anda?
+      <h1 className="public-h1-page mx-auto mt-5 max-w-4xl">
+        Bagaimana Kami Bisa{" "}
+        <span className="block text-[#006aff] sm:inline">
+          Membantu Anda?
+        </span>
       </h1>
-      <p className="text-slate-600 text-base sm:text-lg">
+      <p className="public-lead mx-auto mt-5 max-w-xl">
         Cari panduan penggunaan, solusi kendala, atau pertanyaan umum tentang
         aplikasi TERATUR.
       </p>
 
-      <div className="relative max-w-xl mx-auto pt-4">
-        <Search className="w-5 h-5 absolute left-4 top-7 text-slate-400" />
+      <div className="relative mx-auto mt-8 max-w-2xl">
+        <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-[#8a8a8a]" />
         <input
           type="text"
           placeholder="Cari pertanyaan (contoh: offline, ROP, printer, QRIS)..."
           value={searchTerm}
           onChange={(e) => onSearchChange(e.target.value)}
-          className="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-2xl shadow-lg text-sm outline-none focus:border-[#84C163] focus:ring-2 focus:ring-[#84C163]/20 transition-[border-color,box-shadow,background-color] duration-200"
+          className="w-full rounded-[1.1rem] border border-black/10 bg-white py-4 pl-[3.15rem] pr-5 text-[0.9rem] text-[#030303] shadow-[0_18px_50px_rgba(3,3,3,0.07)] outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-[#9b9b9b] focus:border-[#006aff] focus:ring-4 focus:ring-[#006aff]/10"
         />
       </div>
     </div>

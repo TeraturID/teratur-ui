@@ -14,13 +14,13 @@ export const FloatingContactTopicMenu: React.FC<
 > = ({ onSelectTopic, onClose }) => {
   return (
     <div>
-      <h2 className="text-xl font-extrabold text-slate-900 leading-tight mb-1">
+      <h2 className="text-[1.3rem] font-semibold leading-tight tracking-[-0.03em] text-[#030303]">
         Halo!
       </h2>
-      <p className="text-xs text-slate-500 leading-relaxed mb-5">
+      <p className="mb-5 mt-1.5 text-[0.78rem] leading-relaxed text-[#5f5f5f]">
         Terima kasih telah menghubungi{" "}
-        <span className="font-bold text-[#84C163]">Teratur.Id</span>. Apa yang
-        bisa kami bantu?
+        <span className="font-semibold text-[#0055cc]">Teratur.Id</span>. Apa
+        yang bisa kami bantu?
       </p>
 
       <div className="space-y-1">
@@ -30,27 +30,27 @@ export const FloatingContactTopicMenu: React.FC<
             <button
               key={topic.id}
               onClick={() => onSelectTopic(topic)}
-              className="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left hover:bg-[#84C163]/8 group transition-colors focus:outline-none border border-transparent hover:border-[#84C163]/20"
+              className="group flex w-full items-center gap-3 rounded-xl border border-transparent px-3 py-3 text-left transition-colors hover:border-[#006aff]/15 hover:bg-[#006aff]/[0.05] focus:outline-none"
             >
-              <div className="w-8 h-8 rounded-lg bg-[#84C163]/12 flex items-center justify-center shrink-0 group-hover:bg-[#84C163]/20 transition-colors">
-                <IconComp className="w-4 h-4 text-[#84C163]" />
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#006aff]/[0.08] transition-colors group-hover:bg-[#006aff]">
+                <IconComp className="h-4 w-4 text-[#006aff] transition-colors group-hover:text-white" />
               </div>
-              <span className="flex-1 text-[13px] font-medium text-slate-700 leading-snug group-hover:text-slate-900">
+              <span className="flex-1 text-[0.8rem] font-medium leading-snug text-[#333333] transition-colors group-hover:text-[#030303]">
                 {topic.label}
               </span>
-              <ChevronRight className="w-4 h-4 text-slate-300 shrink-0 group-hover:text-[#84C163] group-hover:translate-x-0.5 transition-all" />
+              <ChevronRight className="h-4 w-4 shrink-0 text-black/25 transition-[transform,color] group-hover:translate-x-0.5 group-hover:text-[#006aff]" />
             </button>
           );
         })}
       </div>
 
-      <div className="mt-5 pt-4 border-t border-slate-100 text-center">
+      <div className="mt-5 border-t border-black/10 pt-4 text-center">
         <Link
           to={ROUTES.BANTUAN}
           onClick={onClose}
-          className="text-[11px] font-semibold text-slate-400 hover:text-[#84C163] transition-colors"
+          className="text-[0.7rem] font-semibold text-black/40 transition-colors hover:text-[#006aff]"
         >
-          Lihat Pusat Bantuan & FAQ →
+          Lihat Pusat Bantuan &amp; FAQ →
         </Link>
       </div>
     </div>

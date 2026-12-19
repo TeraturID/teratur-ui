@@ -17,12 +17,18 @@ export const BlogDetailArticle: React.FC<BlogDetailArticleProps> = ({
   onBack,
 }) => {
   return (
-    <article className="pt-2 sm:pt-4 pb-20 bg-slate-50 min-h-screen">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <BlogDetailHeader post={post} onBack={onBack} />
-        <BlogDetailBody post={post} />
-        <BlogDetailCtaBanner />
-        <BlogRelatedPosts relatedPosts={relatedPosts} />
+    <article className="bg-[#f7f6f5] pb-[clamp(4rem,7vw,7rem)] pt-[7.5rem] sm:pt-[8.5rem]">
+      <div className="public-container">
+        <div className="mx-auto max-w-5xl">
+          <BlogDetailHeader post={post} onBack={onBack} />
+          <BlogDetailBody post={post} />
+        </div>
+        <div className="mx-auto mt-14 max-w-5xl">
+          <BlogDetailCtaBanner />
+        </div>
+        <div className="mx-auto mt-14 max-w-5xl">
+          <BlogRelatedPosts relatedPosts={relatedPosts} />
+        </div>
       </div>
     </article>
   );

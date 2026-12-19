@@ -2,147 +2,161 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Check } from "lucide-react";
 import { ROUTES } from "@/shared/constants/routes";
-import { Flattext } from "@/shared/ui";
+
+const PLANS = [
+  {
+    name: "Starter (UMKM)",
+    price: "Rp 149.000",
+    period: "/ bulan",
+    desc: "Cocok untuk usaha mikro yang baru memulai keteraturan.",
+    features: [
+      "1 Pengguna (Kasir)",
+      "Maksimal 100 Produk",
+      "Laporan Penjualan Harian",
+      "Manajemen Stok Dasar",
+      "Dukungan Email",
+    ],
+    cta: "Mulai Uji Coba",
+    popular: false,
+  },
+  {
+    name: "Pro (Toko Berkembang)",
+    price: "Rp 299.000",
+    period: "/ bulan",
+    desc: "Solusi lengkap untuk toko dengan transaksi aktif setiap hari.",
+    features: [
+      "Pengguna Kasir Tak Terbatas",
+      "Produk & Kategori Tak Terbatas",
+      "Laporan Keuangan Lengkap",
+      "Notifikasi Stok Menipis",
+      "Dukungan WhatsApp 24/7",
+      "Sistem Diskon & Promo",
+    ],
+    cta: "Coba Pro Gratis",
+    popular: true,
+  },
+  {
+    name: "Enterprise (Multi-Cabang)",
+    price: "Hubungi Kami",
+    period: "",
+    desc: "Untuk bisnis skala besar dengan kebutuhan kustomisasi khusus.",
+    features: [
+      "Semua Fitur Pro Terintegrasi",
+      "Multi-Outlet / Multi-Gudang",
+      "Analisis Prediksi Stok AI",
+      "API Akses Kustom",
+      "Dedicated Account Manager",
+      "SLA Ketersediaan 99.9%",
+    ],
+    cta: "Hubungi Sales",
+    popular: false,
+  },
+];
+
+const planButtonClass = (popular: boolean, isContact: boolean) => {
+  if (popular) return "btn-site-primary";
+  if (isContact) return "btn-site-outline-dark";
+  return "btn-site-dark";
+};
 
 export const PricingSection: React.FC = () => {
-  const plans = [
-    {
-      name: "Starter (UMKM)",
-      price: "Rp 149.000",
-      period: "/ bulan",
-      desc: "Cocok untuk usaha mikro yang baru memulai keteraturan.",
-      features: [
-        "1 Pengguna (Kasir)",
-        "Maksimal 100 Produk",
-        "Laporan Penjualan Harian",
-        "Manajemen Stok Dasar",
-        "Dukungan Email",
-      ],
-      cta: "Mulai Uji Coba",
-      popular: false,
-      color: "border-slate-100 bg-white",
-    },
-    {
-      name: "Pro (Toko Berkembang)",
-      price: "Rp 299.000",
-      period: "/ bulan",
-      desc: "Solusi lengkap untuk toko dengan transaksi aktif setiap hari.",
-      features: [
-        "Pengguna Kasir Tak Terbatas",
-        "Produk & Kategori Tak Terbatas",
-        "Laporan Keuangan Lengkap",
-        "Notifikasi Stok Menipis",
-        "Dukungan WhatsApp 24/7",
-        "Sistem Diskon & Promo",
-      ],
-      cta: "Coba Pro Gratis",
-      popular: true,
-      color: "border-[#84C163] bg-white ring-2 ring-[#84C163]/10",
-    },
-    {
-      name: "Enterprise (Multi-Cabang)",
-      price: "Hubungi Kami",
-      period: "",
-      desc: "Untuk bisnis skala besar dengan kebutuhan kustomisasi khusus.",
-      features: [
-        "Semua Fitur Pro Terintegrasi",
-        "Multi-Outlet / Multi-Gudang",
-        "Analisis Prediksi Stok AI",
-        "API Akses Kustom",
-        "Dedicated Account Manager",
-        "SLA Ketersediaan 99.9%",
-      ],
-      cta: "Hubungi Sales",
-      popular: false,
-      color: "border-slate-100 bg-white",
-    },
-  ];
-
   return (
-    <section
-      id="pricing"
-      className="py-20 bg-slate-50 relative overflow-hidden"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
+    <section id="pricing" className="public-section bg-white">
+      <div className="public-container">
         <div
-          className="text-center max-w-2xl mx-auto mb-12"
-          data-reveal
+          className="mb-10 grid gap-6 sm:mb-14 lg:grid-cols-12 lg:items-end"
+          data-reveal="fade-up"
         >
-          <Flattext text="Pilih Paket" cls="text-blue-500/70" />
-          <p className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-3">
-            Pilihan Paket Terbaik untuk Skala Bisnis Anda
-          </p>
-          <p className="text-base text-slate-600">
+          <div className="lg:col-span-7">
+            <span className="public-eyebrow text-[#006aff]">Pilih Paket</span>
+            <h2 className="public-h2 mt-4 max-w-3xl">
+              Pilihan Paket Terbaik untuk Skala Bisnis Anda
+            </h2>
+          </div>
+          <p className="public-lead lg:col-span-5">
             Tanpa biaya tersembunyi. Mulai gratis selama 14 hari dan tingkatkan
             atau batalkan paket kapan saja.
           </p>
         </div>
 
-        {/* Pricing Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
-          {plans.map((plan, idx) => (
-            <div
-              key={idx}
-              data-reveal
-              data-reveal-delay={String(idx * 80)}
-              className={`relative rounded-3xl p-8 border shadow-sm flex flex-col justify-between transition-[translate,scale,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-lg ${plan.color}`}
-            >
-              {plan.popular && (
-                <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#84C163] text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                  Paling Populer
-                </span>
-              )}
+        <div className="grid items-stretch gap-4 md:grid-cols-3 lg:gap-5">
+          {PLANS.map((plan, index) => {
+            const isContact = plan.price === "Hubungi Kami";
+            const mutedText = plan.popular ? "text-white/60" : "text-[#5f5f5f]";
+            const featureText = plan.popular ? "text-white/80" : "text-[#333333]";
+            const divider = plan.popular ? "border-white/12" : "border-black/10";
+            return (
+              <div
+                key={plan.name}
+                data-reveal="fade-up"
+                data-reveal-delay={String(index * 90)}
+                className={`relative flex flex-col rounded-[1.75rem] p-6 transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1.5 sm:p-8 ${
+                  plan.popular
+                    ? "bg-[#030303] text-white shadow-[0_30px_65px_rgba(0,0,0,0.2)]"
+                    : "border border-black/10 bg-[#f7f6f5] text-[#030303]"
+                }`}
+              >
+                {plan.popular && (
+                  <span className="absolute right-5 top-6 rounded-full bg-[#006aff] px-3 py-1 text-[0.62rem] font-bold uppercase tracking-[0.12em] text-white">
+                    Paling Populer
+                  </span>
+                )}
 
-              <div>
-                <h3 className="text-lg font-bold text-slate-900 mb-2">
+                <h3
+                  className={`pr-24 text-[0.96rem] font-semibold leading-snug tracking-[-0.015em] ${
+                    plan.popular ? "text-white" : "text-[#030303]"
+                  }`}
+                >
                   {plan.name}
                 </h3>
-                <p className="text-slate-500 text-sm mb-6 min-h-[40px]">
+                <p className={`mt-3 min-h-[44px] text-[0.83rem] leading-relaxed ${mutedText}`}>
                   {plan.desc}
                 </p>
 
-                <div className="mb-6 flex items-baseline gap-1">
-                  <span className="text-3xl font-extrabold text-slate-950">
-                    {plan.price}
-                  </span>
-                  <span className="text-slate-500 text-sm">{plan.period}</span>
+                <div className={`mt-6 border-t pt-6 ${divider}`}>
+                  <div className="flex flex-wrap items-baseline gap-1.5">
+                    <span className="public-display text-[2.15rem] leading-none sm:text-[2.45rem]">
+                      {plan.price}
+                    </span>
+                    {plan.period && (
+                      <span className={`text-[0.78rem] ${mutedText}`}>
+                        {plan.period}
+                      </span>
+                    )}
+                  </div>
                 </div>
 
-                <hr className="border-slate-100 my-6" />
-
-                <ul className="space-y-4 mb-8">
-                  {plan.features.map((feature, fIdx) => (
+                <ul className={`mt-7 flex-1 space-y-3.5 border-t pt-7 ${divider}`}>
+                  {plan.features.map((feature) => (
                     <li
-                      key={fIdx}
-                      className="flex items-start gap-3 text-sm text-slate-600"
+                      key={feature}
+                      className={`flex items-start gap-2.5 text-[0.83rem] leading-snug ${featureText}`}
                     >
-                      <Check className="w-4 h-4 text-[#84C163] shrink-0 mt-0.5" />
+                      <span
+                        className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${
+                          plan.popular
+                            ? "bg-[#84c163] text-[#030303]"
+                            : "bg-[#006aff]/[0.08] text-[#006aff]"
+                        }`}
+                      >
+                        <Check className="h-2.5 w-2.5" strokeWidth={3} />
+                      </span>
                       <span>{feature}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
 
-              <Link
-                to={
-                  plan.price === "Hubungi Kami"
-                    ? ROUTES.KONTAK
-                    : ROUTES.AUTH.REGISTER
-                }
-                className={`w-full text-center py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-200 ${
-                  plan.popular
-                    ? "bg-[#84C163] text-white shadow-md shadow-[#84C163]/20 hover:bg-[#72ad52]"
-                    : "bg-slate-50 text-slate-700 hover:bg-slate-100"
-                }`}
-              >
-                {plan.cta}
-              </Link>
-            </div>
-          ))}
+                <Link
+                  to={isContact ? ROUTES.KONTAK : ROUTES.AUTH.REGISTER}
+                  className={`btn-site mt-8 w-full ${planButtonClass(plan.popular, isContact)}`}
+                >
+                  {plan.cta}
+                </Link>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
   );
 };
-

@@ -19,47 +19,58 @@ export const KontakPage: React.FC = () => {
         description="Hubungi tim Teratur.Id untuk konsultasi POS, demo produk, dan pertanyaan seputar manajemen stok serta laporan keuangan bisnis Anda."
         path={ROUTES.KONTAK}
       />
-      <div className="pt-2 sm:pt-4 pb-20 bg-slate-50 min-h-screen">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+
+      <section className="relative overflow-hidden bg-[#030303] text-white">
+        <div className="site-dot-grid pointer-events-none absolute inset-0 opacity-15" />
+        <div className="pointer-events-none absolute -right-24 top-0 h-[30rem] w-[30rem] rounded-full bg-[#006aff]/25 blur-[130px]" />
+
+        <div className="public-container relative pb-[clamp(9rem,16vw,12rem)] pt-[7.5rem] sm:pt-[8.5rem]">
           <nav
-            className="flex items-center gap-2 text-xs font-semibold text-slate-500 max-w-6xl mx-auto"
+            className="flex items-center gap-2 text-[0.72rem] font-medium text-white/45"
             aria-label="Breadcrumb"
           >
             <Link
               to={ROUTES.LANDING}
-              className="hover:text-[#84C163] transition-colors"
+              className="transition-colors hover:text-white"
             >
               Beranda
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-            <span className="text-slate-800">Kontak &amp; Konsultasi</span>
+            <ChevronRight className="h-3.5 w-3.5 text-white/25" />
+            <span className="text-white/85">Kontak &amp; Konsultasi</span>
           </nav>
 
           <div
-            className="text-center space-y-4 max-w-3xl mx-auto"
+            className="mt-8 max-w-3xl"
             data-reveal="fade-up"
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#84C163]/15 text-[#84C163] border border-[#84C163]/30 text-xs font-extrabold uppercase tracking-wider">
-              💬 Layanan Pelanggan TERATUR
+            <span className="motion-hero motion-hero-1 inline-flex items-center rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 public-eyebrow text-[#84c163]">
+              Layanan Pelanggan TERATUR
             </span>
-            <h1 className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight">
-              Ada Pertanyaan? Tim Kami Siap Membantu
+            <h1 className="motion-hero motion-hero-2 public-h1-page mt-5 text-white">
+              Ada Pertanyaan?{" "}
+              <span className="block text-[#84c163]">
+                Tim Kami Siap Membantu
+              </span>
             </h1>
-            <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
+            <p className="motion-hero motion-hero-3 mt-5 max-w-xl text-[0.94rem] leading-relaxed text-white/65 sm:text-[1rem]">
               Tim support &amp; konsultan bisnis kami siap merespons pertanyaan
               Anda dalam hitungan menit.
             </p>
           </div>
+        </div>
+      </section>
 
+      <section className="bg-white pb-[clamp(4rem,7vw,7rem)]">
+        <div className="public-container relative -mt-[clamp(5.5rem,11vw,8.5rem)]">
           <div
-            className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start"
+            className="grid grid-cols-1 gap-3 rounded-[2rem] border border-black/10 bg-[#f7f6f5] p-3 shadow-[0_30px_80px_rgba(3,3,3,0.12)] lg:grid-cols-12 lg:p-4"
             data-reveal="fade-up"
           >
             <ContactInfoPanel />
             <ContactForm />
           </div>
         </div>
-      </div>
+      </section>
     </PublicLayout>
   );
 };

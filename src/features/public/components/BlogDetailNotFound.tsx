@@ -5,19 +5,20 @@ import { ROUTES } from "@/shared/constants/routes";
 
 export const BlogDetailNotFound: React.FC = () => {
   return (
-    <div className="pt-36 pb-20 text-center space-y-4 max-w-md mx-auto">
-      <h2 className="text-3xl font-black text-slate-900">
-        Artikel Tidak Ditemukan
-      </h2>
-      <p className="text-slate-500 text-sm">
-        Artikel yang Anda cari tidak tersedia atau telah dipindahkan.
-      </p>
-      <Link
-        to={ROUTES.BLOG}
-        className="inline-flex items-center gap-2 bg-[#84C163] text-white px-5 py-2.5 rounded-xl font-bold text-xs"
-      >
-        <ArrowLeft className="w-4 h-4" /> Kembali ke Blog
-      </Link>
-    </div>
+    <section className="flex min-h-[70vh] items-center bg-[#f7f6f5] pb-20 pt-[9rem]">
+      <div className="public-container text-center" data-reveal="fade-up">
+        <span className="public-eyebrow text-[#006aff]">404 — Blog</span>
+        <h1 className="public-h2 mt-4">Artikel Tidak Ditemukan</h1>
+        <p className="public-lead mx-auto mt-4 max-w-md">
+          Artikel yang Anda cari tidak tersedia atau telah dipindahkan.
+        </p>
+        <Link
+          to={ROUTES.BLOG}
+          className="btn-site btn-site-dark mt-7"
+        >
+          <ArrowLeft className="h-4 w-4" /> Kembali ke Blog
+        </Link>
+      </div>
+    </section>
   );
 };

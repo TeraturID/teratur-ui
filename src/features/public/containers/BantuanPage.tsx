@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import { PublicLayout } from "@/app/layouts/PublicLayout";
 import { Seo } from "@/shared/ui/Seo";
 import { ROUTES } from "@/shared/constants/routes";
@@ -22,51 +22,69 @@ export const BantuanPage: React.FC = () => {
         description="Panduan penggunaan Teratur.Id, solusi kendala kasir, stok, QRIS, hardware, dan pertanyaan umum seputar aplikasi POS serta inventory."
         path={ROUTES.BANTUAN}
       />
-      <div className="pt-2 sm:pt-4 pb-20 bg-slate-50 min-h-screen">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+      <section className="relative overflow-hidden bg-[#f7f6f5] pb-12 pt-[7.5rem] sm:pb-16 sm:pt-[8.5rem]">
+        <div className="site-dot-grid pointer-events-none absolute inset-0 opacity-40" />
+        <div className="public-container relative">
           <nav
-            className="flex items-center gap-2 text-xs font-semibold text-slate-500 max-w-6xl mx-auto"
+            className="flex items-center gap-2 text-[0.72rem] font-medium text-[#737373]"
             aria-label="Breadcrumb"
           >
             <Link
               to={ROUTES.LANDING}
-              className="hover:text-[#84C163] transition-colors"
+              className="transition-colors hover:text-[#006aff]"
             >
               Beranda
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-            <span className="text-slate-800">Pusat Bantuan &amp; FAQ</span>
+            <ChevronRight className="h-3.5 w-3.5 text-black/25" />
+            <span className="text-[#030303]">Pusat Bantuan &amp; FAQ</span>
           </nav>
 
           <BantuanHeader
             searchTerm={searchTerm}
             onSearchChange={setSearchTerm}
           />
+        </div>
+      </section>
 
-          <BantuanCategoryCards />
+      <section className="bg-white pb-[clamp(4rem,7vw,7rem)] pt-10 sm:pt-14">
+        <div className="public-container">
+          <div className="mx-auto max-w-5xl">
+            <BantuanCategoryCards />
 
-          <FaqAccordion searchTerm={searchTerm} />
+            <div className="mt-10 sm:mt-14">
+              <FaqAccordion searchTerm={searchTerm} />
+            </div>
 
-          <div
-            className="bg-gradient-to-r from-slate-900 via-slate-800 to-[#1E293B] rounded-3xl p-8 text-white text-center space-y-4 border border-slate-700 shadow-xl"
-            data-reveal="fade-up"
-          >
-            <h3 className="text-2xl font-black">
-              Masih Punya Pertanyaan Lain?
-            </h3>
-            <p className="text-sm text-slate-300 max-w-lg mx-auto">
-              Tim spesialis bantuan pelanggan kami siap mendampingi Anda kapan
-              saja.
-            </p>
-            <Link
-              to={ROUTES.KONTAK}
-              className="inline-block bg-[#84C163] hover:bg-[#72ad52] text-white font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl transition shadow-lg shadow-[#84C163]/30"
+            <div
+              className="relative mt-10 overflow-hidden rounded-[2rem] bg-[#030303] p-8 text-center text-white sm:mt-14 sm:p-12"
+              data-reveal="fade-up"
             >
-              Hubungi Tim Customer Support
-            </Link>
+              <div className="site-dot-grid pointer-events-none absolute inset-0 opacity-15" />
+              <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#006aff]/30 blur-[90px]" />
+              <div className="relative">
+                <span className="public-eyebrow text-[#84c163]">
+                  Tim Customer Support
+                </span>
+                <h2 className="public-h3 mt-3 text-white">
+                  Masih Punya Pertanyaan Lain?
+                </h2>
+                <p className="mx-auto mt-3 max-w-lg text-[0.86rem] leading-relaxed text-white/60">
+                  Tim spesialis bantuan pelanggan kami siap mendampingi Anda
+                  kapan saja.
+                </p>
+                <Link
+                  to={ROUTES.KONTAK}
+                  className="btn-site btn-site-green mt-7"
+                >
+                  Hubungi Tim Customer Support
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
     </PublicLayout>
   );
 };

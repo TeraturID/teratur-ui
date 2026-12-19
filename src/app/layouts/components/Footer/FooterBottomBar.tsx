@@ -2,39 +2,26 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ROUTES } from "@/shared/constants/routes";
 
+const legalLink = "transition-colors hover:text-white";
+
 export const FooterBottomBar: React.FC = () => (
-  <>
-        <div className="pt-6 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500 gap-3 text-center md:text-left">
-          <p>
-            © {new Date().getFullYear()} Teratur.Id Platform. All rights
-            reserved.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link
-              to={ROUTES.BANTUAN}
-              className="hover:text-slate-300 transition-colors"
-            >
-              Pusat Bantuan
-            </Link>
-            <Link
-              to={ROUTES.KONTAK}
-              className="hover:text-slate-300 transition-colors"
-            >
-              Kontak Tim
-            </Link>
-            <Link
-              to={ROUTES.PRIVACY}
-              className="hover:text-slate-300 transition-colors"
-            >
-              Kebijakan Privasi
-            </Link>
-            <Link
-              to={ROUTES.TERMS}
-              className="hover:text-slate-300 transition-colors"
-            >
-              Syarat &amp; Ketentuan
-            </Link>
-          </div>
-        </div>
-  </>
+  <div className="flex flex-col items-center justify-between gap-4 pt-6 text-center text-[0.72rem] text-white/40 md:flex-row md:text-left">
+    <p>
+      © {new Date().getFullYear()} Teratur.Id Platform. All rights reserved.
+    </p>
+    <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+      <Link to={ROUTES.BANTUAN} className={legalLink}>
+        Pusat Bantuan
+      </Link>
+      <Link to={ROUTES.KONTAK} className={legalLink}>
+        Kontak Tim
+      </Link>
+      <Link to={ROUTES.PRIVACY} className={legalLink}>
+        Kebijakan Privasi
+      </Link>
+      <Link to={ROUTES.TERMS} className={legalLink}>
+        Syarat &amp; Ketentuan
+      </Link>
+    </div>
+  </div>
 );

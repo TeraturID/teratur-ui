@@ -6,44 +6,67 @@ interface BlogDetailBodyProps {
   post: BlogPost;
 }
 
+const renderFormattedText = (text: string) =>
+  text.split(/(\*\*[^*]+\*\*)/g).map((part, index) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return (
+        <strong key={index} className="font-semibold text-[#030303]">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return <React.Fragment key={index}>{part}</React.Fragment>;
+  });
+
 export const BlogDetailBody: React.FC<BlogDetailBodyProps> = ({ post }) => {
   return (
     <>
-      <div className="h-[300px] sm:h-[450px] rounded-3xl overflow-hidden shadow-xl border border-slate-200 relative">
+      <div
+        className="mt-8 overflow-hidden rounded-[1.75rem] border border-black/10 bg-[#030303] shadow-[0_24px_70px_rgba(3,3,3,0.12)]"
+        data-reveal="zoom"
+      >
         <img
           src={post.image}
           alt={post.title}
-          className="w-full h-full object-cover"
+          className="h-[17rem] w-full object-cover sm:h-[25rem] lg:h-[30rem]"
         />
       </div>
 
-      <div className="bg-white rounded-3xl p-6 sm:p-10 md:p-12 border border-slate-200 shadow-sm space-y-6 text-slate-700 leading-relaxed font-sans text-base sm:text-lg">
-        {post.content.map((paragraph, idx) => {
-          if (paragraph.startsWith("### ")) {
+      <div
+        className="mx-auto mt-8 max-w-3xl rounded-[1.75rem] border border-black/10 bg-white p-6 shadow-[0_20px_60px_rgba(3,3,3,0.04)] sm:mt-10 sm:p-10"
+        data-reveal="fade-up"
+      >
+        <div className="space-y-6">
+          {post.content.map((paragraph, index) => {
+            if (paragraph.startsWith("### ")) {
+              return (
+                <h2
+                  key={index}
+                  className="public-h3 border-t border-black/10 pt-7 text-[1.55rem] leading-tight first:border-t-0 first:pt-0"
+                >
+                  {paragraph.replace("### ", "")}
+                </h2>
+              );
+            }
             return (
-              <h3
-                key={idx}
-                className="text-xl sm:text-2xl font-black text-slate-900 pt-4 border-t border-slate-100"
+              <p
+                key={index}
+                className="whitespace-pre-line text-[0.94rem] leading-[1.85] text-[#4a4a4a] sm:text-base"
               >
-                {paragraph.replace("### ", "")}
-              </h3>
+                {renderFormattedText(paragraph)}
+              </p>
             );
-          }
-          return (
-            <p key={idx} className="text-slate-600 leading-relaxed">
-              {paragraph}
-            </p>
-          );
-        })}
+          })}
+        </div>
 
-        <div className="pt-6 border-t border-slate-100 flex flex-wrap items-center gap-2">
-          <span className="text-xs font-bold text-slate-400 flex items-center gap-1">
-            <Tag className="w-3.5 h-3.5" /> Topik:
+        <div className="mt-8 flex flex-wrap items-center gap-2 border-t border-black/10 pt-6">
+          <span className="flex items-center gap-1.5 text-[0.72rem] font-semibold text-[#8a8a8a]">
+            <Tag className="h-3.5 w-3.5" /> Topik:
           </span>
-          {post.tags.map((tag, tIdx) => (
+          {post.tags.map((tag) => (
             <span
-              key={tIdx}
-              className="px-3 py-1 bg-slate-100 text-slate-600 rounded-full text-xs font-bold hover:bg-[#84C163]/15 hover:text-[#84C163] transition cursor-pointer"
+              key={tag}
+              className="rounded-full bg-[#f7f6f5] px-3 py-1 text-[0.7rem] font-medium text-[#5f5f5f] transition-colors duration-300 hover:bg-[#eaf3ff] hover:text-[#006aff]"
             >
               #{tag}
             </span>

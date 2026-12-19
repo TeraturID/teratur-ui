@@ -1,47 +1,148 @@
-import React from "react";
-import { Flattext } from "@/shared/ui/Flattext";
+import React, { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { SHOWCASE_FEATURES } from "@/features/public/data/showcaseFeatures";
-import { FeatureLayoutOne } from "./FeatureLayoutOne";
-import { FeatureLayoutTwo } from "./FeatureLayoutTwo";
-import { FeatureLayoutThree } from "./FeatureLayoutThree";
+import { FeatureCarouselPanel } from "./FeatureCarouselPanel";
+
+const AUTO_ADVANCE_MS = 6500;
 
 export const FeaturesShowcase: React.FC = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [userPaused, setUserPaused] = useState(false);
+  const [isHovering, setIsHovering] = useState(false);
+  const isPaused = userPaused || isHovering;
+  const activeFeature = SHOWCASE_FEATURES[activeIndex];
+  const total = SHOWCASE_FEATURES.length;
+
+  useEffect(() => {
+    if (isPaused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setTimeout(() => {
+      setActiveIndex((previous) => (previous + 1) % total);
+    }, AUTO_ADVANCE_MS);
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, isPaused, total]);
+
+  const goToPrevious = () =>
+    setActiveIndex((previous) => (previous - 1 + total) % total);
+  const goToNext = () =>
+    setActiveIndex((previous) => (previous + 1) % total);
+
   return (
-    <div id="master" className="w-full overflow-hidden">
-      <section className="pt-20 pb-8 sm:pt-20 sm:pb-12 rounded-2xl">
+    <div id="master" className="scroll-mt-24 bg-white">
+      <div className="public-container pb-10 pt-[clamp(4rem,7.5vw,7.5rem)]">
         <div
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-end justify-between gap-4"
+          className="grid gap-6 lg:grid-cols-12 lg:items-end"
           data-reveal="fade-up"
         >
-          <div>
-            <Flattext text="Fitur Unggulan Teratur.Id" cls="text-blue-500/70" />
-            <h2 className=" inline-flex items-center  gap-1.5 text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 mt-3 tracking-tight">
+          <div className="lg:col-span-7">
+            <span className="public-eyebrow text-[#006aff]">
+              FITUR UNGGULAN TERATUR.ID
+            </span>
+            <h2 className="public-h2 mt-4 max-w-3xl">
               Kenali fitur yang bikin semuanya lebih teratur.
             </h2>
           </div>
-
-          <p className="text-sm sm:text-base text-slate-500 font-medium max-w-md leading-relaxed">
+          <p className="public-lead lg:col-span-5">
             Solusi lengkap pengelolaan stok, HPP, &amp; keuangan outlet Anda
             secara terstruktur tanpa proses manual yang rumit.
           </p>
         </div>
-      </section>
+      </div>
 
-      {SHOWCASE_FEATURES.map((feature, index) => {
-        if (feature.layout === "layout-1") {
-          return (
-            <FeatureLayoutOne
-              key={feature.id}
-              feature={feature}
-              index={index}
+      <div className="public-container pb-[clamp(4rem,7.5vw,7.5rem)]">
+        <div
+          className="rounded-[2rem] bg-[#f7f6f5] p-4 sm:p-6 lg:p-8"
+          data-reveal="fade-up"
+          onMouseEnter={() => setIsHovering(true)}
+          onMouseLeave={() => setIsHovering(false)}
+        >
+          <div className="flex flex-col gap-4 border-b border-black/10 pb-5 lg:flex-row lg:items-center lg:justify-between">
+            <div
+              role="tablist"
+              aria-label="Fitur unggulan Teratur.Id"
+              className="flex flex-wrap items-center gap-2"
+            >
+              {SHOWCASE_FEATURES.map((feature, index) => {
+                const selected = activeIndex === index;
+                return (
+                  <button
+                    key={feature.id}
+                    id={`feature-tab-${index}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    aria-controls={`feature-panel-${index}`}
+                    onClick={() => setActiveIndex(index)}
+                    className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-[0.78rem] font-semibold transition-[background-color,color,transform] duration-300 ${
+                      selected
+                        ? "bg-[#030303] text-white"
+                        : "text-[#5f5f5f] hover:bg-black/5 hover:text-[#030303]"
+                    }`}
+                  >
+                    <span
+                      className={`font-mono text-[0.62rem] ${
+                        selected ? "text-[#84c163]" : "text-black/35"
+                      }`}
+                    >
+                      0{index + 1}
+                    </span>
+                    {feature.title}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setUserPaused((previous) => !previous)}
+                aria-label={
+                  userPaused ? "Lanjutkan rotasi fitur" : "Jeda rotasi fitur"
+                }
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white text-[#030303] transition-colors hover:bg-[#030303] hover:text-white"
+              >
+                {userPaused ? (
+                  <Play className="h-3.5 w-3.5" />
+                ) : (
+                  <Pause className="h-3.5 w-3.5" />
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={goToPrevious}
+                aria-label="Fitur sebelumnya"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white text-[#030303] transition-colors hover:bg-[#030303] hover:text-white"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={goToNext}
+                aria-label="Fitur berikutnya"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white text-[#030303] transition-colors hover:bg-[#030303] hover:text-white"
+              >
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-4 h-[2px] w-full overflow-hidden bg-black/10">
+            <span
+              key={`${activeIndex}-${isPaused}`}
+              className="feature-progress block h-full bg-[#006aff]"
+              style={{ animationPlayState: isPaused ? "paused" : "running" }}
             />
-          );
-        }
-        if (feature.layout === "layout-2") {
-          return <FeatureLayoutTwo key={feature.id} feature={feature} />;
-        }
-        return <FeatureLayoutThree key={feature.id} feature={feature} />;
-      })}
+          </div>
+
+          <FeatureCarouselPanel
+            key={activeFeature.id}
+            feature={activeFeature}
+            activeIndex={activeIndex}
+            total={total}
+            onSelect={setActiveIndex}
+          />
+        </div>
+      </div>
     </div>
   );
 };

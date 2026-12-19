@@ -24,7 +24,7 @@ export const FloatingContactWidget: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 font-sans antialiased flex flex-col items-end gap-3">
+    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3 font-sans antialiased sm:bottom-6 sm:right-6">
       {isOpen && (
         <FloatingContactPanel
           selectedTopic={selectedTopic}
@@ -38,22 +38,21 @@ export const FloatingContactWidget: React.FC = () => {
       <button
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label={isOpen ? "Tutup widget kontak" : "Hubungi kami"}
-        className={`motion-pop-in flex items-center gap-2.5 px-5 py-3.5 rounded-xl shadow-[0_6px_24px_rgba(132,193,99,0.40)] transition-all duration-200 focus:outline-none active:scale-[0.97] ${
+        className={`motion-pop-in flex items-center gap-2.5 rounded-[0.9rem] border px-4 py-3.5 shadow-[0_14px_36px_rgba(0,106,255,0.32)] transition-[background-color,border-color,transform] duration-300 focus:outline-none sm:px-5 ${
           isOpen
-            ? "bg-slate-800 hover:bg-slate-700 text-white"
-            : "bg-[#84C163] hover:bg-[#72ad52] text-white"
+            ? "border-white/15 bg-[#030303] text-white hover:bg-[#1a1a1a]"
+            : "border-transparent bg-[#006aff] text-white hover:-translate-y-0.5 hover:bg-[#0055cc]"
         }`}
       >
         {isOpen ? (
-          <X className="w-5 h-5" />
+          <X className="h-5 w-5" />
         ) : (
-          <MessageSquare className="w-5 h-5" />
+          <MessageSquare className="h-5 w-5" />
         )}
-        <span className="font-bold text-[14px] tracking-tight">
+        <span className="hidden text-[0.88rem] font-semibold tracking-[-0.01em] sm:inline">
           {isOpen ? "Tutup" : "Hubungi kami"}
         </span>
       </button>
-
     </div>
   );
 };
