@@ -102,13 +102,7 @@ export const FAQ: React.FC = () => {
                   </span>
                 </button>
 
-                <div
-                  className="grid transition-[grid-template-rows,opacity] duration-300 ease-out"
-                  style={{
-                    gridTemplateRows: isOpen ? "1fr" : "0fr",
-                    opacity: isOpen ? 1 : 0,
-                  }}
-                >
+                <div className="grid grid-rows-[0fr] opacity-0 transition-[opacity] duration-300 ease-out data-[open=true]:grid-rows-[1fr] data-[open=true]:opacity-100 motion-reduce:transition-none" data-open={isOpen}>
                   <div className="overflow-hidden">
                     <p className="max-w-2xl pb-6 text-[0.86rem] leading-relaxed text-[#5f5f5f] sm:pl-9">
                       {item.answer}

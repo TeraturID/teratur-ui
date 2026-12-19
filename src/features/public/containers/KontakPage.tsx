@@ -9,7 +9,7 @@ import { ContactForm } from "@/features/public/components/ContactForm";
 
 export const KontakPage: React.FC = () => {
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo(0, 0);
   }, []);
 
   return (

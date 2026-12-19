@@ -1,5 +1,9 @@
 import React from "react";
 import { Play } from "lucide-react";
+import { buildUnsplashSrcSet } from "@/shared/lib/image";
+
+const VIDEO_POSTER =
+  "https://images.unsplash.com/photo-1586880244406-556ebe35f282?q=80&w=1200&auto=format&fit=crop";
 
 interface VideoIdleScreenProps {
   isActive: boolean;
@@ -20,8 +24,14 @@ export const VideoIdleScreen: React.FC<VideoIdleScreenProps> = ({
       }`}
     >
       <img
-        src="https://images.unsplash.com/photo-1586880244406-556ebe35f282?q=80&w=1400&auto=format&fit=crop"
+        src={VIDEO_POSTER}
+        srcSet={buildUnsplashSrcSet(VIDEO_POSTER, [480, 900, 1200])}
+        sizes="(min-width: 1024px) 900px, 92vw"
+        width={1200}
+        height={675}
         alt=""
+        loading="lazy"
+        decoding="async"
         className="absolute inset-0 h-full w-full object-cover opacity-30 transition-transform duration-700 ease-out group-hover:scale-[1.03]"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-[#030303] via-[#030303]/75 to-[#030303]/35" />

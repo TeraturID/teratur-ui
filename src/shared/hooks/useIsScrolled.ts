@@ -1,23 +1,28 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export const useIsScrolled = (threshold = 8) => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const lastValue = useRef(false);
 
   useEffect(() => {
     let frame = 0;
 
-    const update = () => {
-      cancelAnimationFrame(frame);
+    const schedule = () => {
+      if (frame) return;
       frame = requestAnimationFrame(() => {
-        setIsScrolled(window.scrollY > threshold);
+        frame = 0;
+        const next = window.scrollY > threshold;
+        if (next === lastValue.current) return;
+        lastValue.current = next;
+        setIsScrolled(next);
       });
     };
 
-    update();
-    window.addEventListener("scroll", update, { passive: true });
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
     return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", update);
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
     };
   }, [threshold]);
 

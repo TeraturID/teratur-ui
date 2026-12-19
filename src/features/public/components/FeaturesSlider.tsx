@@ -1,26 +1,46 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { SHOWCASE_FEATURES } from "@/features/public/data/showcaseFeatures";
 import { FeatureCarouselPanel } from "./FeatureCarouselPanel";
+import { usePageVisible } from "@/shared/hooks/usePageVisible";
 
 const AUTO_ADVANCE_MS = 6500;
+const total = SHOWCASE_FEATURES.length;
 
 export const FeaturesShowcase: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [userPaused, setUserPaused] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
-  const isPaused = userPaused || isHovering;
+  const [isInView, setIsInView] = useState(false);
+  const pageVisible = usePageVisible();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const isPaused = userPaused || isHovering || !isInView || !pageVisible;
   const activeFeature = SHOWCASE_FEATURES[activeIndex];
-  const total = SHOWCASE_FEATURES.length;
 
   useEffect(() => {
     if (isPaused) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      document.documentElement.classList.contains("low-end-device")
+    ) {
+      return;
+    }
     const timer = window.setTimeout(() => {
       setActiveIndex((previous) => (previous + 1) % total);
     }, AUTO_ADVANCE_MS);
     return () => window.clearTimeout(timer);
-  }, [activeIndex, isPaused, total]);
+  }, [activeIndex, isPaused]);
+
+  useEffect(() => {
+    const element = rootRef.current;
+    if (!element || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => setIsInView(Boolean(entries[0]?.isIntersecting)),
+      { threshold: 0.08 },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   const goToPrevious = () =>
     setActiveIndex((previous) => (previous - 1 + total) % total);
@@ -28,7 +48,7 @@ export const FeaturesShowcase: React.FC = () => {
     setActiveIndex((previous) => (previous + 1) % total);
 
   return (
-    <div id="master" className="scroll-mt-24 bg-white">
+    <div id="master" ref={rootRef} className="scroll-mt-24 bg-white">
       <div className="public-container pb-10 pt-[clamp(4rem,7.5vw,7.5rem)]">
         <div
           className="grid gap-6 lg:grid-cols-12 lg:items-end"
@@ -73,7 +93,7 @@ export const FeaturesShowcase: React.FC = () => {
                     aria-selected={selected}
                     aria-controls={`feature-panel-${index}`}
                     onClick={() => setActiveIndex(index)}
-                    className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-[0.78rem] font-semibold transition-[background-color,color,transform] duration-300 ${
+                    className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-[0.78rem] font-semibold transition-[background-color,color] duration-300 ${
                       selected
                         ? "bg-[#030303] text-white"
                         : "text-[#5f5f5f] hover:bg-black/5 hover:text-[#030303]"
@@ -135,7 +155,6 @@ export const FeaturesShowcase: React.FC = () => {
           </div>
 
           <FeatureCarouselPanel
-            key={activeFeature.id}
             feature={activeFeature}
             activeIndex={activeIndex}
             total={total}

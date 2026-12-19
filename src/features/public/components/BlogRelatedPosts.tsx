@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Clock } from "lucide-react";
 import type { BlogPost } from "@/features/public/data/blogData";
+import { buildUnsplashSrcSet } from "@/shared/lib/image";
 
 interface BlogRelatedPostsProps {
   relatedPosts: BlogPost[];
@@ -25,7 +26,13 @@ export const BlogRelatedPosts: React.FC<BlogRelatedPostsProps> = ({
             <div className="h-24 w-24 shrink-0 overflow-hidden rounded-[1rem] bg-[#f7f6f5] sm:h-28 sm:w-28">
               <img
                 src={rel.image}
+                srcSet={buildUnsplashSrcSet(rel.image, [240, 360, 480])}
+                sizes="112px"
+                width={480}
+                height={480}
                 alt={rel.title}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
               />
             </div>

@@ -311,13 +311,11 @@
   transition:
     transform 360ms var(--site-ease),
     border-color 360ms var(--site-ease),
-    box-shadow 360ms var(--site-ease),
     background-color 360ms var(--site-ease);
 }
 
 .site-card:hover {
   border-color: rgba(3, 3, 3, 0.2);
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.08);
   transform: translateY(-4px);
 }
 
@@ -372,6 +370,11 @@
   display: flex;
   width: max-content;
   animation: site-marquee-scroll 34s linear infinite;
+}
+
+.site-marquee[data-paused="true"] .site-marquee-track,
+html.low-end-device .site-marquee-track {
+  animation-play-state: paused;
 }
 
 .site-marquee:hover .site-marquee-track {
@@ -446,6 +449,18 @@
   }
 }
 
+.hero-primary-layer {
+  clip-path: inset(0px round calc(var(--scroll-progress, 0) * 2.5rem));
+  transform: translate3d(0, calc(var(--scroll-progress, 0) * -7svh), 0)
+    scale(calc(1 - var(--scroll-progress, 0) * 0.12));
+  opacity: calc(1 - var(--scroll-progress, 0) * 1.05);
+  will-change: transform, clip-path, opacity;
+}
+
+.hero-secondary-layer {
+  opacity: 1;
+}
+
 .hero-bg-image {
   animation: site-hero-drift 18s ease-in-out infinite alternate;
 }
@@ -491,7 +506,12 @@
 
 .site-parallax {
   transform: scale(1.08);
-  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-parallax {
+    will-change: transform;
+  }
 }
 
 @supports (animation-timeline: view()) {
@@ -559,6 +579,7 @@
     clip-path: none !important;
     opacity: 1 !important;
     transform: none !important;
+    will-change: auto;
   }
 
   .hero-secondary-layer {
@@ -596,6 +617,7 @@
     clip-path: none !important;
     opacity: 1 !important;
     transform: none !important;
+    will-change: auto;
   }
 
   .hero-secondary-layer {

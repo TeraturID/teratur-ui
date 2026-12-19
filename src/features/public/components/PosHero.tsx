@@ -2,6 +2,10 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { ROUTES } from "@/shared/constants/routes";
+import { buildUnsplashSrcSet } from "@/shared/lib/image";
+
+const POS_HERO_IMAGE =
+  "https://images.unsplash.com/photo-1556740758-90de374c12ad?q=80&w=1000&auto=format&fit=crop";
 
 export const PosHero: React.FC = () => {
   return (
@@ -61,8 +65,14 @@ export const PosHero: React.FC = () => {
         <div className="motion-hero-visual relative lg:col-span-5">
           <div className="site-image-frame border border-white/10 shadow-[0_30px_70px_rgba(0,0,0,0.4)]">
             <img
-              src="https://images.unsplash.com/photo-1556740758-90de374c12ad?q=80&w=1000&auto=format&fit=crop"
+              src={POS_HERO_IMAGE}
+              srcSet={buildUnsplashSrcSet(POS_HERO_IMAGE, [480, 720, 1000])}
+              sizes="(min-width: 1024px) 40vw, 92vw"
+              width={1000}
+              height={1250}
               alt="POS Kasir TERATUR"
+              fetchPriority="high"
+              decoding="async"
               className="aspect-[4/5] w-full object-cover"
             />
           </div>

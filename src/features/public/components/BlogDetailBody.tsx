@@ -1,6 +1,7 @@
 import React from "react";
 import { Tag } from "lucide-react";
 import type { BlogPost } from "@/features/public/data/blogData";
+import { buildUnsplashSrcSet } from "@/shared/lib/image";
 
 interface BlogDetailBodyProps {
   post: BlogPost;
@@ -27,7 +28,13 @@ export const BlogDetailBody: React.FC<BlogDetailBodyProps> = ({ post }) => {
       >
         <img
           src={post.image}
+          srcSet={buildUnsplashSrcSet(post.image, [640, 960, 1200])}
+          sizes="(min-width: 1024px) 900px, 92vw"
+          width={1200}
+          height={675}
           alt={post.title}
+          fetchPriority="high"
+          decoding="async"
           className="h-[17rem] w-full object-cover sm:h-[25rem] lg:h-[30rem]"
         />
       </div>

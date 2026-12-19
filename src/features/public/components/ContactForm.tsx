@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Send } from "lucide-react";
 import { toast } from "sonner";
 import { ContactSuccessState } from "./ContactSuccessState";
@@ -10,12 +10,20 @@ const LABEL_CLASS =
 
 export const ContactForm: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
+  const resetTimer = useRef<number | null>(null);
   const [formData, setFormData] = useState({
     nama: "",
     email: "",
     whatsapp: "",
     pesan: "",
   });
+
+  useEffect(
+    () => () => {
+      if (resetTimer.current) window.clearTimeout(resetTimer.current);
+    },
+    [],
+  );
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -24,7 +32,8 @@ export const ContactForm: React.FC = () => {
     toast.success(
       "Pesan Anda sudah diterima. Tim Teratur.Id akan menghubungi Anda.",
     );
-    setTimeout(() => {
+    if (resetTimer.current) window.clearTimeout(resetTimer.current);
+    resetTimer.current = window.setTimeout(() => {
       setSubmitted(false);
       setFormData({ nama: "", email: "", whatsapp: "", pesan: "" });
     }, 4000);

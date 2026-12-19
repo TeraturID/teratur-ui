@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { MessageSquare, X } from "lucide-react";
 import {
   WHATSAPP_NUMBER,
@@ -9,10 +9,19 @@ import { FloatingContactPanel } from "./FloatingContactPanel";
 export const FloatingContactWidget: React.FC = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [selectedTopic, setSelectedTopic] = useState<TopicOption | null>(null);
+  const resetTimer = useRef<number | null>(null);
+
+  useEffect(
+    () => () => {
+      if (resetTimer.current) window.clearTimeout(resetTimer.current);
+    },
+    [],
+  );
 
   const handleClose = () => {
     setIsOpen(false);
-    setTimeout(() => setSelectedTopic(null), 250);
+    if (resetTimer.current) window.clearTimeout(resetTimer.current);
+    resetTimer.current = window.setTimeout(() => setSelectedTopic(null), 250);
   };
 
   const handleWhatsAppRedirect = () => {

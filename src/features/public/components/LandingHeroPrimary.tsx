@@ -1,4 +1,4 @@
-import React from "react";
+import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -7,6 +7,11 @@ import {
   PlayCircle,
 } from "lucide-react";
 import { ROUTES } from "@/shared/constants/routes";
+import { buildUnsplashSrcSet } from "@/shared/lib/image";
+
+const HERO_IMAGE =
+  "https://images.unsplash.com/photo-1552566626-52f8b828add9?q=85&w=1600&auto=format&fit=crop";
+const HERO_SRCSET = buildUnsplashSrcSet(HERO_IMAGE, [640, 960, 1280, 1600]);
 
 const highlights = [
   "Auto Stock Deduction per gram",
@@ -19,8 +24,14 @@ export const LandingHeroPrimary: React.FC = () => {
   return (
     <div className="relative flex h-full min-h-svh flex-1 flex-col overflow-hidden bg-[#030303] text-white">
       <img
-        src="https://images.unsplash.com/photo-1552566626-52f8b828add9?q=85&w=2000&auto=format&fit=crop"
+        src={HERO_IMAGE}
+        srcSet={HERO_SRCSET}
+        sizes="100vw"
+        width={1600}
+        height={900}
         alt="Suasana operasional cafe dengan kasir dan pelanggan"
+        fetchPriority="high"
+        decoding="async"
         className="hero-bg-image absolute inset-0 h-full w-full object-cover opacity-65"
       />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(3,3,3,0.78)_0%,rgba(3,3,3,0.28)_42%,rgba(3,3,3,0.92)_100%)]" />
@@ -40,19 +51,19 @@ export const LandingHeroPrimary: React.FC = () => {
           <h1 className="public-h1 max-w-5xl text-white">
             <span
               className="hero-line"
-              style={{ "--line-delay": "40ms" } as React.CSSProperties}
+              style={{ "--line-delay": "40ms" } as CSSProperties}
             >
               <span>Kelola bisnis &amp;</span>
             </span>
             <span
               className="hero-line"
-              style={{ "--line-delay": "150ms" } as React.CSSProperties}
+              style={{ "--line-delay": "150ms" } as CSSProperties}
             >
               <span>stok kasir</span>
             </span>
             <span
               className="hero-line text-[#84c163]"
-              style={{ "--line-delay": "260ms" } as React.CSSProperties}
+              style={{ "--line-delay": "260ms" } as CSSProperties}
             >
               <span>lebih teratur.</span>
             </span>
@@ -67,10 +78,7 @@ export const LandingHeroPrimary: React.FC = () => {
               </p>
 
               <div className="motion-hero motion-hero-4 mt-6 flex flex-wrap items-center gap-3">
-                <Link
-                  to="/#simulasi"
-                  className="btn-site btn-site-primary"
-                >
+                <Link to="/#simulasi" className="btn-site btn-site-primary">
                   Coba Simulator Kasir
                   <ArrowRight className="h-4 w-4" />
                 </Link>

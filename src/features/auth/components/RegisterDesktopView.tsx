@@ -1,5 +1,8 @@
 import React from "react";
-import { IloveTeraturBgAuth } from "@/shared/assets";
+import {
+  IloveTeraturBgAuth,
+  IloveTeraturBgAuthSrcSet,
+} from "@/shared/assets";
 import type { RegisterFlow } from "@/features/auth/hooks/useRegisterFlow";
 import { AuthBrand } from "./ui/AuthBrand";
 import { RegisterBrandingPanel } from "./RegisterBrandingPanel";
@@ -18,14 +21,18 @@ export const RegisterDesktopView: React.FC<RegisterDesktopViewProps> = ({
   const { step, totalSteps, goBack, formData, setFormData, otp, setOtp } = flow;
 
   return (
-    <div
-      className="relative hidden min-h-dvh overflow-hidden bg-[#1a1a1a] lg:block"
-      style={{
-        backgroundImage: `url(${IloveTeraturBgAuth})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
-    >
+    <div className="relative hidden min-h-dvh overflow-hidden bg-[#1a1a1a] lg:block">
+      <img
+        src={IloveTeraturBgAuth}
+        srcSet={IloveTeraturBgAuthSrcSet}
+        sizes="(min-width: 1440px) 1440px, 100vw"
+        width={1440}
+        height={810}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-[#0a0a0a]/55"

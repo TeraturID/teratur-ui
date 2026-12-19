@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Attachment, ChatMessage } from "@/features/chat-ai/types";
 import { now } from "@/features/chat-ai/data/chatHelpers";
 import { generateAiResponse } from "@/features/chat-ai/data/generateAiResponse";
@@ -24,6 +24,15 @@ export const useChatSender = ({
   const [inputValue, setInputValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const timersRef = useRef<number[]>([]);
+
+  useEffect(
+    () => () => {
+      timersRef.current.forEach((id) => window.clearTimeout(id));
+      timersRef.current = [];
+    },
+    [],
+  );
 
   // Koneksi BE via useAi
   const { sendMessage } = useAi();
@@ -89,7 +98,7 @@ export const useChatSender = ({
         setIsTyping(false);
       };
 
-      setTimeout(proceedAi, 800);
+      timersRef.current.push(window.setTimeout(proceedAi, 800));
     },
     [
       inputValue,
@@ -105,7 +114,9 @@ export const useChatSender = ({
   const handleCopy = (id: string, text: string) => {
     navigator.clipboard.writeText(text);
     setCopiedId(id);
-    setTimeout(() => setCopiedId(null), 2000);
+    timersRef.current.push(
+      window.setTimeout(() => setCopiedId(null), 2000),
+    );
   };
 
   return {

@@ -2,7 +2,10 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { ROUTES } from "@/shared/constants/routes";
-import { IloveTeraturLogo } from "@/shared/assets";
+import {
+  IloveTeraturLogo,
+  IloveTeraturLogoDimensions,
+} from "@/shared/assets";
 
 export const CTASection: React.FC = () => {
   return (
@@ -22,6 +25,10 @@ export const CTASection: React.FC = () => {
           <img
             src={IloveTeraturLogo}
             alt="Teratur Logo"
+            width={IloveTeraturLogoDimensions.width}
+            height={IloveTeraturLogoDimensions.height}
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-contain"
           />
         </div>

@@ -12,7 +12,7 @@ export const BlogDetailPage: React.FC = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo(0, 0);
   }, [id]);
 
   const post = BLOG_POSTS.find((p) => p.id === id);

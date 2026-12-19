@@ -1,12 +1,14 @@
 import React from "react";
 import { Seo } from "@/shared/ui/Seo";
 import { ROUTES } from "@/shared/constants/routes";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { useRegisterFlow } from "@/features/auth/hooks/useRegisterFlow";
 import { RegisterMobileView } from "@/features/auth/components/RegisterMobileView";
 import { RegisterDesktopView } from "@/features/auth/components/RegisterDesktopView";
 
 export const RegisterContainer: React.FC = () => {
   const flow = useRegisterFlow();
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
 
   return (
     <>
@@ -16,8 +18,11 @@ export const RegisterContainer: React.FC = () => {
         path={ROUTES.AUTH.REGISTER}
         noIndex
       />
-      <RegisterMobileView flow={flow} />
-      <RegisterDesktopView flow={flow} />
+      {isDesktop ? (
+        <RegisterDesktopView flow={flow} />
+      ) : (
+        <RegisterMobileView flow={flow} />
+      )}
     </>
   );
 };

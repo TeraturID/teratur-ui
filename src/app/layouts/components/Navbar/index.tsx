@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
 import { MobileNavMenu } from "./MobileNavMenu";
@@ -11,7 +11,13 @@ import { useNavbarState } from "./useNavbarState";
 
 const NavbarContent: React.FC<{ pathname: string }> = ({ pathname }) => {
   const headerRef = useRef<HTMLElement>(null);
+  const [mobileMenuMounted, setMobileMenuMounted] = useState(false);
   const nav = useNavbarState(pathname, headerRef);
+
+  const handleMobileToggle = () => {
+    if (!nav.mobileMenuOpen) setMobileMenuMounted(true);
+    nav.toggleMobileMenu();
+  };
 
   return (
     <header
@@ -74,7 +80,7 @@ const NavbarContent: React.FC<{ pathname: string }> = ({ pathname }) => {
           />
           <button
             type="button"
-            onClick={nav.toggleMobileMenu}
+            onClick={handleMobileToggle}
             className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-opacity duration-200 hover:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current motion-reduce:transition-none lg:hidden"
             aria-label={
               nav.mobileMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"
@@ -106,14 +112,15 @@ const NavbarContent: React.FC<{ pathname: string }> = ({ pathname }) => {
         onMouseLeave={nav.scheduleClose}
       />
 
-      {createPortal(
-        <MobileNavMenu
-          open={nav.mobileMenuOpen}
-          onNavigate={nav.closeMobileMenu}
-          onClose={nav.closeMobileMenu}
-        />,
-        document.body,
-      )}
+      {mobileMenuMounted &&
+        createPortal(
+          <MobileNavMenu
+            open={nav.mobileMenuOpen}
+            onNavigate={nav.closeMobileMenu}
+            onClose={nav.closeMobileMenu}
+          />,
+          document.body,
+        )}
     </header>
   );
 };

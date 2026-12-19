@@ -4,6 +4,7 @@ import { Sidebar } from "@/app/layouts/components/Sidebar";
 import { MobileSidebar } from "@/app/layouts/components/MobileSidebar";
 import { SidebarHeader } from "@/app/layouts/components/SidebarHeader";
 import { PromoCarousel } from "@/app/layouts/components/PromoCarousel";
+import { AppThemeProvider } from "@/shared/ui/ThemeConfig";
 
 const { Content } = Layout;
 const { useBreakpoint } = Grid;
@@ -13,7 +14,7 @@ interface MainLayoutProps {
   showPromo?: boolean;
 }
 
-export const MainLayout: React.FC<MainLayoutProps> = ({
+const MainLayoutContent: React.FC<MainLayoutProps> = ({
   children,
   showPromo = true,
 }) => {
@@ -69,3 +70,9 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
     </Layout>
   );
 };
+
+export const MainLayout: React.FC<MainLayoutProps> = (props) => (
+  <AppThemeProvider>
+    <MainLayoutContent {...props} />
+  </AppThemeProvider>
+);

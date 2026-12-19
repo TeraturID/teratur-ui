@@ -1,12 +1,14 @@
 import React from "react";
 import { Seo } from "@/shared/ui/Seo";
 import { ROUTES } from "@/shared/constants/routes";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { useLoginForm } from "@/features/auth/hooks/useLoginForm";
 import { LoginMobileView } from "@/features/auth/components/LoginMobileView";
 import { LoginDesktopView } from "@/features/auth/components/LoginDesktopView";
 
 export const LoginContainer: React.FC = () => {
   const sharedProps = useLoginForm();
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
 
   return (
     <>
@@ -16,8 +18,11 @@ export const LoginContainer: React.FC = () => {
         path={ROUTES.AUTH.LOGIN}
         noIndex
       />
-      <LoginMobileView {...sharedProps} />
-      <LoginDesktopView {...sharedProps} />
+      {isDesktop ? (
+        <LoginDesktopView {...sharedProps} />
+      ) : (
+        <LoginMobileView {...sharedProps} />
+      )}
     </>
   );
 };

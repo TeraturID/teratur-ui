@@ -2,6 +2,10 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, MoveRight } from "lucide-react";
 import { ROUTES } from "@/shared/constants/routes";
+import { buildUnsplashSrcSet } from "@/shared/lib/image";
+
+const FINANCE_IMAGE =
+  "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=1000&auto=format&fit=crop";
 
 export const FinancialReportSection: React.FC = () => {
   return (
@@ -13,9 +17,14 @@ export const FinancialReportSection: React.FC = () => {
         >
           <div className="site-image-frame aspect-[4/5] w-full shadow-[0_30px_70px_rgba(0,0,0,0.1)]">
             <img
-              src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=1000&auto=format&fit=crop"
+              src={FINANCE_IMAGE}
+              srcSet={buildUnsplashSrcSet(FINANCE_IMAGE, [480, 720, 1000])}
+              sizes="(min-width: 1024px) 38vw, 92vw"
+              width={1000}
+              height={1250}
               alt="Manajemen Keuangan Outlet"
               loading="lazy"
+              decoding="async"
               className="site-parallax h-full w-full object-cover"
             />
           </div>

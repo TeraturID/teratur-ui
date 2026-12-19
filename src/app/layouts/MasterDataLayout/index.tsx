@@ -4,6 +4,7 @@ import { Sidebar } from "@/app/layouts/components/Sidebar";
 import { MobileSidebar } from "@/app/layouts/components/MobileSidebar";
 import { SidebarHeader } from "@/app/layouts/components/SidebarHeader";
 import { PromoCarousel } from "@/app/layouts/components/PromoCarousel";
+import { AppThemeProvider } from "@/shared/ui/ThemeConfig";
 
 const { Content } = Layout;
 const { useBreakpoint } = Grid;
@@ -12,7 +13,7 @@ interface MasterDataLayoutProps {
   children: React.ReactNode;
 }
 
-export const MasterDataLayout: React.FC<MasterDataLayoutProps> = ({ children }) => {
+const MasterDataLayoutContent: React.FC<MasterDataLayoutProps> = ({ children }) => {
   const [collapsed, setCollapsed] = useState(false);
   const {
     token: { colorBgContainer, borderRadiusLG },
@@ -74,3 +75,9 @@ export const MasterDataLayout: React.FC<MasterDataLayoutProps> = ({ children }) 
     </Layout>
   );
 };
+
+export const MasterDataLayout: React.FC<MasterDataLayoutProps> = (props) => (
+  <AppThemeProvider>
+    <MasterDataLayoutContent {...props} />
+  </AppThemeProvider>
+);

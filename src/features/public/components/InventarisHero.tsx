@@ -2,6 +2,10 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { AlertTriangle, ArrowRight, CheckCircle2 } from "lucide-react";
 import { ROUTES } from "@/shared/constants/routes";
+import { buildUnsplashSrcSet } from "@/shared/lib/image";
+
+const INVENTORY_HERO_IMAGE =
+  "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1000&auto=format&fit=crop";
 
 export const InventarisHero: React.FC = () => {
   return (
@@ -57,8 +61,14 @@ export const InventarisHero: React.FC = () => {
         <div className="motion-hero-visual relative lg:col-span-5">
           <div className="site-image-frame border border-white/10 shadow-[0_30px_70px_rgba(0,0,0,0.4)]">
             <img
-              src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1000&auto=format&fit=crop"
+              src={INVENTORY_HERO_IMAGE}
+              srcSet={buildUnsplashSrcSet(INVENTORY_HERO_IMAGE, [480, 720, 1000])}
+              sizes="(min-width: 1024px) 40vw, 92vw"
+              width={1000}
+              height={1250}
               alt="Manajemen Inventaris TERATUR"
+              fetchPriority="high"
+              decoding="async"
               className="aspect-[4/5] w-full object-cover"
             />
           </div>

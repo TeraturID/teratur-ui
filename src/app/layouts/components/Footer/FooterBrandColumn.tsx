@@ -1,5 +1,8 @@
 import React from "react";
-import { IloveTeraturLogo } from "@/shared/assets";
+import {
+  IloveTeraturLogo,
+  IloveTeraturLogoDimensions,
+} from "@/shared/assets";
 
 export const FooterBrandColumn: React.FC = () => (
   <div className="space-y-5 lg:col-span-4">
@@ -8,6 +11,10 @@ export const FooterBrandColumn: React.FC = () => (
         <img
           src={IloveTeraturLogo}
           alt="Teratur Logo"
+          width={IloveTeraturLogoDimensions.width}
+          height={IloveTeraturLogoDimensions.height}
+          loading="lazy"
+          decoding="async"
           className="h-full w-full object-contain"
         />
       </div>

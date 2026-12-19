@@ -5,6 +5,7 @@ import {
   AUDIENCE_ITEMS,
   AUDIENCE_STATS,
 } from "@/features/public/data/audienceData";
+import { buildUnsplashSrcSet } from "@/shared/lib/image";
 
 export const AudienceShowcase: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -49,7 +50,7 @@ export const AudienceShowcase: React.FC = () => {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setActiveIndex(index)}
-                className={`group relative overflow-hidden rounded-[1.75rem] bg-[#030303] text-left text-white transition-[min-height,flex-grow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                className={`audience-panel group relative overflow-hidden rounded-[1.75rem] bg-[#030303] text-left text-white transition-[transform,flex-grow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
                   active
                     ? "min-h-[25rem] lg:min-h-0"
                     : "min-h-[5.5rem] lg:min-h-0"
@@ -58,16 +59,21 @@ export const AudienceShowcase: React.FC = () => {
               >
                 <img
                   src={item.image}
+                  srcSet={buildUnsplashSrcSet(item.image, [480, 720, 960])}
+                  sizes="(min-width: 1024px) 45vw, 92vw"
+                  width={960}
+                  height={640}
                   alt={item.title}
                   loading="lazy"
-                  className={`absolute inset-0 h-full w-full object-cover transition-[transform,opacity] duration-700 ease-out ${
+                  decoding="async"
+                  className={`audience-image absolute inset-0 h-full w-full object-cover transition-[transform,opacity] duration-500 ease-out motion-reduce:transition-none ${
                     active
                       ? "scale-100 opacity-65"
-                      : "scale-110 opacity-35 group-hover:opacity-50"
+                      : "scale-105 opacity-35 group-hover:opacity-50"
                   }`}
                 />
                 <span
-                  className={`absolute inset-0 bg-linear-to-t transition-opacity duration-500 ${
+                  className={`absolute inset-0 bg-linear-to-t transition-opacity duration-500 motion-reduce:transition-none ${
                     active
                       ? "from-[#030303] via-[#030303]/45 to-transparent"
                       : "from-[#030303]/90 via-[#030303]/30 to-transparent"
@@ -80,7 +86,7 @@ export const AudienceShowcase: React.FC = () => {
 
                 <span className="absolute inset-x-0 bottom-0 block p-5 sm:p-6">
                   <span
-                    className={`block font-display font-medium leading-none tracking-[-0.04em] transition-[font-size] duration-500 ${
+                    className={`block font-display font-medium leading-none tracking-[-0.04em] transition-opacity duration-300 motion-reduce:transition-none ${
                       active
                         ? "text-[2rem] sm:text-[2.5rem]"
                         : "text-[1.15rem] sm:text-[1.25rem] lg:whitespace-nowrap"

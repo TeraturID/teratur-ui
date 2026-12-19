@@ -3,6 +3,14 @@ import {
   CHAPTERS,
   TOTAL_DURATION,
 } from "@/features/public/data/videoChapters";
+import { usePageVisible } from "@/shared/hooks/usePageVisible";
+
+const chapterForTime = (time: number): number => {
+  if (time >= 150) return 3;
+  if (time >= 100) return 2;
+  if (time >= 50) return 1;
+  return 0;
+};
 
 export const useVideoTutorialPlayer = () => {
   const [isActive, setIsActive] = useState<boolean>(false);
@@ -11,36 +19,22 @@ export const useVideoTutorialPlayer = () => {
   const [activeChapterIndex, setActiveChapterIndex] = useState<number>(0);
   const [volume, setVolume] = useState<number>(80);
   const [isMuted, setIsMuted] = useState<boolean>(false);
+  const pageVisible = usePageVisible();
 
   const scrubberRef = useRef<HTMLDivElement>(null);
+  const currentTimeRef = useRef<number>(0);
 
   useEffect(() => {
-    let timer: ReturnType<typeof setInterval> | null = null;
-    if (isActive && isPlaying) {
-      timer = setInterval(() => {
-        setCurrentTime((prev) => {
-          if (prev >= TOTAL_DURATION) {
-            setIsPlaying(false);
-            return TOTAL_DURATION;
-          }
-          const next = prev + 1;
-          if (next >= 150) {
-            setActiveChapterIndex(3);
-          } else if (next >= 100) {
-            setActiveChapterIndex(2);
-          } else if (next >= 50) {
-            setActiveChapterIndex(1);
-          } else {
-            setActiveChapterIndex(0);
-          }
-          return next;
-        });
-      }, 1000);
-    }
-    return () => {
-      if (timer) clearInterval(timer);
-    };
-  }, [isActive, isPlaying]);
+    if (!isActive || !isPlaying || !pageVisible) return;
+    const timer = window.setInterval(() => {
+      const next = Math.min(currentTimeRef.current + 1, TOTAL_DURATION);
+      currentTimeRef.current = next;
+      setCurrentTime(next);
+      setActiveChapterIndex(chapterForTime(next));
+      if (next >= TOTAL_DURATION) setIsPlaying(false);
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [isActive, isPlaying, pageVisible]);
 
   const activateVideoPlayer = () => {
     setIsActive(true);
@@ -48,6 +42,7 @@ export const useVideoTutorialPlayer = () => {
   };
 
   const resetToWireframeIdle = () => {
+    currentTimeRef.current = 0;
     setIsActive(false);
     setIsPlaying(false);
     setCurrentTime(0);
@@ -56,6 +51,7 @@ export const useVideoTutorialPlayer = () => {
 
   const toggleActivePlayback = () => {
     if (currentTime >= TOTAL_DURATION) {
+      currentTimeRef.current = 0;
       setCurrentTime(0);
       setActiveChapterIndex(0);
     }
@@ -70,6 +66,7 @@ export const useVideoTutorialPlayer = () => {
     setActiveChapterIndex(index);
     const targetChapter = CHAPTERS[index];
     if (targetChapter) {
+      currentTimeRef.current = targetChapter.startTime;
       setCurrentTime(targetChapter.startTime);
     }
     if (!isPlaying) {
@@ -91,17 +88,9 @@ export const useVideoTutorialPlayer = () => {
     const clickX = e.clientX - rect.left;
     const ratio = Math.max(0, Math.min(1, clickX / rect.width));
     const newTime = Math.floor(ratio * TOTAL_DURATION);
+    currentTimeRef.current = newTime;
     setCurrentTime(newTime);
-
-    if (newTime >= 150) {
-      setActiveChapterIndex(3);
-    } else if (newTime >= 100) {
-      setActiveChapterIndex(2);
-    } else if (newTime >= 50) {
-      setActiveChapterIndex(1);
-    } else {
-      setActiveChapterIndex(0);
-    }
+    setActiveChapterIndex(chapterForTime(newTime));
   };
 
   const setVolumeValue = (value: number) => {

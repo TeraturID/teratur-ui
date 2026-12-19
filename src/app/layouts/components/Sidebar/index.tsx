@@ -2,7 +2,11 @@ import React from "react";
 import { Menu } from "antd";
 import Sider from "antd/es/layout/Sider";
 import { useLocation, useNavigate } from "react-router-dom";
-import { IloveTeraturCarousel, IloveTeraturLogo } from "@/shared/assets";
+import {
+  IloveTeraturCarousel,
+  IloveTeraturLogo,
+  IloveTeraturLogoDimensions,
+} from "@/shared/assets";
 import { menuKeyToRouteMap, routeToMenuKeyMap } from "./sidebarMaps";
 import { SidebarStyles } from "./sidebarStyles";
 import { sidebarMenuItems } from "./menuItems";
@@ -68,6 +72,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed }) => {
             <img
               src={IloveTeraturLogo}
               alt="Teratur"
+              width={IloveTeraturLogoDimensions.width}
+              height={IloveTeraturLogoDimensions.height}
               style={{ height: 32, width: 32, objectFit: "contain" }}
             />
           )}

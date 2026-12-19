@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Modal, Radio, Checkbox, Button, Progress } from "antd";
 import { Download, FileSpreadsheet, FileText } from "lucide-react";
 import { toast } from "sonner";
@@ -11,6 +11,45 @@ interface ExportReportModalProps {
   totalRows: number;
 }
 
+const useExportProgress = (
+  format: "xlsx" | "csv" | "pdf",
+  reportTitle: string,
+  onClose: () => void,
+) => {
+  const [isExporting, setIsExporting] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const timersRef = useRef<number[]>([]);
+
+  useEffect(
+    () => () => {
+      timersRef.current.forEach((id) => window.clearTimeout(id));
+      timersRef.current = [];
+    },
+    [],
+  );
+
+  const handleStartExport = () => {
+    timersRef.current.forEach((id) => window.clearTimeout(id));
+    timersRef.current = [];
+    setIsExporting(true);
+    setProgress(15);
+
+    const timer1 = window.setTimeout(() => setProgress(60), 400);
+    const timer2 = window.setTimeout(() => setProgress(100), 900);
+    const timer3 = window.setTimeout(() => {
+      setIsExporting(false);
+      setProgress(0);
+      onClose();
+      toast.success(
+        `File ${reportTitle} (${format.toUpperCase()}) berhasil digenerate dan diunduh!`,
+      );
+    }, 1200);
+    timersRef.current.push(timer1, timer2, timer3);
+  };
+
+  return { isExporting, progress, handleStartExport };
+};
+
 export const ExportReportModal: React.FC<ExportReportModalProps> = ({
   open,
   onClose,
@@ -21,30 +60,11 @@ export const ExportReportModal: React.FC<ExportReportModalProps> = ({
   const [format, setFormat] = useState<"xlsx" | "csv" | "pdf">(defaultFormat);
   const [range, setRange] = useState<"today" | "week" | "month" | "all">("month");
   const [includeDetails, setIncludeDetails] = useState(true);
-  const [isExporting, setIsExporting] = useState(false);
-  const [progress, setProgress] = useState(0);
-
-  const handleStartExport = () => {
-    setIsExporting(true);
-    setProgress(15);
-
-    const timer1 = setTimeout(() => setProgress(60), 400);
-    const timer2 = setTimeout(() => setProgress(100), 900);
-    const timer3 = setTimeout(() => {
-      setIsExporting(false);
-      setProgress(0);
-      onClose();
-      toast.success(
-        `File ${reportTitle} (${format.toUpperCase()}) berhasil digenerate dan diunduh!`
-      );
-    }, 1200);
-
-    return () => {
-      clearTimeout(timer1);
-      clearTimeout(timer2);
-      clearTimeout(timer3);
-    };
-  };
+  const { isExporting, progress, handleStartExport } = useExportProgress(
+    format,
+    reportTitle,
+    onClose,
+  );
 
   return (
     <Modal

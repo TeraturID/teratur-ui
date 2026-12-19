@@ -16,8 +16,10 @@ export const PromoBannerCarousel: React.FC = () => (
                     <img
                       src={banner.image}
                       alt={banner.alt}
+                      width={1000}
+                      height={250}
                       className="w-full h-full object-cover object-center rounded-xl sm:rounded-2xl select-none block"
-                      loading="eager"
+                      loading="lazy"
                       decoding="async"
                     />
                   </div>

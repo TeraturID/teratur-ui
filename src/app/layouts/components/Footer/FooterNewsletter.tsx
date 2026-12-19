@@ -1,10 +1,18 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 
 export const FooterNewsletter: React.FC = () => {
   const [emailSub, setEmailSub] = useState("");
   const [newsletterSent, setNewsletterSent] = useState(false);
+  const resetTimer = useRef<number | null>(null);
+
+  useEffect(
+    () => () => {
+      if (resetTimer.current) window.clearTimeout(resetTimer.current);
+    },
+    [],
+  );
 
   const handleNewsletterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -14,7 +22,8 @@ export const FooterNewsletter: React.FC = () => {
       "Terima kasih! Materi dan update Teratur.Id akan dikirim ke email Anda.",
     );
     setEmailSub("");
-    setTimeout(() => setNewsletterSent(false), 3000);
+    if (resetTimer.current) window.clearTimeout(resetTimer.current);
+    resetTimer.current = window.setTimeout(() => setNewsletterSent(false), 3000);
   };
 
   return (

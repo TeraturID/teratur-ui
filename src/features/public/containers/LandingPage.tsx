@@ -14,23 +14,24 @@ import { FAQ } from "@/features/public/components/FAQ";
 import { PreFooter } from "@/features/public/components/PreFooter";
 import { CTASection } from "@/features/public/components/CTASection";
 import { FloatingContactWidget } from "@/features/public/components/FloatingContactWidget";
+import { getScrollBehavior } from "@/shared/lib/scroll";
 
 export const LandingPage: React.FC = () => {
-  const location = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    if (location.hash) {
-      const targetId = location.hash.replace("#", "");
-      const element = document.getElementById(targetId);
-      if (element) {
-        setTimeout(() => {
-          element.scrollIntoView({ behavior: "smooth" });
-        }, 150);
-      }
-    } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return;
     }
-  }, [location]);
+    const targetId = hash.replace("#", "");
+    const element = document.getElementById(targetId);
+    if (!element) return;
+    const timer = window.setTimeout(() => {
+      element.scrollIntoView({ behavior: getScrollBehavior() });
+    }, 150);
+    return () => window.clearTimeout(timer);
+  }, [pathname, hash]);
 
   return (
     <PublicLayout>

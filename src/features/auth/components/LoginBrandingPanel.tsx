@@ -1,5 +1,8 @@
 import React from "react";
-import { IloveTeraturBgAuth } from "@/shared/assets";
+import {
+  IloveTeraturBgAuth,
+  IloveTeraturBgAuthSrcSet,
+} from "@/shared/assets";
 
 const HIGHLIGHTS = [
   "Catat transaksi lebih cepat",
@@ -15,7 +18,13 @@ export const LoginBrandingPanel: React.FC = () => (
       <div className="relative h-[min(58vh,596px)] w-full overflow-hidden bg-[#0a0a0a]">
         <img
           src={IloveTeraturBgAuth}
+          srcSet={IloveTeraturBgAuthSrcSet}
+          sizes="(min-width: 1280px) 596px, 46vw"
+          width={960}
+          height={540}
           alt=""
+          loading="lazy"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover opacity-25 grayscale"
         />
         <div className="absolute inset-0 bg-gradient-to-br from-black via-black/85 to-black/55" />

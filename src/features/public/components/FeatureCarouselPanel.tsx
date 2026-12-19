@@ -1,6 +1,7 @@
 import React from "react";
 import { CheckCircle2 } from "lucide-react";
 import type { ShowcaseFeature } from "@/features/public/data/showcaseFeatures";
+import { buildUnsplashSrcSet } from "@/shared/lib/image";
 
 interface FeatureCarouselPanelProps {
   feature: ShowcaseFeature;
@@ -80,7 +81,7 @@ export const FeatureCarouselPanel: React.FC<FeatureCarouselPanelProps> = ({
                 type="button"
                 aria-label={`Tampilkan fitur ${index + 1}`}
                 onClick={() => onSelect(index)}
-                className={`h-1.5 rounded-full transition-[width,background-color] duration-300 ${
+                className={`h-1.5 rounded-full transition-colors duration-300 ${
                   activeIndex === index
                     ? "w-7 bg-[#006aff]"
                     : "w-1.5 bg-black/20 hover:bg-black/40"
@@ -94,10 +95,16 @@ export const FeatureCarouselPanel: React.FC<FeatureCarouselPanelProps> = ({
       <div className="lg:col-span-5">
         <div className="site-image-frame aspect-[5/6] w-full shadow-[0_24px_60px_rgba(0,0,0,0.12)]">
           <img
+            key={feature.id}
             src={feature.image}
+            srcSet={buildUnsplashSrcSet(feature.image, [420, 640, 900])}
+            sizes="(min-width: 1024px) 34vw, 90vw"
+            width={900}
+            height={1080}
             alt={feature.title}
             loading="lazy"
-            className="h-full w-full object-cover"
+            decoding="async"
+            className="h-full w-full object-cover motion-enter"
           />
           <div className="absolute bottom-4 left-4 right-4 flex items-center gap-2.5 rounded-xl bg-[#030303]/80 px-3.5 py-2.5 text-[0.7rem] font-semibold leading-snug text-white backdrop-blur-md">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#84c163]" />

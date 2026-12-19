@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Form } from "antd";
 import { FAQ_LIST } from "@/features/help-center/data/faqList";
 
@@ -9,6 +9,16 @@ export const useHelpCenter = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const [ticketForm] = Form.useForm();
+  const submitTimerRef = useRef<number | null>(null);
+
+  useEffect(
+    () => () => {
+      if (submitTimerRef.current !== null) {
+        window.clearTimeout(submitTimerRef.current);
+      }
+    },
+    [],
+  );
 
   const filteredFAQ = FAQ_LIST.filter((item) => {
     const matchSearch =
@@ -21,7 +31,11 @@ export const useHelpCenter = () => {
 
   const handleTicketSubmit = () => {
     setIsSubmitted(true);
-    setTimeout(() => {
+    if (submitTimerRef.current !== null) {
+      window.clearTimeout(submitTimerRef.current);
+    }
+    submitTimerRef.current = window.setTimeout(() => {
+      submitTimerRef.current = null;
       setIsSubmitted(false);
       setIsTicketModalOpen(false);
       ticketForm.resetFields();

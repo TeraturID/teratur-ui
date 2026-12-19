@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Form, message } from "antd";
 import dayjs from "dayjs";
 import type { CreateExpensePayload } from "@/features/pengeluaran/hooks/useExpenses";
@@ -16,6 +16,13 @@ interface UsePengeluaranModalParams {
   createExpense: (payload: CreateExpensePayload) => Promise<unknown>;
 }
 
+const clearTimer = (timerRef: { current: number | null }) => {
+  if (timerRef.current !== null) {
+    window.clearTimeout(timerRef.current);
+    timerRef.current = null;
+  }
+};
+
 export const usePengeluaranModal = ({
   createExpense,
 }: UsePengeluaranModalParams) => {
@@ -31,8 +38,12 @@ export const usePengeluaranModal = ({
   const [isVerified, setIsVerified] = useState<boolean>(true);
   const [calcTotal, setCalcTotal] = useState<number>(0);
   const [previewItem, setPreviewItem] = useState<PengeluaranItem | null>(null);
+  const extractionTimerRef = useRef<number | null>(null);
+
+  useEffect(() => () => clearTimer(extractionTimerRef), []);
 
   const handleOpenManual = () => {
+    clearTimer(extractionTimerRef);
     setActiveTab("manual");
     form.resetFields();
     form.setFieldsValue({
@@ -47,6 +58,7 @@ export const usePengeluaranModal = ({
   };
 
   const handleOpenAiScan = () => {
+    clearTimer(extractionTimerRef);
     setActiveTab("ai_scan");
     setScanStep("select");
     setSelectedReceipt(null);
@@ -66,7 +78,9 @@ export const usePengeluaranModal = ({
     setCurrentReceiptImage(imgUri);
     setScanStep("scanning");
 
-    setTimeout(() => {
+    clearTimer(extractionTimerRef);
+    extractionTimerRef.current = window.setTimeout(() => {
+      extractionTimerRef.current = null;
       setScanStep("verify");
       setIsVerified(true);
 
@@ -139,6 +153,7 @@ export const usePengeluaranModal = ({
   };
 
   const closeModal = () => {
+    clearTimer(extractionTimerRef);
     setIsModalOpen(false);
     form.resetFields();
     setScanStep("select");

@@ -15,17 +15,7 @@ export const LandingHero: React.FC = () => {
     >
       <div className="hero-sticky">
         <LandingHeroSecondary />
-        <div
-          className="hero-primary-layer absolute inset-0 z-10 overflow-hidden"
-          style={{
-            clipPath:
-              "inset(0px round calc(var(--scroll-progress, 0) * 2.5rem))",
-            transform:
-              "translate3d(0, calc(var(--scroll-progress, 0) * -7svh), 0) scale(calc(1 - var(--scroll-progress, 0) * 0.12))",
-            opacity: "calc(1 - var(--scroll-progress, 0) * 1.05)",
-            willChange: "transform, clip-path, opacity",
-          }}
-        >
+        <div className="hero-primary-layer absolute inset-0 z-10 overflow-hidden">
           <LandingHeroPrimary />
         </div>
       </div>

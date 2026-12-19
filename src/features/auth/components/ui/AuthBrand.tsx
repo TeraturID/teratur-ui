@@ -1,6 +1,9 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { IloveTeraturLogo } from "@/shared/assets";
+import {
+  IloveTeraturLogo,
+  IloveTeraturLogoDimensions,
+} from "@/shared/assets";
 import { ROUTES } from "@/shared/constants/routes";
 
 interface AuthBrandProps {
@@ -17,7 +20,14 @@ export const AuthBrand: React.FC<AuthBrandProps> = ({
     aria-label="Teratur.Id Beranda"
     className={`inline-flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current ${className}`}
   >
-    <img src={IloveTeraturLogo} alt="" className="h-7 w-7 object-contain" />
+    <img
+      src={IloveTeraturLogo}
+      alt=""
+      width={IloveTeraturLogoDimensions.width}
+      height={IloveTeraturLogoDimensions.height}
+      decoding="async"
+      className="h-7 w-7 object-contain"
+    />
     <span
       className={`font-display text-[1.08rem] font-semibold leading-none tracking-[-0.04em] ${
         inverted ? "text-white" : "text-[#030303]"
