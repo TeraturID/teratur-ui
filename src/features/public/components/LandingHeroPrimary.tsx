@@ -2,49 +2,49 @@ import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
-  CheckCircle2,
+  // CheckCircle2,
   ChevronsDown,
   PlayCircle,
 } from "lucide-react";
 import { ROUTES } from "@/shared/constants/routes";
-import { buildUnsplashSrcSet } from "@/shared/lib/image";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 
-const HERO_IMAGE =
+const HERO_VIDEO = "/Footage.mp4";
+const HERO_POSTER =
   "https://images.unsplash.com/photo-1552566626-52f8b828add9?q=85&w=1600&auto=format&fit=crop";
-const HERO_SRCSET = buildUnsplashSrcSet(HERO_IMAGE, [640, 960, 1280, 1600]);
-
-const highlights = [
-  "Auto Stock Deduction per gram",
-  "HPP & margin otomatis",
-  "Laporan keuangan real-time",
-  "Multi-outlet & role kasir",
-];
 
 export const LandingHeroPrimary: React.FC = () => {
+  const prefersReducedMotion = useMediaQuery(
+    "(prefers-reduced-motion: reduce)",
+  );
+
   return (
     <div className="relative flex h-full min-h-svh flex-1 flex-col overflow-hidden bg-[#030303] text-white">
-      <img
-        src={HERO_IMAGE}
-        srcSet={HERO_SRCSET}
-        sizes="100vw"
-        width={1600}
-        height={900}
-        alt="Suasana operasional cafe dengan kasir dan pelanggan"
-        fetchPriority="high"
-        decoding="async"
-        className="hero-bg-image absolute inset-0 h-full w-full object-cover opacity-65"
-      />
+      <video
+        className="absolute inset-0 h-full w-full object-cover opacity-65"
+        poster={HERO_POSTER}
+        autoPlay={!prefersReducedMotion}
+        muted
+        loop
+        playsInline
+        preload={prefersReducedMotion ? "none" : "auto"}
+        aria-hidden="true"
+        tabIndex={-1}
+        disablePictureInPicture
+      >
+        <source src={HERO_VIDEO} type="video/mp4" />
+      </video>
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(3,3,3,0.78)_0%,rgba(3,3,3,0.28)_42%,rgba(3,3,3,0.92)_100%)]" />
       <div className="site-dot-grid pointer-events-none absolute inset-0 opacity-25" />
 
       <div className="public-container relative z-10 flex h-full flex-1 flex-col pb-24 pt-[6.5rem] sm:pb-8 sm:pt-[7.5rem]">
         <div className="motion-hero motion-hero-1 flex items-center justify-between gap-4">
-          <span className="public-eyebrow text-white/80">
+          {/* <span className="public-eyebrow text-white/80">
             POS • INVENTORY • FINANCE
           </span>
           <span className="hidden text-[0.68rem] font-medium tracking-[0.08em] text-white/50 uppercase sm:block">
             Untuk bisnis F&amp;B Indonesia
-          </span>
+          </span> */}
         </div>
 
         <div className="flex flex-1 flex-col justify-center py-6 sm:py-8">
@@ -99,7 +99,7 @@ export const LandingHeroPrimary: React.FC = () => {
               </div>
             </div>
 
-            <ul className="motion-hero motion-hero-5 grid gap-x-6 gap-y-2.5 sm:grid-cols-2 lg:col-span-5 lg:border-l lg:border-white/15 lg:pl-7">
+            {/* <ul className="motion-hero motion-hero-5 grid gap-x-6 gap-y-2.5 sm:grid-cols-2 lg:col-span-5 lg:border-l lg:border-white/15 lg:pl-7">
               {highlights.map((item) => (
                 <li
                   key={item}
@@ -109,7 +109,7 @@ export const LandingHeroPrimary: React.FC = () => {
                   <span>{item}</span>
                 </li>
               ))}
-            </ul>
+            </ul> */}
           </div>
         </div>
 
