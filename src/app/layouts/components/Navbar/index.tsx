@@ -1,27 +1,18 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ChevronRight, Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { IloveTeraturLogo } from "@/shared/assets";
 import { ROUTES } from "@/shared/constants/routes";
-
-const NAV_LINKS = [
-  { label: "Feature", to: "/#master" },
-  { label: "Simulasi Kasir", to: "/#simulasi", live: true },
-  { label: "Laporan", to: "/#laporan" },
-  // { label: "POS", to: ROUTES.POS, desktopOnly: true },
-
-  { label: "Harga", to: "/#pricing" },
-  { label: "Tutorial", to: ROUTES.TUTORIAL },
-  { label: "Blog", to: ROUTES.BLOG },
-  { label: "Bantuan", to: ROUTES.BANTUAN },
-  { label: "Kontak", to: ROUTES.KONTAK, desktopOnly: true },
-];
+import { useIsScrolled } from "@/shared/hooks/useIsScrolled";
+import { MobileNavMenu } from "./MobileNavMenu";
+import { NAV_LINKS } from "./navLinks";
 
 const navLinkClass =
-  "px-2 xl:px-2.5 py-1.5 rounded-full hover:bg-slate-100/90 hover:text-[#84C163] transition-all active:scale-95 whitespace-nowrap";
+  "px-2 xl:px-2.5 py-1.5 rounded-full hover:bg-slate-100/90 hover:text-[#84C163] transition-[color,background-color,translate,scale] duration-200 hover:-translate-y-px active:scale-95 whitespace-nowrap";
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const isScrolled = useIsScrolled();
 
   useEffect(() => {
     if (mobileMenuOpen) {
@@ -38,7 +29,13 @@ export const Navbar: React.FC = () => {
 
   return (
     <header className="fixed top-2 sm:top-3.5 inset-x-0 z-50 w-full max-w-[1400px] mx-auto px-2 sm:px-4 md:px-6 transition-all duration-300">
-      <div className="bg-white/95 backdrop-blur-xl border border-slate-200/80 shadow-md shadow-slate-900/5 rounded-2xl sm:rounded-full px-3.5 sm:px-5 lg:px-6 py-2 sm:py-2.5 flex items-center justify-between transition-all duration-300">
+      <div
+        className={`backdrop-blur-xl border rounded-2xl sm:rounded-full px-3.5 sm:px-5 lg:px-6 py-2 sm:py-2.5 flex items-center justify-between transition-[background-color,border-color,box-shadow] duration-300 ease-out ${
+          isScrolled
+            ? "bg-white/90 border-slate-200 shadow-lg shadow-slate-900/[0.06]"
+            : "bg-white/95 border-slate-200/80 shadow-md shadow-slate-900/5"
+        }`}
+      >
         {/* Logo Brand & Status Badge */}
         <Link
           to={ROUTES.LANDING}
@@ -108,69 +105,19 @@ export const Navbar: React.FC = () => {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             className="p-2 text-slate-700 hover:text-slate-900 hover:bg-slate-100 rounded-xl focus:outline-none transition-colors active:scale-95"
             aria-label="Toggle Navigation"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
           >
             {mobileMenuOpen ? (
-              <X className="w-5 h-5" />
+              <X className="w-5 h-5 transition-transform duration-200 rotate-90" />
             ) : (
-              <Menu className="w-5 h-5" />
+              <Menu className="w-5 h-5 transition-transform duration-200" />
             )}
           </button>
         </div>
       </div>
 
-      {/* Mobile Dropdown Menu (Disinkronkan dengan Desktop) */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden bg-white/95 backdrop-blur-2xl rounded-2xl p-4 mt-2 shadow-2xl border border-slate-200/90 flex flex-col space-y-1 text-slate-700 transition-all duration-300 animate-fadeIn max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain">
-          {NAV_LINKS.map((item, index) => {
-            const isLast = index === NAV_LINKS.length - 1;
-            return (
-              <Link
-                key={item.label}
-                to={item.to}
-                onClick={closeMenu}
-                className={`flex items-center justify-between py-3 px-3.5 rounded-xl text-sm transition-colors shrink-0 ${
-                  !isLast ? "border-b" : ""
-                } ${
-                  item.live
-                    ? "bg-[#84C163]/10 text-[#558637] border-[#84C163]/20 font-bold"
-                    : "hover:bg-slate-50 border-slate-100/90 font-semibold"
-                }`}
-              >
-                <span className="flex items-center gap-2">
-                  {item.live && (
-                    <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                    </span>
-                  )}
-                  {item.label}
-                </span>
-                <ChevronRight
-                  className={`w-4 h-4 ${item.live ? "text-[#84C163]" : "text-slate-400"}`}
-                />
-              </Link>
-            );
-          })}
-
-          <div className="pt-3 border-t border-slate-200/90 flex flex-col gap-2.5 shrink-0">
-            <Link
-              to={ROUTES.AUTH.LOGIN}
-              onClick={closeMenu}
-              className="bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold py-3 rounded-xl w-full text-center transition-colors shadow-sm flex items-center justify-center leading-none"
-            >
-              <span>Masuk</span>
-            </Link>
-            <Link
-              to={ROUTES.AUTH.REGISTER}
-              onClick={closeMenu}
-              className="bg-slate-900 hover:bg-[#84C163] text-white text-sm font-bold py-3 rounded-xl w-full text-center transition-colors shadow-sm flex items-center justify-center gap-2 leading-none"
-            >
-              <span>Coba Gratis</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      )}
+      <MobileNavMenu open={mobileMenuOpen} onNavigate={closeMenu} />
     </header>
   );
 };
