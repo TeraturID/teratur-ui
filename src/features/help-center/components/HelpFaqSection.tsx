@@ -37,7 +37,7 @@ export const HelpFaqSection: React.FC<HelpFaqSectionProps> = ({
             <button
               key={cat}
               onClick={() => onSelectCategory(cat)}
-              className={`px-3 py-1 text-xs font-bold rounded-full transition ${
+              className={`px-3 py-1 text-xs font-bold rounded-full transition-[color,background-color,translate,scale] duration-200 active:scale-95 ${
                 selectedCategory === cat
                   ? "bg-[#337DBC] text-white shadow-sm"
                   : "bg-slate-100 text-[#64748B] hover:bg-slate-200"
@@ -57,7 +57,7 @@ export const HelpFaqSection: React.FC<HelpFaqSectionProps> = ({
               className="border border-[#E9EDF3] rounded-xl overflow-hidden"
             >
               <details className="group">
-                <summary className="flex items-center justify-between p-4 cursor-pointer bg-[#F8FAFC] group-open:bg-white transition select-none">
+                <summary className="flex items-center justify-between p-4 cursor-pointer bg-[#F8FAFC] group-open:bg-white transition-colors duration-200 select-none">
                   <div className="flex items-center gap-3 pr-2">
                     <Tag
                       color="blue"
@@ -65,11 +65,11 @@ export const HelpFaqSection: React.FC<HelpFaqSectionProps> = ({
                     >
                       {faq.category}
                     </Tag>
-                    <span className="text-xs font-extrabold text-[#1E293B] group-open:text-[#337DBC] transition">
+                    <span className="text-xs font-extrabold text-[#1E293B] group-open:text-[#337DBC] transition-colors duration-200">
                       {faq.question}
                     </span>
                   </div>
-                  <ChevronDown className="w-4 h-4 text-[#94A3B8] group-open:rotate-180 transition shrink-0" />
+                  <ChevronDown className="w-4 h-4 text-[#94A3B8] group-open:rotate-180 transition-transform duration-200 shrink-0" />
                 </summary>
                 <div className="p-4 text-xs text-[#64748B] leading-relaxed border-t border-[#E9EDF3] bg-white">
                   {faq.answer}

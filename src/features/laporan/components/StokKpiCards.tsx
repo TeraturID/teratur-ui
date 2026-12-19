@@ -25,7 +25,7 @@ export const StokKpiCards: React.FC<StokKpiCardsProps> = ({
 }) => (
   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
     {/* Total Nilai Stok */}
-    <Card className="rounded-2xl border-[#E9EDF3] shadow-sm hover:shadow-md transition">
+    <Card className="rounded-2xl border-[#E9EDF3] shadow-sm hover:border-[#337DBC]/25">
       <div className="flex items-center justify-between mb-2">
         <span className="text-xs font-bold text-[#64748B] uppercase tracking-wider">
           Total Nilai Persediaan
@@ -44,7 +44,7 @@ export const StokKpiCards: React.FC<StokKpiCardsProps> = ({
     </Card>
 
     {/* Perlu Reorder Point */}
-    <Card className="rounded-2xl border-[#E9EDF3] shadow-sm hover:shadow-md transition">
+    <Card className="rounded-2xl border-[#E9EDF3] shadow-sm hover:border-[#337DBC]/25">
       <div className="flex items-center justify-between mb-2">
         <span className="text-xs font-bold text-[#64748B] uppercase tracking-wider">
           Perlu Re-Order (ROP)
@@ -64,7 +64,7 @@ export const StokKpiCards: React.FC<StokKpiCardsProps> = ({
     </Card>
 
     {/* Stok Kritis & Menipis */}
-    <Card className="rounded-2xl border-[#E9EDF3] shadow-sm hover:shadow-md transition">
+    <Card className="rounded-2xl border-[#E9EDF3] shadow-sm hover:border-[#337DBC]/25">
       <div className="flex items-center justify-between mb-2">
         <span className="text-xs font-bold text-[#64748B] uppercase tracking-wider">
           Stok Kritis & Menipis
@@ -84,7 +84,7 @@ export const StokKpiCards: React.FC<StokKpiCardsProps> = ({
     </Card>
 
     {/* Total Item Terdaftar */}
-    <Card className="rounded-2xl border-[#E9EDF3] shadow-sm hover:shadow-md transition">
+    <Card className="rounded-2xl border-[#E9EDF3] shadow-sm hover:border-[#337DBC]/25">
       <div className="flex items-center justify-between mb-2">
         <span className="text-xs font-bold text-[#64748B] uppercase tracking-wider">
           Total Jenis Barang

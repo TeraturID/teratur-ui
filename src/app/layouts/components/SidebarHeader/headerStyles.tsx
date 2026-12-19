@@ -3,7 +3,10 @@ import React from "react";
 export const SidebarHeaderStyles: React.FC = () => (
   <style>{`
     .teratur-header-btn {
-      transition: all 0.3s ease !important;
+      transition: color 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), scale 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .teratur-header-btn:active {
+      scale: 0.96;
     }
     .teratur-header-btn:hover {
       color: #337DBC !important;
@@ -11,8 +14,14 @@ export const SidebarHeaderStyles: React.FC = () => (
     }
     .teratur-profile-menu .ant-dropdown-menu {
       padding: 6px !important;
-      border-radius: 10px !important;
+      border-radius: 12px !important;
       box-shadow: 0 10px 25px rgba(0,0,0,0.08) !important;
+      transform-origin: top right;
+      animation: headerPopIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes headerPopIn {
+      from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .teratur-profile-menu .ant-dropdown-menu-item {
       border-radius: 6px !important;
@@ -32,7 +41,7 @@ export const SidebarHeaderStyles: React.FC = () => (
       z-index: 1200;
       background: rgba(0,0,0,0.25);
       backdrop-filter: blur(2px);
-      animation: fadeInOverlay 0.2s ease;
+      animation: fadeInOverlay 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @keyframes fadeInOverlay {
       from { opacity: 0; }
@@ -50,14 +59,14 @@ export const SidebarHeaderStyles: React.FC = () => (
       box-shadow: -8px 0 32px rgba(0,0,0,0.12);
       display: flex;
       flex-direction: column;
-      animation: slideInPanel 0.3s cubic-bezier(0.4,0,0.2,1);
+      animation: slideInPanel 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @media (max-width: 480px) {
       .notif-panel { width: 100vw; }
     }
     @keyframes slideInPanel {
-      from { transform: translateX(100%); opacity: 0; }
-      to { transform: translateX(0); opacity: 1; }
+      from { transform: translate3d(100%, 0, 0); opacity: 0.5; }
+      to { transform: translate3d(0, 0, 0); opacity: 1; }
     }
     .notif-item {
       display: flex;
@@ -66,7 +75,7 @@ export const SidebarHeaderStyles: React.FC = () => (
       padding: 14px 20px;
       border-bottom: 1px solid #F1F5F9;
       cursor: pointer;
-      transition: background 0.2s;
+      transition: background 0.2s cubic-bezier(0.22, 1, 0.36, 1);
       position: relative;
     }
     .notif-item:hover { background: #F8FAFC; }

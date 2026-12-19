@@ -16,7 +16,7 @@ export const QuickGuidesSection: React.FC = () => {
         {GUIDES.map((g) => (
           <div
             key={g.id}
-            className="p-4 rounded-xl border border-[#E9EDF3] bg-[#F8FAFC] hover:bg-white hover:shadow-sm hover:border-[#337DBC]/30 transition space-y-2 cursor-pointer group"
+            className="p-4 rounded-xl border border-[#E9EDF3] bg-[#F8FAFC] hover:bg-white hover:shadow-sm hover:border-[#337DBC]/30 hover:-translate-y-0.5 transition-[translate,background-color,border-color,box-shadow] duration-200 ease-out space-y-2 cursor-pointer group"
           >
             <div className="flex items-center justify-between">
               <div className={`p-2 rounded-xl text-xs font-bold ${g.iconColor}`}>
@@ -26,7 +26,7 @@ export const QuickGuidesSection: React.FC = () => {
                 {g.duration}
               </span>
             </div>
-            <h4 className="text-xs font-extrabold text-[#1E293B] group-hover:text-[#337DBC] transition">
+            <h4 className="text-xs font-extrabold text-[#1E293B] group-hover:text-[#337DBC] transition-colors duration-200">
               {g.title}
             </h4>
             <p className="text-[11px] text-[#64748B] leading-relaxed">

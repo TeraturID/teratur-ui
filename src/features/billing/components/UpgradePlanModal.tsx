@@ -63,23 +63,23 @@ export const UpgradePlanModal: React.FC<UpgradePlanModalProps> = ({
             onChange={(e) => onPaymentMethodChange(e.target.value)}
             className="flex flex-col gap-2 w-full"
           >
-            <div className="border border-slate-200 rounded-xl p-3 flex items-center justify-between">
+            <div className="border border-slate-200 rounded-xl p-3 flex items-center justify-between transition-[border-color,background-color] duration-200 hover:border-[#337DBC]/30 hover:bg-slate-50/60">
               <Radio value="bca_va">BCA Virtual Account (Otomatis)</Radio>
               <span className="text-[10px] font-bold text-slate-400">
                 Verifikasi Instan
               </span>
             </div>
-            <div className="border border-slate-200 rounded-xl p-3 flex items-center justify-between">
+            <div className="border border-slate-200 rounded-xl p-3 flex items-center justify-between transition-[border-color,background-color] duration-200 hover:border-[#337DBC]/30 hover:bg-slate-50/60">
               <Radio value="mandiri_va">Mandiri Livin Virtual Account</Radio>
               <span className="text-[10px] font-bold text-slate-400">
                 Verifikasi Instan
               </span>
             </div>
-            <div className="border border-slate-200 rounded-xl p-3 flex items-center justify-between">
+            <div className="border border-slate-200 rounded-xl p-3 flex items-center justify-between transition-[border-color,background-color] duration-200 hover:border-[#337DBC]/30 hover:bg-slate-50/60">
               <Radio value="qris">QRIS / GoPay / ShopeePay</Radio>
               <QrCode className="w-4 h-4 text-slate-400" />
             </div>
-            <div className="border border-slate-200 rounded-xl p-3 flex items-center justify-between">
+            <div className="border border-slate-200 rounded-xl p-3 flex items-center justify-between transition-[border-color,background-color] duration-200 hover:border-[#337DBC]/30 hover:bg-slate-50/60">
               <Radio value="cc">
                 Kartu Kredit / Debit Visa & Mastercard
               </Radio>

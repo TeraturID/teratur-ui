@@ -10,7 +10,7 @@ export const ActivePlanCard: React.FC<ActivePlanCardProps> = ({
   onUpgrade,
   onAutoRenewal,
 }) => (
-  <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+  <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs transition-[box-shadow,border-color] duration-300 hover:shadow-md hover:border-slate-300/80">
     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
       <div className="space-y-3">
         <div className="flex items-center gap-2">
@@ -32,7 +32,7 @@ export const ActivePlanCard: React.FC<ActivePlanCardProps> = ({
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-          <div className="bg-slate-50 p-3 rounded-xl border border-slate-200/60">
+          <div className="bg-slate-50 p-3 rounded-xl border border-slate-200/60 transition-colors duration-200 hover:bg-white">
             <span className="text-xs text-slate-400 block font-medium">
               Outlet Terdaftar:
             </span>
@@ -40,7 +40,7 @@ export const ActivePlanCard: React.FC<ActivePlanCardProps> = ({
               2 / 5 Outlet
             </span>
           </div>
-          <div className="bg-slate-50 p-3 rounded-xl border border-slate-200/60">
+          <div className="bg-slate-50 p-3 rounded-xl border border-slate-200/60 transition-colors duration-200 hover:bg-white">
             <span className="text-xs text-slate-400 block font-medium">
               Kasir POS Touchscreen:
             </span>
@@ -48,7 +48,7 @@ export const ActivePlanCard: React.FC<ActivePlanCardProps> = ({
               Unlimited Akun
             </span>
           </div>
-          <div className="bg-slate-50 p-3 rounded-xl border border-slate-200/60">
+          <div className="bg-slate-50 p-3 rounded-xl border border-slate-200/60 transition-colors duration-200 hover:bg-white">
             <span className="text-xs text-slate-400 block font-medium">
               AI OCR Struk Belanja:
             </span>
@@ -62,14 +62,14 @@ export const ActivePlanCard: React.FC<ActivePlanCardProps> = ({
       <div className="flex flex-col sm:flex-row lg:flex-col gap-3 min-w-[200px]">
         <button
           onClick={onUpgrade}
-          className="px-5 py-3 bg-[#337DBC] hover:bg-[#286396] text-white font-bold text-sm rounded-xl shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
+          className="px-5 py-3 bg-[#337DBC] hover:bg-[#286396] text-white font-bold text-sm rounded-xl shadow-sm transition-[translate,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-md flex items-center justify-center gap-2 cursor-pointer"
         >
           <Zap className="w-4 h-4" />
           Upgrade Paket Usaha
         </button>
         <button
           onClick={onAutoRenewal}
-          className="px-5 py-3 border border-slate-200 text-slate-700 hover:bg-slate-50 font-bold text-sm rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"
+          className="px-5 py-3 border border-slate-200 text-slate-700 hover:bg-slate-50 font-bold text-sm rounded-xl transition-[translate,background-color,border-color] duration-200 hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer"
         >
           Kelola Auto-Renewal
         </button>

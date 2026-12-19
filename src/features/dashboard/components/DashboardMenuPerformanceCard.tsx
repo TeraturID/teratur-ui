@@ -28,7 +28,7 @@ export const DashboardMenuPerformanceCard: React.FC<
       <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl text-xs font-bold">
         <button
           onClick={() => onFilterChange("terlaris")}
-          className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+          className={`px-3 py-1.5 rounded-lg transition-[color,background-color,box-shadow,scale] duration-200 cursor-pointer active:scale-95 ${
             selectedMenuFilter === "terlaris"
               ? "bg-white text-[#337DBC] shadow-sm"
               : "text-slate-500"
@@ -38,7 +38,7 @@ export const DashboardMenuPerformanceCard: React.FC<
         </button>
         <button
           onClick={() => onFilterChange("margin_tinggi")}
-          className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+          className={`px-3 py-1.5 rounded-lg transition-[color,background-color,box-shadow,scale] duration-200 cursor-pointer active:scale-95 ${
             selectedMenuFilter === "margin_tinggi"
               ? "bg-white text-[#337DBC] shadow-sm"
               : "text-slate-500"
@@ -63,7 +63,7 @@ export const DashboardMenuPerformanceCard: React.FC<
         </thead>
         <tbody className="divide-y divide-slate-100">
           {menuPerformance.map((menu, idx) => (
-            <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
+            <tr key={idx} className="hover:bg-slate-50/70 transition-colors duration-200">
               <td className="p-4">
                 <div className="font-bold text-slate-900 flex items-center gap-1.5">
                   {menu.soldCount >= 300 && (

@@ -44,7 +44,7 @@ export const DashboardLowStockCard: React.FC<DashboardLowStockCardProps> = ({
         {lowStockItems.map((item) => (
           <div
             key={item.id}
-            className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/70 transition-colors"
+            className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/70 transition-colors duration-200"
           >
             <div className="flex items-start gap-3">
               <div className="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
@@ -85,7 +85,7 @@ export const DashboardLowStockCard: React.FC<DashboardLowStockCardProps> = ({
                     `Purchase Order untuk ${item.name} disiapkan ke ${item.supplier}`,
                   );
                 }}
-                className="px-3 py-1.5 bg-[#337DBC] hover:bg-[#28669b] text-white rounded-lg text-xs font-bold transition-all shadow-sm cursor-pointer"
+                className="px-3 py-1.5 bg-[#337DBC] hover:bg-[#28669b] text-white rounded-lg text-xs font-bold transition-[translate,background-color,scale] duration-200 shadow-sm hover:-translate-y-0.5 active:scale-95 cursor-pointer"
               >
                 {item.action}
               </button>

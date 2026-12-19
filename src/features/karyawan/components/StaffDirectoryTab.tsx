@@ -30,7 +30,7 @@ export const StaffDirectoryTab: React.FC<StaffDirectoryTabProps> = ({
           placeholder="Cari nama karyawan, jabatan, atau no WhatsApp..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-[#337DBC] focus:bg-white transition-all"
+          className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-[#337DBC] focus:bg-white transition-[border-color,background-color,box-shadow] duration-200"
         />
       </div>
 
@@ -40,7 +40,7 @@ export const StaffDirectoryTab: React.FC<StaffDirectoryTabProps> = ({
           <button
             key={role}
             onClick={() => setSelectedRoleFilter(role)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-[color,background-color,box-shadow,scale] duration-200 active:scale-95 cursor-pointer ${
               selectedRoleFilter === role
                 ? "bg-[#337DBC] text-white shadow-xs"
                 : "bg-slate-100 text-slate-600 hover:bg-slate-200"
@@ -69,7 +69,7 @@ export const StaffDirectoryTab: React.FC<StaffDirectoryTabProps> = ({
             {filteredStaffs.map((stf) => (
               <tr
                 key={stf.id}
-                className="hover:bg-slate-50/70 transition-colors"
+                className="hover:bg-slate-50/70 transition-colors duration-200"
               >
                 <td className="p-4">
                   <div className="flex items-center gap-3">
@@ -127,7 +127,7 @@ export const StaffDirectoryTab: React.FC<StaffDirectoryTabProps> = ({
                     </a>
                     <button
                       onClick={() => onOpenSlip(stf)}
-                      className="px-2.5 py-1.5 bg-slate-100 hover:bg-[#337DBC] hover:text-white rounded-lg text-xs font-bold text-slate-700 transition-colors cursor-pointer"
+                      className="px-2.5 py-1.5 bg-slate-100 hover:bg-[#337DBC] hover:text-white rounded-lg text-xs font-bold text-slate-700 transition-[color,background-color,scale] duration-200 active:scale-95 cursor-pointer"
                     >
                       Slip Gaji
                     </button>

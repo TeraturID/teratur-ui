@@ -23,7 +23,7 @@ export const ProdukMaster: React.FC = () => {
         <div className="flex items-center gap-2 bg-white/80 p-1.5 rounded-xl border border-slate-200 shadow-xs">
           <button
             onClick={() => setActiveTab("daftar")}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition ${
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-[color,background-color,box-shadow,translate,scale] duration-200 active:scale-95 ${
               activeTab === "daftar"
                 ? "bg-[#84C163] text-white shadow-xs"
                 : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
@@ -34,7 +34,7 @@ export const ProdukMaster: React.FC = () => {
           </button>
           <button
             onClick={() => setActiveTab("kalkulasi")}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition ${
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-[color,background-color,box-shadow,translate,scale] duration-200 active:scale-95 ${
               activeTab === "kalkulasi"
                 ? "bg-[#337DBC] text-white shadow-xs"
                 : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"

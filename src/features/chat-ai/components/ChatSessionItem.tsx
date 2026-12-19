@@ -19,7 +19,7 @@ export const ChatSessionItem: React.FC<ChatSessionItemProps> = ({
   return (
     <div
       onClick={() => onSelect(session.id)}
-      className={`group relative flex items-start gap-2.5 p-2.5 rounded-xl border transition-all cursor-pointer ${
+      className={`group relative flex items-start gap-2.5 p-2.5 rounded-xl border transition-[background-color,border-color,translate,scale,box-shadow] duration-200 ease-out cursor-pointer active:scale-[0.99] ${
         isActive
           ? "bg-blue-50/80 border-[#337DBC] shadow-xs"
           : "bg-slate-50/50 border-slate-200/70 hover:bg-slate-100/80 hover:border-slate-300"

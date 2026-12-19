@@ -13,7 +13,7 @@ export const QuickPromptsBar: React.FC<QuickPromptsBarProps> = ({
       <button
         key={idx}
         onClick={() => onSelectPrompt(item.prompt)}
-        className={`snap-start flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-1.5 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg sm:rounded-xl text-left transition-all shadow-xs shrink-0 group active:scale-95 cursor-pointer ${
+        className={`snap-start flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-1.5 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg sm:rounded-xl text-left transition-[background-color,border-color,translate,scale,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-sm shadow-xs shrink-0 group active:scale-95 cursor-pointer ${
           item.prompt === "__SCAN_RECEIPT__"
             ? "hover:border-[#4F46E5]/40 border-[#C7D2FE]"
             : "hover:border-[#337DBC]/40"

@@ -17,7 +17,7 @@ export const PricingPlanCard: React.FC<PricingPlanCardProps> = ({
 
   if (plan.current) {
     return (
-      <div className="bg-white p-6 rounded-2xl border-2 border-[#84C163] shadow-md shadow-[#84C163]/10 relative flex flex-col justify-between">
+      <div className="bg-white p-6 rounded-2xl border-2 border-[#84C163] shadow-md shadow-[#84C163]/10 relative flex flex-col justify-between transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-0.5">
         <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#84C163] text-white text-[10px] font-black tracking-wider uppercase px-3 py-0.5 rounded-full">
           PAKET ANDA SAAT INI
         </span>
@@ -49,7 +49,7 @@ export const PricingPlanCard: React.FC<PricingPlanCardProps> = ({
   const isEnterprise = plan.id === "enterprise";
 
   return (
-    <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between">
+    <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between transition-[translate,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:shadow-md hover:border-[#337DBC]/30">
       <div>
         <h4 className="text-base font-bold text-slate-900">{plan.name}</h4>
         <p className="text-xs text-slate-500 mt-1">{plan.desc}</p>
@@ -69,8 +69,8 @@ export const PricingPlanCard: React.FC<PricingPlanCardProps> = ({
         onClick={() => onSelect(plan.name)}
         className={
           isEnterprise
-            ? "mt-6 w-full py-2.5 bg-[#337DBC] hover:bg-[#286396] font-bold text-xs text-white rounded-xl shadow-xs transition cursor-pointer"
-            : "mt-6 w-full py-2.5 border border-slate-200 hover:border-slate-300 font-bold text-xs text-slate-700 rounded-xl transition cursor-pointer"
+            ? "mt-6 w-full py-2.5 bg-[#337DBC] hover:bg-[#286396] font-bold text-xs text-white rounded-xl shadow-xs transition-[translate,box-shadow,background-color] duration-200 hover:-translate-y-0.5 cursor-pointer"
+            : "mt-6 w-full py-2.5 border border-slate-200 hover:border-slate-300 font-bold text-xs text-slate-700 rounded-xl transition-[background-color,border-color,translate] duration-200 hover:-translate-y-0.5 hover:bg-slate-50 cursor-pointer"
         }
       >
         {plan.cta}

@@ -10,6 +10,11 @@ export const themeConfig: ThemeConfig = {
     colorTextBase: '#000000',
     borderRadius: 6,
     fontFamily: '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+    motion: true,
+    motionUnit: 0.1,
+    motionBase: 0,
+    motionEaseOut: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    motionEaseInOut: 'cubic-bezier(0.22, 1, 0.36, 1)',
   },
   components: {
     Button: {

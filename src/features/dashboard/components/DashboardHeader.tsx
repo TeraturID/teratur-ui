@@ -99,7 +99,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
         {/* Shortcut Input Opname / Waste */}
         <button
           onClick={() => navigate(ROUTES.DASHBOARD.PERSEDIAAN)}
-          className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+          className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-[color,background-color,translate,scale] duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
         >
           <Package className="w-3.5 h-3.5 text-slate-600" />
           Kelola Stok & Waste
@@ -108,7 +108,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
         {/* Shortcut Master Data Resep / HPP */}
         <button
           onClick={() => navigate(ROUTES.DASHBOARD.MASTER_DATA.INDEX)}
-          className="px-4 py-2 bg-[#337DBC] hover:bg-[#28669b] text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm shadow-[#337DBC]/30 transition-all cursor-pointer"
+          className="px-4 py-2 bg-[#337DBC] hover:bg-[#28669b] text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm shadow-[#337DBC]/30 transition-[background-color,translate,scale,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-95 cursor-pointer"
         >
           <Sparkles className="w-3.5 h-3.5" />
           Master Produk & HPP

@@ -37,7 +37,7 @@ export const TabsNav: React.FC<TabsNavProps> = ({ activeTab, onChange }) => (
       <button
         key={tab.id}
         onClick={() => onChange(tab.id)}
-        className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer ${
+        className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-[color,background-color,box-shadow,translate,scale] duration-200 ease-out flex items-center gap-2 whitespace-nowrap cursor-pointer active:scale-95 ${
           activeTab === tab.id
             ? "bg-[#337DBC] text-white shadow-xs shadow-[#337DBC]/30"
             : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200/60"

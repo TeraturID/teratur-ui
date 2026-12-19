@@ -50,7 +50,7 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
       }`}
     >
       <div
-        className={`p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl text-xs sm:text-[13px] leading-relaxed shadow-2xs whitespace-pre-line text-left ${
+        className={`motion-enter p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl text-xs sm:text-[13px] leading-relaxed shadow-2xs whitespace-pre-line text-left ${
           msg.sender === "user"
             ? "bg-[#337DBC] text-white rounded-tr-xs font-medium"
             : "bg-slate-50 text-slate-800 border border-slate-200/70 rounded-tl-xs"
@@ -137,7 +137,7 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
             <button
               key={i}
               onClick={() => onSend(sug)}
-              className="text-[10px] sm:text-[11px] font-bold bg-blue-50 hover:bg-[#337DBC] text-[#337DBC] hover:text-white px-2 py-1 sm:px-2.5 sm:py-1 rounded-lg border border-blue-200/60 transition-all active:scale-95 cursor-pointer text-left"
+              className="text-[10px] sm:text-[11px] font-bold bg-blue-50 hover:bg-[#337DBC] text-[#337DBC] hover:text-white px-2 py-1 sm:px-2.5 sm:py-1 rounded-lg border border-blue-200/60 transition-[color,background-color,border-color,translate,scale] duration-200 active:scale-95 hover:-translate-y-px cursor-pointer text-left"
             >
               💡 {sug}
             </button>

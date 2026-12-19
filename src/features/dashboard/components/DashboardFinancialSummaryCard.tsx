@@ -15,7 +15,7 @@ export const DashboardFinancialSummaryCard: React.FC<
   const navigate = useNavigate();
 
   return (
-    <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between gap-4">
+    <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between gap-4 transition-[translate,box-shadow,border-color] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md hover:border-slate-300">
       <div>
         <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-400">
           Ringkasan Finansial
@@ -114,7 +114,7 @@ export const DashboardFinancialSummaryCard: React.FC<
 
       <button
         onClick={() => navigate(ROUTES.DASHBOARD.PENGELUARAN)}
-        className="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+        className="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition-[translate,background-color,scale] duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
       >
         Catat Pengeluaran Operasional &rarr;
       </button>

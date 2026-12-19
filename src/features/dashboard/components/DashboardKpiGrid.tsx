@@ -13,7 +13,7 @@ export const DashboardKpiGrid: React.FC<DashboardKpiGridProps> = ({
     {kpiStats.map((kpi) => (
       <div
         key={kpi.id}
-        className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/70 shadow-sm flex flex-col justify-between hover:border-slate-300 transition-all"
+        className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/70 shadow-sm flex flex-col justify-between transition-[translate,box-shadow,border-color] duration-300 ease-out hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md"
       >
         <div className="flex items-center justify-between">
           <span className="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider">
