@@ -1,0 +1,27 @@
+import React from "react";
+import { Carousel } from "antd";
+import { PROMO_BANNERS } from "../data/promoBanners";
+
+export const PromoSingleBannerCarousel: React.FC = () => (
+        <div className="mx-auto w-full max-w-4xl overflow-hidden rounded-2xl shadow-sm border border-slate-200/80 bg-white">
+          <Carousel
+            autoplay
+            effect="fade"
+            autoplaySpeed={5000}
+            className="teratur-carousel"
+          >
+            {PROMO_BANNERS.map((banner) => (
+              <div key={banner.id} className="relative outline-none">
+                <div className="w-full aspect-[4/1] relative overflow-hidden rounded-2xl bg-slate-50 flex items-center justify-center">
+                  <img
+                    src={banner.image}
+                    alt={banner.alt}
+                    className="w-full h-full object-cover object-center rounded-2xl select-none"
+                    loading="eager"
+                  />
+                </div>
+              </div>
+            ))}
+          </Carousel>
+        </div>
+);
