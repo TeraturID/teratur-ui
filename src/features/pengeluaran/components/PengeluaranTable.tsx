@@ -1,0 +1,81 @@
+import React from "react";
+import { X } from "lucide-react";
+import { rupiah } from "@/features/pengeluaran/data/constants";
+import { PengeluaranRow } from "@/features/pengeluaran/components/PengeluaranRow";
+import type { PengeluaranItem } from "@/features/pengeluaran/types";
+
+interface PengeluaranTableProps {
+  filtered: PengeluaranItem[];
+  onPreview: (item: PengeluaranItem) => void;
+  onDelete: (id: string) => void;
+}
+
+export const PengeluaranTable: React.FC<PengeluaranTableProps> = ({
+  filtered,
+  onPreview,
+  onDelete,
+}) => {
+  return (
+    <div className="bg-white rounded-xl border border-[#E9EDF3] shadow-sm overflow-x-auto">
+      <table className="w-full text-left text-sm">
+        <thead className="bg-[#F8FAFC] border-b border-[#E9EDF3] text-[11px] font-bold text-[#64748B] uppercase tracking-wider">
+          <tr>
+            <th className="px-4 py-3">Tanggal</th>
+            <th className="px-4 py-3">Barang / Biaya</th>
+            <th className="px-4 py-3">Kategori</th>
+            <th className="px-4 py-3 text-center">Metode Input</th>
+            <th className="px-4 py-3 text-right">Qty</th>
+            <th className="px-4 py-3 text-right">Harga Satuan</th>
+            <th className="px-4 py-3 text-right">Total</th>
+            <th className="px-4 py-3">Pemasok</th>
+            <th className="px-4 py-3 text-center">Bayar</th>
+            <th className="px-4 py-3 text-center">Status</th>
+            <th className="px-4 py-3 text-center">Aksi</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-[#F1F5F9]">
+          {filtered.length > 0 ? (
+            filtered.map((item) => (
+              <PengeluaranRow
+                key={item.id}
+                item={item}
+                onPreview={onPreview}
+                onDelete={onDelete}
+              />
+            ))
+          ) : (
+            <tr>
+              <td colSpan={11} className="px-4 py-12 text-center">
+                <div className="flex flex-col items-center gap-2 text-[#94A3B8]">
+                  <X className="w-10 h-10 opacity-30" />
+                  <p className="font-semibold text-sm">
+                    Tidak ada catatan pengeluaran.
+                  </p>
+                  <p className="text-xs">
+                    Coba ubah filter atau catat transaksi baru.
+                  </p>
+                </div>
+              </td>
+            </tr>
+          )}
+        </tbody>
+        {filtered.length > 0 && (
+          <tfoot className="bg-[#F8FAFC] border-t-2 border-[#E9EDF3]">
+            <tr>
+              <td
+                colSpan={6}
+                className="px-4 py-3 text-xs font-bold text-[#64748B]"
+              >
+                SUBTOTAL ({filtered.length} transaksi)
+              </td>
+              <td className="px-4 py-3 text-right font-black text-[#DC2626] text-sm">
+                {rupiah(filtered.reduce((s, d) => s + d.totalHarga, 0))}
+              </td>
+              <td colSpan={4} />
+            </tr>
+          </tfoot>
+        )}
+      </table>
+    </div>
+  );
+};
