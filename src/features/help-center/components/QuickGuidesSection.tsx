@@ -1,0 +1,40 @@
+import React from "react";
+import { BookOpen, FileText } from "lucide-react";
+import { GUIDES } from "@/features/help-center/data/quickGuides";
+
+export const QuickGuidesSection: React.FC = () => {
+  return (
+    <div className="bg-white p-6 rounded-2xl border border-[#E9EDF3] shadow-sm space-y-4">
+      <div className="flex items-center gap-2">
+        <BookOpen className="w-5 h-5 text-[#337DBC]" />
+        <h2 className="text-base font-extrabold text-[#1E293B]">
+          Panduan Memulai Cepat
+        </h2>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {GUIDES.map((g) => (
+          <div
+            key={g.id}
+            className="p-4 rounded-xl border border-[#E9EDF3] bg-[#F8FAFC] hover:bg-white hover:shadow-sm hover:border-[#337DBC]/30 transition space-y-2 cursor-pointer group"
+          >
+            <div className="flex items-center justify-between">
+              <div className={`p-2 rounded-xl text-xs font-bold ${g.iconColor}`}>
+                <FileText className="w-4 h-4" />
+              </div>
+              <span className="text-[10px] text-[#94A3B8] font-medium">
+                {g.duration}
+              </span>
+            </div>
+            <h4 className="text-xs font-extrabold text-[#1E293B] group-hover:text-[#337DBC] transition">
+              {g.title}
+            </h4>
+            <p className="text-[11px] text-[#64748B] leading-relaxed">
+              {g.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
