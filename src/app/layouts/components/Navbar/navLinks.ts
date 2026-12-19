@@ -1,30 +1,21 @@
-import {
-  type LucideIcon,
-  BarChart3,
-  Boxes,
-  Calculator,
-  GraduationCap,
-  HelpCircle,
-  Layers,
-  Mail,
-  MonitorSmartphone,
-  Newspaper,
-  Printer,
-  RefreshCw,
-} from "lucide-react";
 import { ROUTES } from "@/shared/constants/routes";
 
 export interface NavLinkItem {
   label: string;
   to: string;
   description?: string;
-  icon?: LucideIcon;
   live?: boolean;
+}
+
+export interface NavCategory {
+  label: string;
+  items: NavLinkItem[];
 }
 
 export interface NavGroup {
   label: string;
-  items: NavLinkItem[];
+  summary: string;
+  categories: NavCategory[];
 }
 
 export type NavEntry =
@@ -33,85 +24,107 @@ export type NavEntry =
 
 const PRODUK_GROUP: NavGroup = {
   label: "Produk",
-  items: [
+  summary: "Satu sistem untuk transaksi, stok bahan, dan perangkat kasir bisnis Anda.",
+  categories: [
     {
-      label: "Point of Sale",
-      to: ROUTES.POS,
-      description: "Kasir cepat untuk transaksi harian.",
-      icon: MonitorSmartphone,
+      label: "Operasional",
+      items: [
+        {
+          label: "Point of Sale",
+          to: ROUTES.POS,
+          description: "Kasir cepat untuk transaksi harian.",
+        },
+        {
+          label: "Smart Inventory",
+          to: ROUTES.INVENTARIS,
+          description: "Stok bahan dan produk otomatis.",
+        },
+      ],
     },
     {
-      label: "Smart Inventory",
-      to: ROUTES.INVENTARIS,
-      description: "Stok bahan dan produk otomatis.",
-      icon: Boxes,
-    },
-    {
-      label: "Hardware POS",
-      to: ROUTES.HARDWARE,
-      description: "Perangkat kasir yang siap pakai.",
-      icon: Printer,
+      label: "Perangkat",
+      items: [
+        {
+          label: "Hardware POS",
+          to: ROUTES.HARDWARE,
+          description: "Perangkat kasir yang siap pakai.",
+        },
+      ],
     },
   ],
 };
 
 const FITUR_GROUP: NavGroup = {
   label: "Fitur",
-  items: [
+  summary: "Otomatisasi resep, stok, dan laporan agar keputusan bisnis lebih cepat.",
+  categories: [
     {
-      label: "Master Bahan & HPP",
-      to: "/#master",
-      description: "Kelola bahan baku dan resep.",
-      icon: Layers,
+      label: "Manajemen & Stok",
+      items: [
+        {
+          label: "Master Bahan & HPP",
+          to: "/#master",
+          description: "Kelola bahan baku dan resep.",
+        },
+        {
+          label: "Alur Stok Otomatis",
+          to: "/#inventory",
+          description: "Auto stock deduction dan JIT.",
+        },
+      ],
     },
     {
-      label: "Alur Stok Otomatis",
-      to: "/#inventory",
-      description: "Auto stock deduction dan JIT.",
-      icon: RefreshCw,
-    },
-    {
-      label: "Laporan Keuangan",
-      to: "/#laporan",
-      description: "Laba rugi dan arus kas real-time.",
-      icon: BarChart3,
-    },
-    {
-      label: "Simulasi Kasir",
-      to: "/#simulasi",
-      description: "Coba langsung tanpa daftar.",
-      icon: Calculator,
-      live: true,
+      label: "Laporan & Simulasi",
+      items: [
+        {
+          label: "Laporan Keuangan",
+          to: "/#laporan",
+          description: "Laba rugi dan arus kas real-time.",
+        },
+        {
+          label: "Simulasi Kasir",
+          to: "/#simulasi",
+          description: "Coba langsung tanpa daftar.",
+          live: true,
+        },
+      ],
     },
   ],
 };
 
 const SUMBER_DAYA_GROUP: NavGroup = {
   label: "Sumber Daya",
-  items: [
+  summary: "Panduan operasional, wawasan bisnis, dan tim siap membantu Anda.",
+  categories: [
     {
-      label: "Tutorial",
-      to: ROUTES.TUTORIAL,
-      description: "Panduan video cara pakai.",
-      icon: GraduationCap,
+      label: "Belajar & Wawasan",
+      items: [
+        {
+          label: "Tutorial",
+          to: ROUTES.TUTORIAL,
+          description: "Panduan video cara pakai.",
+        },
+        {
+          label: "Blog",
+          to: ROUTES.BLOG,
+          description: "Edukasi bisnis F&B.",
+        },
+      ],
     },
     {
-      label: "Blog",
-      to: ROUTES.BLOG,
-      description: "Edukasi bisnis F&B.",
-      icon: Newspaper,
-    },
-    {
-      label: "Pusat Bantuan",
-      to: ROUTES.BANTUAN,
-      description: "FAQ dan pusat dukungan.",
-      icon: HelpCircle,
-    },
-    {
-      label: "Kontak",
-      to: ROUTES.KONTAK,
-      description: "Bicara dengan tim kami.",
-      icon: Mail,
+      label: "Dukungan",
+      items: [
+        {
+          label: "Pusat Bantuan",
+          to: ROUTES.BANTUAN,
+          description: "FAQ dan pusat dukungan.",
+        },
+        {
+          label: "Kontak",
+          to: ROUTES.KONTAK,
+          description: "Bicara dengan tim kami.",
+        },
+      ],
     },
   ],
 };

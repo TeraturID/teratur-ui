@@ -1,94 +1,53 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
-import { ROUTES } from "@/shared/constants/routes";
-import { useIsScrolled } from "@/shared/hooks/useIsScrolled";
 import { MobileNavMenu } from "./MobileNavMenu";
+import { MegaMenu } from "./MegaMenu";
 import { NavDropdown } from "./NavDropdown";
 import { NavbarActions } from "./NavbarActions";
 import { NavbarBrand } from "./NavbarBrand";
 import { NAV_ENTRIES } from "./navLinks";
-
-const CLOSE_DELAY = 140;
+import { useNavbarState } from "./useNavbarState";
 
 const NavbarContent: React.FC<{ pathname: string }> = ({ pathname }) => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [openMenu, setOpenMenu] = useState<string | null>(null);
-  const closeTimer = useRef<number | null>(null);
-  const isScrolled = useIsScrolled();
-  const isTransparent =
-    pathname === ROUTES.LANDING && !isScrolled && !mobileMenuOpen;
-
-  useEffect(() => {
-    document.body.style.overflow = mobileMenuOpen ? "hidden" : "unset";
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, [mobileMenuOpen]);
-
-  useEffect(
-    () => () => {
-      if (closeTimer.current) window.clearTimeout(closeTimer.current);
-    },
-    [],
-  );
-
-  const clearCloseTimer = () => {
-    if (closeTimer.current) {
-      window.clearTimeout(closeTimer.current);
-      closeTimer.current = null;
-    }
-  };
-
-  const openDropdown = (label: string) => {
-    clearCloseTimer();
-    setOpenMenu(label);
-  };
-
-  const closeDropdown = () => {
-    clearCloseTimer();
-    setOpenMenu(null);
-  };
-
-  const scheduleClose = () => {
-    clearCloseTimer();
-    closeTimer.current = window.setTimeout(
-      () => setOpenMenu(null),
-      CLOSE_DELAY,
-    );
-  };
+  const headerRef = useRef<HTMLElement>(null);
+  const nav = useNavbarState(pathname, headerRef);
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-[70] transition-[background-color,border-color,box-shadow,color] duration-500 ${
-        isTransparent
-          ? "border-b border-transparent bg-transparent text-white"
-          : "border-b border-black/10 bg-white/92 text-[#030303] shadow-[0_1px_20px_rgba(0,0,0,0.04)] backdrop-blur-xl"
+      ref={headerRef}
+      onBlurCapture={nav.handleHeaderBlur}
+      className={`fixed inset-x-0 top-0 z-[70] border-b transition-[background-color,border-color,box-shadow,color,height] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none ${
+        nav.isTransparent
+          ? "border-transparent bg-transparent text-white"
+          : "border-black/10 bg-white/95 text-[#030303] shadow-[0_1px_0_rgba(3,3,3,0.04)] backdrop-blur-md"
       }`}
-      onMouseLeave={scheduleClose}
     >
       <div
-        className={`public-container flex items-center justify-between gap-4 transition-[height] duration-500 ${
-          isScrolled ? "h-[64px]" : "h-[76px]"
+        className={`flex w-full items-center gap-4 px-5 transition-[height] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none sm:px-6 lg:px-8 ${
+          nav.isScrolled ? "h-[64px]" : "h-[64px] lg:h-[72px]"
         }`}
       >
         <NavbarBrand
-          transparent={isTransparent}
-          onNavigate={() => setMobileMenuOpen(false)}
+          transparent={nav.isTransparent}
+          onNavigate={nav.closeAllMenus}
         />
 
         <nav
-          className="hidden items-center gap-0.5 lg:flex"
           aria-label="Navigasi utama"
+          onMouseLeave={nav.scheduleClose}
+          className="ml-5 hidden items-center gap-0.5 lg:flex"
         >
           {NAV_ENTRIES.map((entry) =>
             entry.kind === "link" ? (
               <Link
                 key={entry.label}
                 to={entry.to}
-                onClick={closeDropdown}
-                className="rounded-lg px-3 py-2 text-[0.82rem] font-medium tracking-[-0.005em] transition-colors duration-200 hover:text-[#006aff]"
+                onClick={nav.closeDropdown}
+                onMouseEnter={nav.closeDropdown}
+                className={`inline-flex h-10 items-center rounded-full px-3 text-[15px] leading-[1.4] tracking-[-0.005em] transition-[opacity,color] duration-200 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current motion-reduce:transition-none ${
+                  nav.openMenu ? "opacity-45" : "opacity-100 hover:opacity-60"
+                }`}
               >
                 {entry.label}
               </Link>
@@ -96,41 +55,62 @@ const NavbarContent: React.FC<{ pathname: string }> = ({ pathname }) => {
               <NavDropdown
                 key={entry.group.label}
                 group={entry.group}
-                isOpen={openMenu === entry.group.label}
-                onOpen={() => openDropdown(entry.group.label)}
-                onClose={closeDropdown}
-                onScheduleClose={scheduleClose}
+                isOpen={nav.openMenu === entry.group.label}
+                dimmed={Boolean(nav.openMenu) && nav.openMenu !== entry.group.label}
+                onOpen={(focusFirst) => nav.openDropdown(entry.group, focusFirst)}
+                onClose={nav.closeDropdown}
+                triggerRef={(node) =>
+                  nav.registerTrigger(entry.group.label, node)
+                }
               />
             ),
           )}
         </nav>
 
-        <NavbarActions transparent={isTransparent} />
-
-        <button
-          type="button"
-          onClick={() => setMobileMenuOpen((previous) => !previous)}
-          className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-colors duration-200 lg:hidden ${
-            isTransparent
-              ? "border-white/25 bg-white/10 text-white"
-              : "border-black/10 bg-white text-[#030303]"
-          }`}
-          aria-label="Buka menu navigasi"
-          aria-expanded={mobileMenuOpen}
-          aria-controls="mobile-navigation"
-        >
-          {mobileMenuOpen ? (
-            <X className="h-5 w-5" />
-          ) : (
-            <Menu className="h-5 w-5" />
-          )}
-        </button>
+        <div className="ml-auto flex items-center gap-2">
+          <NavbarActions
+            transparent={nav.isTransparent}
+            onNavigate={nav.closeAllMenus}
+          />
+          <button
+            type="button"
+            onClick={nav.toggleMobileMenu}
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-opacity duration-200 hover:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current motion-reduce:transition-none lg:hidden"
+            aria-label={
+              nav.mobileMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"
+            }
+            aria-expanded={nav.mobileMenuOpen}
+            aria-controls="mobile-navigation"
+          >
+            <span aria-hidden="true" className="relative block h-4 w-5">
+              <span
+                className={`absolute left-0 top-[5px] h-[1.5px] w-5 bg-current transition-transform duration-200 motion-reduce:transition-none ${
+                  nav.mobileMenuOpen ? "translate-y-[3px] rotate-45" : ""
+                }`}
+              />
+              <span
+                className={`absolute bottom-[5px] left-0 h-[1.5px] w-5 bg-current transition-transform duration-200 motion-reduce:transition-none ${
+                  nav.mobileMenuOpen ? "-translate-y-[3px] -rotate-45" : ""
+                }`}
+              />
+            </span>
+          </button>
+        </div>
       </div>
+
+      <MegaMenu
+        group={nav.megaGroup}
+        isOpen={Boolean(nav.openMenu)}
+        onNavigate={nav.closeDropdown}
+        onMouseEnter={nav.clearCloseTimer}
+        onMouseLeave={nav.scheduleClose}
+      />
 
       {createPortal(
         <MobileNavMenu
-          open={mobileMenuOpen}
-          onNavigate={() => setMobileMenuOpen(false)}
+          open={nav.mobileMenuOpen}
+          onNavigate={nav.closeMobileMenu}
+          onClose={nav.closeMobileMenu}
         />,
         document.body,
       )}

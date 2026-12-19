@@ -1,105 +1,160 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ChevronDown, ChevronRight } from "lucide-react";
 import { ROUTES } from "@/shared/constants/routes";
+import { MobileNavSubmenu } from "./MobileNavSubmenu";
 import { NAV_GROUPS } from "./navLinks";
 
 interface MobileNavMenuProps {
   open: boolean;
   onNavigate: () => void;
+  onClose: () => void;
 }
 
 export const MobileNavMenu: React.FC<MobileNavMenuProps> = ({
   open,
   onNavigate,
+  onClose,
 }) => {
-  const [expanded, setExpanded] = useState<string | null>(NAV_GROUPS[0].label);
+  const [activeGroup, setActiveGroup] = useState<string | null>(null);
+  const group = NAV_GROUPS.find((item) => item.label === activeGroup) ?? null;
+
+  const handleNavigate = () => {
+    setActiveGroup(null);
+    onNavigate();
+  };
+
+  const openGroup = (label: string) => {
+    setActiveGroup(label);
+    requestAnimationFrame(() => {
+      document.getElementById("mobile-menu-back")?.focus();
+    });
+  };
+
+  const closeGroup = () => {
+    const label = activeGroup;
+    setActiveGroup(null);
+    requestAnimationFrame(() => {
+      if (!label) return;
+      document
+        .querySelector<HTMLElement>(
+          `#mobile-navigation [data-mobile-group="${label}"]`,
+        )
+        ?.focus();
+    });
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "Escape") return;
+    event.stopPropagation();
+    if (activeGroup) {
+      closeGroup();
+      return;
+    }
+    onClose();
+  };
 
   return (
     <div
       id="mobile-navigation"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Menu navigasi"
       aria-hidden={!open}
       inert={!open}
-      className={`fixed inset-0 z-[60] flex flex-col overflow-y-auto overscroll-contain bg-white px-5 pb-8 pt-[84px] text-[#030303] transition-[opacity,visibility] duration-300 lg:hidden ${
-        open ? "visible opacity-100" : "invisible opacity-0 pointer-events-none"
+      onKeyDown={handleKeyDown}
+      onTransitionEnd={(event) => {
+        if (!open && event.target === event.currentTarget) {
+          setActiveGroup(null);
+        }
+      }}
+      className={`fixed inset-0 z-[60] flex flex-col bg-white text-[#030303] transition-[opacity,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:duration-[1ms] lg:hidden ${
+        open
+          ? "visible opacity-100"
+          : "invisible pointer-events-none opacity-0"
       }`}
     >
-      <nav className="flex flex-col divide-y divide-black/10 border-y border-black/10">
-        {NAV_GROUPS.map((group) => {
-          const isExpanded = expanded === group.label;
-          return (
-            <div key={group.label}>
-              <button
-                type="button"
-                aria-expanded={isExpanded}
-                onClick={() => setExpanded(isExpanded ? null : group.label)}
-                className="flex w-full items-center justify-between py-4 text-left public-h4"
-              >
-                {group.label}
-                <ChevronDown
-                  className={`h-5 w-5 text-[#737373] transition-transform duration-300 ${isExpanded ? "rotate-180" : ""}`}
-                />
-              </button>
-              <div
-                className={`grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  isExpanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                }`}
-              >
-                <div className="overflow-hidden">
-                  <div className="grid gap-1 pb-4">
-                    {group.items.map((item) => (
-                      <Link
-                        key={item.label}
-                        to={item.to}
-                        onClick={onNavigate}
-                        className="flex items-center justify-between rounded-xl bg-[#f7f6f5] px-4 py-3.5 text-[0.92rem] font-medium transition-colors hover:bg-[#eef3ff]"
-                      >
-                        <span>{item.label}</span>
-                        <span className="flex items-center gap-2">
-                          {item.live && (
-                            <span className="h-2 w-2 rounded-full bg-[#84c163]" />
-                          )}
-                          <ChevronRight className="h-4 w-4 text-[#737373]" />
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          );
-        })}
+      <div className="flex min-h-0 flex-1 flex-col pt-[72px]">
+        <div className="relative min-h-0 flex-1 overflow-hidden">
+          <div
+            aria-hidden={Boolean(activeGroup)}
+            inert={Boolean(activeGroup)}
+            className={`absolute inset-0 overflow-y-auto overscroll-contain px-6 pb-8 pt-5 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+              activeGroup
+                ? "pointer-events-none -translate-x-6 opacity-0"
+                : "translate-x-0 opacity-100"
+            }`}
+          >
+            <nav aria-label="Navigasi seluler">
+              <ul className="flex flex-col">
+                {NAV_GROUPS.map((item) => (
+                  <li key={item.label}>
+                    <button
+                      type="button"
+                      data-mobile-group={item.label}
+                      onClick={() => openGroup(item.label)}
+                      className="flex w-full items-center justify-between rounded-md py-2.5 text-left font-display text-[1.45rem] font-normal leading-[1.3] tracking-[-0.025em] transition-opacity duration-200 hover:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#030303] motion-reduce:transition-none"
+                    >
+                      {item.label}
+                      <span
+                        aria-hidden="true"
+                        className="h-[7px] w-[7px] rotate-45 border-r border-t border-current"
+                      />
+                    </button>
+                  </li>
+                ))}
+                <li>
+                  <Link
+                    to="/#pricing"
+                    onClick={handleNavigate}
+                    className="flex items-center justify-between rounded-md py-2.5 font-display text-[1.45rem] font-normal leading-[1.3] tracking-[-0.025em] transition-opacity duration-200 hover:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#030303] motion-reduce:transition-none"
+                  >
+                    Harga
+                  </Link>
+                </li>
+              </ul>
+            </nav>
+            <p className="mt-10 text-[12px] leading-[1.6] text-[#767676]">
+              Teratur.Id — Kasir, Inventori &amp; Sistem Keuangan
+            </p>
+          </div>
 
-        <Link
-          to="/#pricing"
-          onClick={onNavigate}
-          className="flex items-center justify-between py-4 public-h4"
-        >
-          Harga
-          <ChevronRight className="h-5 w-5 text-[#737373]" />
-        </Link>
-      </nav>
+          <div
+            aria-hidden={!activeGroup}
+            inert={!activeGroup}
+            className={`absolute inset-0 overflow-y-auto overscroll-contain px-6 pb-8 pt-3 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+              activeGroup
+                ? "translate-x-0 opacity-100"
+                : "pointer-events-none translate-x-8 opacity-0"
+            }`}
+          >
+            {group && (
+              <MobileNavSubmenu
+                group={group}
+                onBack={closeGroup}
+                onNavigate={handleNavigate}
+              />
+            )}
+          </div>
+        </div>
 
-      <div className="mt-6 flex flex-col gap-2.5">
-        <Link
-          to={ROUTES.AUTH.LOGIN}
-          onClick={onNavigate}
-          className="btn-site btn-site-outline-dark w-full"
-        >
-          Masuk
-        </Link>
-        <Link
-          to={ROUTES.AUTH.REGISTER}
-          onClick={onNavigate}
-          className="btn-site btn-site-primary w-full"
-        >
-          Coba Gratis
-          <ArrowRight className="h-4 w-4" />
-        </Link>
-      </div>
-
-      <div className="mt-auto pt-8 text-center text-[0.72rem] text-[#737373]">
-        Teratur.Id — Cashier, Inventory &amp; Financial System
+        <div className="shrink-0 border-t border-black/10 bg-white px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
+          <div className="grid grid-cols-2 gap-2">
+            <Link
+              to={ROUTES.AUTH.LOGIN}
+              onClick={handleNavigate}
+              className="inline-flex h-12 items-center justify-center rounded-full bg-[#f1f1f1] text-[14px] font-medium text-[#030303] transition-colors duration-200 hover:bg-[#e7e7e7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#030303] motion-reduce:transition-none"
+            >
+              Masuk
+            </Link>
+            <Link
+              to={ROUTES.AUTH.REGISTER}
+              onClick={handleNavigate}
+              className="inline-flex h-12 items-center justify-center rounded-full bg-[#030303] text-[14px] font-medium text-white transition-colors duration-200 hover:bg-[#252525] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#030303] motion-reduce:transition-none"
+            >
+              Coba Gratis
+            </Link>
+          </div>
+        </div>
       </div>
     </div>
   );
