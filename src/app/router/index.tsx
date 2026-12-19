@@ -20,6 +20,12 @@ const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
 
 const LoginPage = lazy(() => import("@/pages/auth/LoginPage"));
 const RegisterPage = lazy(() => import("@/pages/auth/RegisterPage"));
+const ForgotPasswordPage = lazy(
+  () => import("@/pages/auth/ForgotPasswordPage")
+);
+const ResetPasswordPage = lazy(
+  () => import("@/pages/auth/ResetPasswordPage")
+);
 const DashboardPage = lazy(() => import("@/pages/dashboard/DashboardPage"));
 const MasterDataIndexPage = lazy(
   () => import("@/pages/master-data/MasterDataIndexPage")
@@ -77,6 +83,8 @@ export const router = createBrowserRouter([
         children: [
           { path: ROUTES.AUTH.LOGIN, element: <LoginPage /> },
           { path: ROUTES.AUTH.REGISTER, element: <RegisterPage /> },
+          { path: ROUTES.AUTH.FORGOT_PASSWORD, element: <ForgotPasswordPage /> },
+          { path: ROUTES.AUTH.RESET_PASSWORD, element: <ResetPasswordPage /> },
         ],
       },
       { path: ROUTES.DASHBOARD.HOME, element: <DashboardPage /> },

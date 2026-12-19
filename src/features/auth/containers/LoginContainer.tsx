@@ -1,4 +1,5 @@
 import React from "react";
+import { useLocation } from "react-router-dom";
 import { Seo } from "@/shared/ui/Seo";
 import { ROUTES } from "@/shared/constants/routes";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
@@ -9,6 +10,10 @@ import { LoginDesktopView } from "@/features/auth/components/LoginDesktopView";
 export const LoginContainer: React.FC = () => {
   const sharedProps = useLoginForm();
   const isDesktop = useMediaQuery("(min-width: 1024px)");
+  const location = useLocation();
+  const resetSuccess = Boolean(
+    (location.state as { resetSuccess?: boolean } | null)?.resetSuccess,
+  );
 
   return (
     <>
@@ -19,9 +24,9 @@ export const LoginContainer: React.FC = () => {
         noIndex
       />
       {isDesktop ? (
-        <LoginDesktopView {...sharedProps} />
+        <LoginDesktopView {...sharedProps} resetSuccess={resetSuccess} />
       ) : (
-        <LoginMobileView {...sharedProps} />
+        <LoginMobileView {...sharedProps} resetSuccess={resetSuccess} />
       )}
     </>
   );

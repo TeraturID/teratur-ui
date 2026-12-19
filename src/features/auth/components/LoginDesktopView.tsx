@@ -9,9 +9,14 @@ import {
   type LoginFormFieldsProps,
 } from "./LoginFormFields";
 
-type LoginDesktopViewProps = LoginFormFieldsProps;
+interface LoginDesktopViewProps extends LoginFormFieldsProps {
+  resetSuccess?: boolean;
+}
 
-export const LoginDesktopView: React.FC<LoginDesktopViewProps> = (props) => (
+export const LoginDesktopView: React.FC<LoginDesktopViewProps> = ({
+  resetSuccess,
+  ...props
+}) => (
   <div className="hidden min-h-dvh bg-white lg:grid lg:grid-cols-2">
     <section className="flex min-h-dvh flex-col px-10 py-10 xl:px-16 xl:py-12">
       <div className="flex items-center justify-between gap-4">
@@ -26,7 +31,7 @@ export const LoginDesktopView: React.FC<LoginDesktopViewProps> = (props) => (
 
       <div className="flex flex-1 items-center py-10">
         <div className="w-full max-w-[588px]">
-          <LoginIntro />
+          <LoginIntro resetSuccess={resetSuccess} />
           <LoginFormFields {...props} inputVariant="desktop" />
           <AuthLegalNote className="mt-8">
             Terenkripsi SSL 256-bit. Data Anda aman bersama kami.

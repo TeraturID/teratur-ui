@@ -184,6 +184,7 @@ export const useAuth = () => {
     changePassword: changePasswordMutation.mutateAsync,
     isChangingPassword: changePasswordMutation.isPending,
     forgotPassword: forgotPasswordMutation.mutateAsync,
+    isSendingForgotPassword: forgotPasswordMutation.isPending,
     resetPassword: resetPasswordMutation.mutateAsync,
     isResettingPassword: resetPasswordMutation.isPending,
   };

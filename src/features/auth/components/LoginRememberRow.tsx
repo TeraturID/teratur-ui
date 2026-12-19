@@ -1,5 +1,6 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
+import { ROUTES } from "@/shared/constants/routes";
 import { AuthCheckbox } from "./ui/AuthCheckbox";
 
 interface LoginRememberRowProps {
@@ -22,7 +23,7 @@ export const LoginRememberRow: React.FC<LoginRememberRowProps> = ({
       Ingat saya
     </AuthCheckbox>
     <NavLink
-      to="/forgot-password"
+      to={ROUTES.AUTH.FORGOT_PASSWORD}
       className="shrink-0 rounded-sm text-[12px] font-medium text-[#030303] underline decoration-[#030303] underline-offset-[3px] transition-opacity duration-200 hover:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#030303] motion-reduce:transition-none"
     >
       Lupa password?
