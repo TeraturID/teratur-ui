@@ -30,7 +30,9 @@ export const InventarisPage: React.FC = () => {
             {METRICS.map((m, i) => (
               <div
                 key={i}
-                className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm text-center"
+                data-reveal
+                data-reveal-delay={String(i * 55)}
+                className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm text-center transition-[translate,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-[#84C163]/30 hover:shadow-md"
               >
                 <p className={`text-3xl sm:text-4xl font-black ${m.color} mb-1`}>
                   {m.value}

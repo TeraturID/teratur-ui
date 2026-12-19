@@ -17,7 +17,7 @@ export const FooterNewsletter: React.FC = () => {
   return (
         <div
           className="bg-gradient-to-r from-slate-800 via-slate-800/95 to-slate-900 border border-slate-700 rounded-2xl sm:rounded-3xl p-6 sm:p-10 mb-10 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6"
-          data-aos="fade-up"
+          data-reveal="fade-up"
         >
           <div className="text-center lg:text-left w-full lg:w-1/2">
             <span className="text-[10px] font-bold text-[#84C163] tracking-wider uppercase bg-[#84C163]/10 px-2 py-1 rounded">

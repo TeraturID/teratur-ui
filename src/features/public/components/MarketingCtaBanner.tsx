@@ -17,7 +17,10 @@ export const MarketingCtaBanner: React.FC<MarketingCtaBannerProps> = ({
   showLoginLink = false,
 }) => {
   return (
-    <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-[#1E293B] rounded-3xl p-10 sm:p-14 text-white text-center space-y-5 border border-slate-700 shadow-xl">
+    <div
+      className="bg-gradient-to-br from-slate-900 via-slate-800 to-[#1E293B] rounded-3xl p-10 sm:p-14 text-white text-center space-y-5 border border-slate-700 shadow-xl"
+      data-reveal
+    >
       <span className="inline-block text-[10px] font-extrabold text-[#84C163] uppercase tracking-widest bg-[#84C163]/10 px-3 py-1 rounded-full border border-[#84C163]/30">
         {tag}
       </span>

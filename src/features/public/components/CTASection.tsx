@@ -17,9 +17,9 @@ export const CTASection: React.FC = () => {
       {/* Grid Pattern */}
       <div className="pointer-events-none absolute inset-0 opacity-[0.02] bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-size-[40px_40px]"></div>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center" data-reveal>
         {/* Sparkles Icon */}
-        <div className="inline-flex items-center justify-center p-2.5 bg-white rounded-2xl border border-white/10 mb-6 backdrop-blur-sm shadow-inner">
+        <div className="inline-flex items-center justify-center p-2.5 bg-white rounded-2xl border border-white/10 mb-6 backdrop-blur-sm shadow-inner transition-transform duration-300 ease-out hover:scale-[1.03]">
           {/* logo teratur */}
           <div className="w-12 h-12 flex items-center justify-center">
             <img
@@ -45,13 +45,13 @@ export const CTASection: React.FC = () => {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
             to={ROUTES.AUTH.REGISTER}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-[#84C163] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#84C163]/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-[#84C163]/40"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-[#84C163] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#84C163]/20 transition-all duration-200 hover:-translate-y-1 hover:shadow-[#84C163]/40 active:scale-[0.98]"
           >
             Mulai Coba Gratis <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
             to={ROUTES.KONTAK}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-700 bg-white/5 px-6 py-3.5 text-sm font-semibold text-slate-200 backdrop-blur-sm transition-all duration-300 hover:bg-white/10 hover:border-slate-600 hover:-translate-y-1"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-700 bg-white/5 px-6 py-3.5 text-sm font-semibold text-slate-200 backdrop-blur-sm transition-all duration-200 hover:bg-white/10 hover:border-slate-600 hover:-translate-y-1 active:scale-[0.98]"
           >
             Hubungi Sales
           </Link>

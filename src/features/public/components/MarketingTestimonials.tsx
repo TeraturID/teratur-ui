@@ -19,14 +19,19 @@ export const MarketingTestimonials: React.FC<MarketingTestimonialsProps> = ({
 }) => {
   return (
     <div className="space-y-6">
-      <h2 className="text-2xl font-extrabold text-slate-900 text-center">
+      <h2
+        className="text-2xl font-extrabold text-slate-900 text-center"
+        data-reveal
+      >
         {title}
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {testimonials.map((t, i) => (
           <div
             key={i}
-            className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm space-y-4"
+            data-reveal
+            data-reveal-delay={String((i % 2) * 80)}
+            className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm space-y-4 transition-[translate,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:shadow-md hover:border-[#84C163]/25"
           >
             <div className="flex items-center gap-1">
               {Array.from({ length: t.rating }).map((_, j) => (

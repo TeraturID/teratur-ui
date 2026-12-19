@@ -28,7 +28,7 @@ export const PreFooter: React.FC = () => {
       {/* ── MISI / VISI SECTION ── */}
       <div className="max-w-7xl mx-auto px-2 sm:px-6 pt-10 sm:pt-14 lg:pt-16 pb-12 sm:pb-14">
         {/* Header - Left Aligned */}
-        <div className="max-w-3xl mb-10 sm:mb-12 space-y-3">
+        <div className="max-w-3xl mb-10 sm:mb-12 space-y-3" data-reveal>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight leading-tight text-textdark">
             Membangun Bisnis F&B yang{" "}
             <span className="text-[#84C163]">Teratur</span> &amp; Transparan
@@ -45,8 +45,13 @@ export const PreFooter: React.FC = () => {
           {reasons.map((r, i) => {
             const Icon = r.icon;
             return (
-              <div key={i} className="flex items-start gap-5">
-                <div className="shrink-0 mt-0.5 w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#84C163]/10 border border-[#84C163]/20 flex items-center justify-center">
+              <div
+                key={i}
+                data-reveal
+                data-reveal-delay={String(i * 80)}
+                className="flex items-start gap-5 group"
+              >
+                <div className="shrink-0 mt-0.5 w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#84C163]/10 border border-[#84C163]/20 flex items-center justify-center transition-[scale,background-color] duration-200 ease-out group-hover:scale-105 group-hover:bg-[#84C163]/15">
                   <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-[#84C163]" />
                 </div>
                 <div>

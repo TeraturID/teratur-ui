@@ -3,8 +3,8 @@ import { STEP_GUIDES } from "@/features/public/data/tutorialData";
 
 export const TutorialStepGuides: React.FC = () => {
   return (
-    <section className="max-w-6xl mx-auto space-y-8" data-aos="fade-up">
-      <div className="text-center space-y-2">
+    <section className="max-w-6xl mx-auto space-y-8">
+      <div className="text-center space-y-2" data-reveal>
         <span className="text-[10px] sm:text-xs font-bold text-[#84C163] uppercase tracking-wider bg-[#84C163]/10 px-3 py-1 rounded-full">
           WORKFLOW CEPAT
         </span>
@@ -21,7 +21,9 @@ export const TutorialStepGuides: React.FC = () => {
         {STEP_GUIDES.map((item) => (
           <div
             key={item.step}
-            className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-xs hover:shadow-md hover:border-[#84C163]/40 transition-all flex flex-col justify-between group"
+            data-reveal
+            data-reveal-delay={String((Number(item.step) - 1) * 70)}
+            className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-xs transition-[translate,border-color,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-md hover:border-[#84C163]/40 flex flex-col justify-between group"
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between">

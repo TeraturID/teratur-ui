@@ -1,7 +1,5 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
-import AOS from "aos";
-import "aos/dist/aos.css";
 import { ChevronRight } from "lucide-react";
 import { PublicLayout } from "@/app/layouts/PublicLayout";
 import { Seo } from "@/shared/ui/Seo";
@@ -11,12 +9,6 @@ import { ContactForm } from "@/features/public/components/ContactForm";
 
 export const KontakPage: React.FC = () => {
   useEffect(() => {
-    AOS.init({
-      duration: 500,
-      once: true,
-      easing: "ease-out-cubic",
-      offset: 20,
-    });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
@@ -45,7 +37,7 @@ export const KontakPage: React.FC = () => {
 
           <div
             className="text-center space-y-4 max-w-3xl mx-auto"
-            data-aos="fade-up"
+            data-reveal="fade-up"
           >
             <span className="inline-block px-4 py-1.5 rounded-full bg-[#84C163]/15 text-[#84C163] border border-[#84C163]/30 text-xs font-extrabold uppercase tracking-wider">
               💬 Layanan Pelanggan TERATUR
@@ -61,7 +53,7 @@ export const KontakPage: React.FC = () => {
 
           <div
             className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start"
-            data-aos="fade-up"
+            data-reveal="fade-up"
           >
             <ContactInfoPanel />
             <ContactForm />

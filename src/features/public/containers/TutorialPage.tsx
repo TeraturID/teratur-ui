@@ -1,7 +1,5 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
-import AOS from "aos";
-import "aos/dist/aos.css";
 import {
   CheckCircle2,
   BookOpen,
@@ -18,12 +16,6 @@ import { TutorialModulesSection } from "@/features/public/components/TutorialMod
 
 export const TutorialPage: React.FC = () => {
   useEffect(() => {
-    AOS.init({
-      duration: 500,
-      once: true,
-      easing: "ease-out-cubic",
-      offset: 20,
-    });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
@@ -52,7 +44,7 @@ export const TutorialPage: React.FC = () => {
 
         <div
           className="text-center space-y-4 max-w-4xl mx-auto"
-          data-aos="fade-up"
+          data-reveal="fade-up"
         >
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#84C163]/15 border border-[#84C163]/30 text-[#6ea64e] text-xs font-bold tracking-wide uppercase">
             <BookOpen className="w-3.5 h-3.5 text-[#84C163]" />

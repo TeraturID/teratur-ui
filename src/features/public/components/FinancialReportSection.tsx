@@ -8,7 +8,7 @@ export const FinancialReportSection: React.FC = () => {
     <section id="laporan" className="py-10 sm:py-16 border-t border-slate-100">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
         {/* Image Box Fluid */}
-        <div className="lg:col-span-5 relative w-full" data-aos="fade-up">
+        <div className="lg:col-span-5 relative w-full" data-reveal="fade-up">
           <div className="rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-100 shadow-md aspect-[4/3] sm:aspect-video lg:aspect-[4/5]">
             <img
               src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=800&auto=format&fit=crop"
@@ -24,7 +24,7 @@ export const FinancialReportSection: React.FC = () => {
         {/* Content Fluid */}
         <div
           className="lg:col-span-7 space-y-4 lg:pl-4 text-center lg:text-left"
-          data-aos="fade-up"
+          data-reveal="fade-up"
         >
           <span className="text-lg font-extrabold text-[#84C163] uppercase tracking-wider  px-2.5 py-1 rounded-md inline-block">
             TERATUR POINT OF SALE

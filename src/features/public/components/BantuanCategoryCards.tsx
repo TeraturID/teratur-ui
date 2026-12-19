@@ -10,15 +10,17 @@ const CATEGORIES = [
 
 export const BantuanCategoryCards: React.FC = () => {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4" data-aos="fade-up">
+    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
       {CATEGORIES.map((cat, idx) => {
         const IconComp = cat.icon;
         return (
           <div
             key={idx}
-            className="bg-white p-4 rounded-2xl border border-slate-200 text-center hover:border-[#84C163] transition group cursor-pointer"
+            data-reveal
+            data-reveal-delay={String(idx * 60)}
+            className="bg-white p-4 rounded-2xl border border-slate-200 text-center transition-[translate,border-color,box-shadow] duration-200 ease-out hover:-translate-y-1 hover:border-[#84C163]/50 hover:shadow-md group cursor-pointer"
           >
-            <IconComp className="w-6 h-6 text-[#84C163] mx-auto mb-2 group-hover:scale-110 transition" />
+            <IconComp className="w-6 h-6 text-[#84C163] mx-auto mb-2 transition-transform duration-200 group-hover:scale-[1.06]" />
             <h4 className="text-xs font-extrabold text-slate-900">
               {cat.label}
             </h4>

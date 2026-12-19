@@ -65,7 +65,10 @@ export const PricingSection: React.FC = () => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <div
+          className="text-center max-w-2xl mx-auto mb-12"
+          data-reveal
+        >
           <Flattext text="Pilih Paket" cls="text-blue-500/70" />
           <p className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-3">
             Pilihan Paket Terbaik untuk Skala Bisnis Anda
@@ -81,7 +84,9 @@ export const PricingSection: React.FC = () => {
           {plans.map((plan, idx) => (
             <div
               key={idx}
-              className={`relative rounded-3xl p-8 border shadow-sm flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-md ${plan.color}`}
+              data-reveal
+              data-reveal-delay={String(idx * 80)}
+              className={`relative rounded-3xl p-8 border shadow-sm flex flex-col justify-between transition-[translate,scale,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-lg ${plan.color}`}
             >
               {plan.popular && (
                 <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#84C163] text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">

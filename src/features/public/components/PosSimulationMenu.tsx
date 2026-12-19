@@ -24,7 +24,7 @@ export const PosSimulationMenu: React.FC<PosSimulationMenuProps> = ({
           <button
             key={menu.label}
             onClick={() => onSimulate(menu)}
-            className={`bg-slate-800 hover:bg-slate-700/80 text-left p-3.5 rounded-xl border border-slate-700 transition-all active:scale-95 flex flex-col justify-between group hover:border-[#84C163]/50 ${
+            className={`bg-slate-800 hover:bg-slate-700/80 text-left p-3.5 rounded-xl border border-slate-700 transition-[background-color,border-color,translate,scale,box-shadow] duration-200 ease-out active:scale-[0.98] flex flex-col justify-between group hover:-translate-y-0.5 hover:shadow-lg hover:border-[#84C163]/50 ${
               menu.wide ? "sm:col-span-2" : ""
             }`}
           >

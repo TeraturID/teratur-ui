@@ -5,17 +5,9 @@ import { Clock, ArrowRight, User, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ROUTES } from "@/shared/constants/routes";
 import { BLOG_POSTS } from "@/features/public/data/blogData";
-import AOS from "aos";
-import "aos/dist/aos.css";
 
 export const BlogPage: React.FC = () => {
   useEffect(() => {
-    AOS.init({
-      duration: 500,
-      once: true,
-      easing: "ease-out-cubic",
-      offset: 20,
-    });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
@@ -45,7 +37,7 @@ export const BlogPage: React.FC = () => {
           </nav>
 
           {/* Header */}
-          <div className="text-center space-y-4 max-w-3xl mx-auto" data-aos="fade-up">
+          <div className="text-center space-y-4 max-w-3xl mx-auto" data-reveal="fade-up">
             <span className="inline-block px-4 py-1.5 rounded-full bg-[#84C163]/15 text-[#84C163] border border-[#84C163]/30 text-xs font-extrabold uppercase tracking-wider">
               📚 Blog &amp; Insight Bisnis TERATUR
             </span>
@@ -58,18 +50,20 @@ export const BlogPage: React.FC = () => {
           </div>
 
           {/* Grid Artikel */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8" data-aos="fade-up">
-            {BLOG_POSTS.map((post) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {BLOG_POSTS.map((post, idx) => (
               <article
                 key={post.id}
-                className="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+                data-reveal
+                data-reveal-delay={String((idx % 2) * 80)}
+                className="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-[translate,box-shadow,border-color] duration-300 ease-out flex flex-col justify-between group"
               >
                 <div>
                   <div className="h-56 overflow-hidden relative">
                     <img
                       src={post.image}
                       alt={post.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                     />
                     <span className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-[#84C163]">
                       {post.category}

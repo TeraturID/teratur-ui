@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import AOS from "aos";
-import "aos/dist/aos.css";
 import { ChevronRight } from "lucide-react";
 import { PublicLayout } from "@/app/layouts/PublicLayout";
 import { Seo } from "@/shared/ui/Seo";
@@ -14,12 +12,6 @@ export const BantuanPage: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
-    AOS.init({
-      duration: 500,
-      once: true,
-      easing: "ease-out-cubic",
-      offset: 20,
-    });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
@@ -57,7 +49,7 @@ export const BantuanPage: React.FC = () => {
 
           <div
             className="bg-gradient-to-r from-slate-900 via-slate-800 to-[#1E293B] rounded-3xl p-8 text-white text-center space-y-4 border border-slate-700 shadow-xl"
-            data-aos="fade-up"
+            data-reveal="fade-up"
           >
             <h3 className="text-2xl font-black">
               Masih Punya Pertanyaan Lain?

@@ -6,7 +6,7 @@ export const WorkflowSection: React.FC = () => {
     <section id="inventory" className="py-10 sm:py-16 border-t border-slate-100">
       <div
         className="text-center max-w-2xl mx-auto mb-8 sm:mb-12 px-4"
-        data-aos="fade-up"
+        data-reveal="fade-up"
       >
         <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 mb-3 leading-tight">
           Journey Bisnis Teratur.Id <br className="hidden sm:block" />
@@ -20,8 +20,9 @@ export const WorkflowSection: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-8 items-stretch">
         {/* Step 1 */}
         <div
-          className="bg-slate-50 rounded-2xl p-6 flex flex-col justify-between items-start border border-slate-100 hover:bg-white transition-colors"
-          data-aos="fade-up"
+          className="bg-slate-50 rounded-2xl p-6 flex flex-col justify-between items-start border border-slate-100 transition-[background-color,border-color,box-shadow,translate] duration-300 ease-out hover:-translate-y-1 hover:border-[#84C163]/20 hover:bg-white hover:shadow-md"
+          data-reveal="fade-up"
+          data-reveal-delay="0"
         >
           <div className="mb-4">
             <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#84C163]/15 text-[#609942] flex items-center justify-center mb-4 font-bold text-base">
@@ -38,8 +39,9 @@ export const WorkflowSection: React.FC = () => {
 
         {/* Step 2 (Active Step Highlight) */}
         <div
-          className="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl p-6 flex flex-col justify-between items-start shadow-xl relative overflow-hidden w-full border border-slate-700"
-          data-aos="fade-up"
+          className="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl p-6 flex flex-col justify-between items-start shadow-xl relative overflow-hidden w-full border border-slate-700 transition-[box-shadow,translate] duration-300 ease-out hover:-translate-y-1 hover:shadow-2xl"
+          data-reveal="fade-up"
+          data-reveal-delay="80"
         >
           <div className="relative z-10 mb-4">
             <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#84C163] flex items-center justify-center mb-4 font-bold text-base text-white shadow-md">
@@ -63,8 +65,9 @@ export const WorkflowSection: React.FC = () => {
 
         {/* Step 3 */}
         <div
-          className="bg-slate-50 rounded-2xl p-6 flex flex-col justify-between items-start border border-slate-100 hover:bg-white transition-colors"
-          data-aos="fade-up"
+          className="bg-slate-50 rounded-2xl p-6 flex flex-col justify-between items-start border border-slate-100 transition-[background-color,border-color,box-shadow,translate] duration-300 ease-out hover:-translate-y-1 hover:border-[#84C163]/20 hover:bg-white hover:shadow-md"
+          data-reveal="fade-up"
+          data-reveal-delay="160"
         >
           <div className="mb-4">
             <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#84C163]/15 text-[#609942] flex items-center justify-center mb-4 font-bold text-base">

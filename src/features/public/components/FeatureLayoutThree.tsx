@@ -14,7 +14,7 @@ export const FeatureLayoutThree: React.FC<FeatureLayoutThreeProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8 sm:gap-10">
         <div
           className="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-7"
-          data-aos="fade-up"
+          data-reveal="fade-up"
         >
           <div>
             <div className="flex flex-wrap items-center gap-2.5 mb-2">
@@ -37,8 +37,8 @@ export const FeatureLayoutThree: React.FC<FeatureLayoutThreeProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div
             className="lg:col-span-5 flex flex-col justify-center"
-            data-aos="fade-right"
-            data-aos-delay="100"
+            data-reveal="fade-right"
+            data-reveal-delay="100"
           >
             <ul className="space-y-4">
               {feature.bullets.map((item) => (
@@ -55,15 +55,15 @@ export const FeatureLayoutThree: React.FC<FeatureLayoutThreeProps> = ({
 
           <div
             className="lg:col-span-7"
-            data-aos="fade-left"
-            data-aos-delay="150"
+            data-reveal="fade-left"
+            data-reveal-delay="150"
           >
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl sm:rounded-3xl bg-slate-100">
               <img
                 src={feature.image}
                 alt={feature.title}
                 loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
               />
               <div className="absolute bottom-4 left-4 rounded-xl bg-slate-900/80 backdrop-blur-md px-3.5 py-2 text-xs font-semibold text-white">
                 Dashboard Kontrol Selisih &amp; Waste Outlet

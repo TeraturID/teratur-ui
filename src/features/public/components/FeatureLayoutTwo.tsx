@@ -15,7 +15,7 @@ export const FeatureLayoutTwo: React.FC<FeatureLayoutTwoProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div
             className="lg:col-span-7 order-2 lg:order-1 flex flex-col justify-center"
-            data-aos="fade-right"
+            data-reveal="fade-right"
           >
             <div className="flex flex-wrap items-center gap-2.5 mb-4">
               <span className="inline-block rounded-full bg-[#84C163]/15 px-3.5 py-1 text-md font-bold text-[#4d8231]">
@@ -49,15 +49,15 @@ export const FeatureLayoutTwo: React.FC<FeatureLayoutTwoProps> = ({
 
           <div
             className="lg:col-span-5 order-1 lg:order-2"
-            data-aos="fade-left"
-            data-aos-delay="100"
+            data-reveal="fade-left"
+            data-reveal-delay="100"
           >
             <div className="relative aspect-4/5 w-full overflow-hidden rounded-2xl sm:rounded-3xl bg-slate-200">
               <img
                 src={feature.image}
                 alt={feature.title}
                 loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
               />
               <div className="absolute top-4 right-4 sm:top-6 sm:right-6 rounded-full bg-slate-900/85 backdrop-blur-md px-4 py-1.5 text-xs font-bold text-white flex items-center gap-1.5">
                 Sync Kasir Offline &amp; Online Secara Real Time

@@ -76,7 +76,7 @@ export const PosSimulation: React.FC = () => {
 
       <div
         className="bg-slate-900 text-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 shadow-2xl border border-slate-800"
-        data-aos="fade-up"
+        data-reveal="fade-up"
       >
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6 border-b border-slate-800 pb-5">
           <div>

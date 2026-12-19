@@ -46,7 +46,10 @@ export const FAQ: React.FC = () => {
   return (
     <section id="faq" className="w-full bg-transparent flex flex-col justify-center items-center px-2 sm:px-6 py-12 sm:py-16">
       <div className="max-w-3xl w-full">
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-8 sm:mb-10 md:mb-12 tracking-tight text-slate-900">
+        <h2
+          className="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-8 sm:mb-10 md:mb-12 tracking-tight text-slate-900"
+          data-reveal
+        >
           Hal yang Sering Ditanyakan
         </h2>
         <div className="space-y-3 sm:space-y-4">
@@ -55,16 +58,20 @@ export const FAQ: React.FC = () => {
             return (
               <div
                 key={index}
-                className="bg-softbg p-4 sm:p-5 md:p-6 rounded-2xl border border-slate-100 shadow-sm transition-all duration-300 ease-in-out hover:scale-[1.01] hover:shadow-md active:scale-[0.98] focus-within:ring-2 focus-within:ring-[#84C163]/30"
+                data-reveal
+                data-reveal-delay={String(index * 55)}
+                className="bg-softbg p-4 sm:p-5 md:p-6 rounded-2xl border border-slate-100 shadow-sm transition-[translate,border-color,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:border-[#84C163]/25 hover:shadow-md active:translate-y-0 focus-within:border-[#84C163]/30 focus-within:ring-2 focus-within:ring-[#84C163]/20"
               >
                 {/* Tombol pertanyaan */}
                 <button
+                  type="button"
                   onClick={() => toggleFAQ(index)}
+                  aria-expanded={isOpen}
                   className="w-full font-semibold text-base sm:text-lg flex justify-between items-center gap-4 outline-none text-textdark text-left"
                 >
                   <span className="flex-1 break-words">{item.question}</span>
                   <span
-                    className={`text-white bg-[#84C163] p-1.5 sm:p-2 rounded-full transition-transform duration-300 ease-in-out flex-shrink-0 text-xs ${
+                    className={`text-white bg-[#84C163] p-1.5 sm:p-2 rounded-full transition-transform duration-300 ease-out flex-shrink-0 text-xs ${
                       isOpen ? "rotate-180" : "rotate-0"
                     }`}
                   >
@@ -74,7 +81,7 @@ export const FAQ: React.FC = () => {
 
                 {/* Konten jawaban */}
                 <div
-                  className="grid transition-all duration-300 ease-in-out"
+                  className="grid transition-[grid-template-rows,opacity] duration-300 ease-out"
                   style={{
                     gridTemplateRows: isOpen ? "1fr" : "0fr",
                     opacity: isOpen ? 1 : 0,

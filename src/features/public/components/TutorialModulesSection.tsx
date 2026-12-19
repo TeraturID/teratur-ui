@@ -6,11 +6,11 @@ import { TUTORIAL_MODULES } from "@/features/public/data/tutorialData";
 
 export const TutorialModulesSection: React.FC = () => {
   return (
-    <section
-      className="max-w-6xl mx-auto bg-linear-to-br from-slate-900 via-neutral-900 to-slate-950 text-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-xl"
-      data-aos="fade-up"
-    >
-      <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 mb-8 border-b border-white/10 pb-6">
+    <section className="max-w-6xl mx-auto bg-linear-to-br from-slate-900 via-neutral-900 to-slate-950 text-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-xl">
+      <div
+        className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 mb-8 border-b border-white/10 pb-6"
+        data-reveal
+      >
         <div className="space-y-2">
           <span className="text-[10px] font-bold text-[#84C163] tracking-widest uppercase bg-[#84C163]/15 px-2.5 py-1 rounded">
             KURIKULUM SISTEM TERATUR
@@ -34,7 +34,9 @@ export const TutorialModulesSection: React.FC = () => {
           return (
             <div
               key={idx}
-              className="bg-white/5 border border-white/10 rounded-2xl p-4 sm:p-5 flex items-start gap-4 hover:bg-white/[0.08] transition-colors"
+              data-reveal
+              data-reveal-delay={String((idx % 2) * 70)}
+              className="bg-white/5 border border-white/10 rounded-2xl p-4 sm:p-5 flex items-start gap-4 transition-[background-color,border-color,translate] duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/[0.08] hover:border-[#84C163]/30"
             >
               <div className="w-10 h-10 rounded-xl bg-[#84C163]/20 text-[#84C163] flex items-center justify-center shrink-0">
                 <IconComp className="w-5 h-5" />

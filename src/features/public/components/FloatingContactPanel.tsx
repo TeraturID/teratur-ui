@@ -20,10 +20,7 @@ export const FloatingContactPanel: React.FC<FloatingContactPanelProps> = ({
   onWhatsAppRedirect,
 }) => {
   return (
-    <div
-      className="w-[320px] sm:w-[350px] bg-white rounded-2xl shadow-[0_12px_48px_rgba(0,0,0,0.14)] border border-slate-200/80 overflow-hidden"
-      style={{ animation: "floatIn 0.22s cubic-bezier(0.34,1.56,0.64,1) both" }}
-    >
+    <div className="motion-pop-in w-[320px] sm:w-[350px] bg-white rounded-2xl shadow-[0_12px_48px_rgba(0,0,0,0.14)] border border-slate-200/80 overflow-hidden">
       <div
         className="px-5 py-4 flex items-center justify-between"
         style={{

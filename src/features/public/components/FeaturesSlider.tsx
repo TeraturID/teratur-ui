@@ -11,7 +11,7 @@ export const FeaturesShowcase: React.FC = () => {
       <section className="pt-20 pb-8 sm:pt-20 sm:pb-12 rounded-2xl">
         <div
           className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-end justify-between gap-4"
-          data-aos="fade-up"
+          data-reveal="fade-up"
         >
           <div>
             <Flattext text="Fitur Unggulan Teratur.Id" cls="text-blue-500/70" />

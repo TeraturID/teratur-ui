@@ -17,11 +17,11 @@ export const BlogDetailHeader: React.FC<BlogDetailHeaderProps> = ({
     <>
       <div
         className="flex items-center justify-between text-xs text-slate-400 font-medium"
-        data-aos="fade-down"
+        data-reveal="fade-down"
       >
         <button
           onClick={onBack}
-          className="flex items-center gap-1.5 text-slate-600 hover:text-[#84C163] transition font-bold"
+          className="flex items-center gap-1.5 text-slate-600 hover:text-[#84C163] transition-colors duration-200 font-bold"
         >
           <ArrowLeft className="w-4 h-4" /> Kembali ke Daftar Artikel
         </button>
@@ -40,7 +40,7 @@ export const BlogDetailHeader: React.FC<BlogDetailHeaderProps> = ({
         </div>
       </div>
 
-      <div className="space-y-4" data-aos="fade-up">
+      <div className="space-y-4" data-reveal="fade-up">
         <span className="inline-block px-3.5 py-1 rounded-full bg-[#84C163]/15 text-[#84C163] border border-[#84C163]/30 text-xs font-extrabold uppercase tracking-wider">
           {post.category}
         </span>

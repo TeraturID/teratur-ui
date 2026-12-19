@@ -23,7 +23,7 @@ export const MarketingFeatureGrid: React.FC<MarketingFeatureGridProps> = ({
 }) => {
   return (
     <div className="space-y-8">
-      <div className="text-center space-y-3 max-w-2xl mx-auto">
+      <div className="text-center space-y-3 max-w-2xl mx-auto" data-reveal>
         <span className="text-[11px] font-bold text-[#84C163] uppercase tracking-wider bg-[#84C163]/10 px-2.5 py-1 rounded-md inline-block">
           {tag}
         </span>
@@ -40,10 +40,12 @@ export const MarketingFeatureGrid: React.FC<MarketingFeatureGridProps> = ({
           return (
             <div
               key={i}
-              className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-lg hover:border-[#84C163]/30 transition-all duration-300 group"
+              data-reveal
+              data-reveal-delay={String((i % 3) * 70)}
+              className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-lg hover:-translate-y-1 hover:border-[#84C163]/30 transition-[translate,box-shadow,border-color] duration-300 ease-out group active:scale-[0.99]"
             >
               <div
-                className={`w-12 h-12 ${feat.iconBg} rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition`}
+                className={`w-12 h-12 ${feat.iconBg} rounded-2xl flex items-center justify-center mb-4 group-hover:scale-105 transition-transform duration-200`}
               >
                 <Icon className={`w-6 h-6 ${feat.iconColor}`} />
               </div>

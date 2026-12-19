@@ -1,7 +1,5 @@
 import React, { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import AOS from "aos";
-import "aos/dist/aos.css";
 import { PublicLayout } from "@/app/layouts/PublicLayout";
 import { Seo } from "@/shared/ui/Seo";
 import { LandingHero } from "@/features/public/components/LandingHero";
@@ -17,15 +15,6 @@ import { FloatingContactWidget } from "@/features/public/components/FloatingCont
 
 export const LandingPage: React.FC = () => {
   const location = useLocation();
-
-  useEffect(() => {
-    AOS.init({
-      duration: 500,
-      once: true,
-      easing: "ease-out-cubic",
-      offset: 20,
-    });
-  }, []);
 
   useEffect(() => {
     if (location.hash) {

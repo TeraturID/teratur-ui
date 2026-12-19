@@ -16,7 +16,7 @@ export const HardwarePage: React.FC = () => {
       />
       <div className="pt-28 pb-20 bg-slate-50 min-h-screen">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-          <div className="text-center space-y-4 max-w-3xl mx-auto">
+          <div className="text-center space-y-4 max-w-3xl mx-auto" data-reveal>
             <span className="inline-block px-4 py-1.5 rounded-full bg-[#84C163]/15 text-[#84C163] border border-[#84C163]/30 text-xs font-extrabold uppercase tracking-wider">
               🖥️ Perangkat Kasir Resmi
             </span>
@@ -35,11 +35,13 @@ export const HardwarePage: React.FC = () => {
               return (
                 <div
                   key={idx}
-                  className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+                  data-reveal
+                  data-reveal-delay={String((idx % 2) * 80)}
+                  className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-[translate,box-shadow,border-color] duration-300 ease-out flex flex-col justify-between group"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
-                      <div className="w-14 h-14 rounded-2xl bg-[#84C163]/15 text-[#84C163] flex items-center justify-center group-hover:scale-110 transition duration-300">
+                      <div className="w-14 h-14 rounded-2xl bg-[#84C163]/15 text-[#84C163] flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
                         <IconComp className="w-7 h-7" />
                       </div>
                       <span className="px-3 py-1 bg-emerald-50 text-[#84C163] text-xs font-bold rounded-full border border-emerald-200">
@@ -93,7 +95,10 @@ export const HardwarePage: React.FC = () => {
             })}
           </div>
 
-          <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-[#1E293B] rounded-3xl p-8 sm:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-2xl border border-slate-700">
+          <div
+            className="bg-gradient-to-r from-slate-900 via-slate-800 to-[#1E293B] rounded-3xl p-8 sm:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-2xl border border-slate-700"
+            data-reveal
+          >
             <div className="space-y-2 text-center md:text-left">
               <span className="bg-[#84C163] text-white font-extrabold text-xs px-3.5 py-1 rounded-full uppercase tracking-wider">
                 Paket Bundle Kasir Lengkap

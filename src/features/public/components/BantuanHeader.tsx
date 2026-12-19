@@ -11,7 +11,7 @@ export const BantuanHeader: React.FC<BantuanHeaderProps> = ({
   onSearchChange,
 }) => {
   return (
-    <div className="text-center space-y-4" data-aos="fade-up">
+    <div className="text-center space-y-4" data-reveal="fade-up">
       <span className="inline-block px-4 py-1.5 rounded-full bg-[#84C163]/15 text-[#84C163] border border-[#84C163]/30 text-xs font-extrabold uppercase tracking-wider">
         ❓ Pusat Bantuan &amp; FAQ
       </span>
@@ -30,7 +30,7 @@ export const BantuanHeader: React.FC<BantuanHeaderProps> = ({
           placeholder="Cari pertanyaan (contoh: offline, ROP, printer, QRIS)..."
           value={searchTerm}
           onChange={(e) => onSearchChange(e.target.value)}
-          className="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-2xl shadow-lg text-sm outline-none focus:border-[#84C163] focus:ring-2 focus:ring-[#84C163]/20 transition"
+          className="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-2xl shadow-lg text-sm outline-none focus:border-[#84C163] focus:ring-2 focus:ring-[#84C163]/20 transition-[border-color,box-shadow,background-color] duration-200"
         />
       </div>
     </div>

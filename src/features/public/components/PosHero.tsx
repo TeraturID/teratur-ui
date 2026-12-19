@@ -11,19 +11,19 @@ export const PosHero: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-6 text-center lg:text-left">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#84C163]/20 text-[#84C163] border border-[#84C163]/30 text-xs font-extrabold uppercase tracking-widest">
+            <span className="motion-hero motion-hero-1 inline-block px-4 py-1.5 rounded-full bg-[#84C163]/20 text-[#84C163] border border-[#84C163]/30 text-xs font-extrabold uppercase tracking-widest">
               ⚡ Point of Sale — Kasir Pintar
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">
+            <h1 className="motion-hero motion-hero-2 text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">
               Kasir Secepat Kilat,{" "}
               <span className="text-[#84C163]">Tanpa Error Manual</span>
             </h1>
-            <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
+            <p className="motion-hero motion-hero-3 text-slate-300 text-base sm:text-lg leading-relaxed">
               Sistem POS TERATUR dirancang untuk kecepatan dan akurasi. Dari
               transaksi multi-payment, manajemen shift kasir, hingga cetak struk
               thermal — semua dalam antarmuka yang intuitif dan responsive.
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+            <div className="motion-hero motion-hero-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
               <Link
                 to={ROUTES.AUTH.REGISTER}
                 className="w-full sm:w-auto bg-[#84C163] hover:bg-[#72ad52] text-white font-extrabold text-sm px-7 py-4 rounded-full shadow-lg shadow-[#84C163]/30 transition-all active:scale-[0.98] flex items-center justify-center gap-2"
@@ -56,7 +56,7 @@ export const PosHero: React.FC = () => {
             </div>
           </div>
 
-          <div className="relative">
+          <div className="motion-hero-visual relative">
             <div className="rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
               <img
                 src="https://images.unsplash.com/photo-1556742049-0a6796d7c762?q=80&w=900&auto=format&fit=crop"

@@ -19,7 +19,7 @@ export const VideoTutorialSection: React.FC<VideoTutorialSectionProps> = ({
     <section
       id="video-tutorial-section"
       className={` py-12 sm:py-16 lg:py-20 px-4 sm:px-8 lg:px-12 my-6 sm:my-10 ${className}`}
-      data-aos="fade-up"
+      data-reveal="fade-up"
     >
       <div className="max-w-6xl mx-auto space-y-6 sm:space-y-8">
         {showSectionHeader && (

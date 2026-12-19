@@ -12,20 +12,20 @@ export const InventarisHero: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-6 text-center lg:text-left">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#84C163]/20 text-[#84C163] border border-[#84C163]/30 text-xs font-extrabold uppercase tracking-widest">
+            <span className="motion-hero motion-hero-1 inline-block px-4 py-1.5 rounded-full bg-[#84C163]/20 text-[#84C163] border border-[#84C163]/30 text-xs font-extrabold uppercase tracking-widest">
               📦 Manajemen Inventaris — Smart Stock
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">
+            <h1 className="motion-hero motion-hero-2 text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">
               Stok Selalu Akurat,{" "}
               <span className="text-[#84C163]">Tanpa Selisih Lagi</span>
             </h1>
-            <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
+            <p className="motion-hero motion-hero-3 text-slate-300 text-base sm:text-lg leading-relaxed">
               Kelola bahan baku dari input resep HPP, Auto Stock Deduction per
               transaksi, hingga peringatan Re-Order Point (ROP) otomatis. Tidak
               ada lagi kehabisan bahan mendadak atau selisih stok yang
               mencurigakan.
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+            <div className="motion-hero motion-hero-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
               <Link
                 to={ROUTES.AUTH.REGISTER}
                 className="w-full sm:w-auto bg-[#84C163] hover:bg-[#72ad52] text-white font-extrabold text-sm px-7 py-4 rounded-full shadow-lg shadow-[#84C163]/30 transition-all active:scale-[0.98] flex items-center justify-center gap-2"
@@ -53,7 +53,7 @@ export const InventarisHero: React.FC = () => {
             </div>
           </div>
 
-          <div className="relative">
+          <div className="motion-hero-visual relative">
             <div className="rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
               <img
                 src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=900&auto=format&fit=crop"
