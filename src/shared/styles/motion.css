@@ -1,0 +1,202 @@
+:root {
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-fast: 160ms;
+  --motion-hover: 220ms;
+  --motion-panel: 280ms;
+  --motion-reveal: 620ms;
+}
+
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    button:not(:disabled),
+    a[href],
+    [role="button"] {
+      transition-property: color, background-color, border-color, box-shadow,
+        opacity, translate, scale;
+      transition-duration: var(--motion-fast);
+      transition-timing-function: var(--ease-premium);
+    }
+
+    button:not(:disabled):active,
+    a[href]:active,
+    [role="button"]:active {
+      scale: 0.98;
+    }
+  }
+
+  :where(a, button, [role="button"], summary):focus-visible {
+    outline: 2px solid #84c163;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-ready [data-reveal] {
+    --reveal-x: 0px;
+    --reveal-y: 18px;
+    opacity: 0;
+    transform: translate3d(var(--reveal-x), var(--reveal-y), 0);
+  }
+
+  html.motion-ready [data-reveal="fade-down"] {
+    --reveal-y: -14px;
+  }
+
+  html.motion-ready [data-reveal="fade-right"] {
+    --reveal-x: -22px;
+    --reveal-y: 0px;
+  }
+
+  html.motion-ready [data-reveal="fade-left"] {
+    --reveal-x: 22px;
+    --reveal-y: 0px;
+  }
+
+  html.motion-ready [data-reveal].is-revealed {
+    animation: motion-reveal 620ms var(--ease-premium) var(--reveal-delay, 0ms)
+      both;
+  }
+
+  .motion-hero {
+    animation: motion-hero-rise 680ms var(--ease-premium) both;
+  }
+
+  .motion-hero-1 {
+    animation-delay: 70ms;
+  }
+
+  .motion-hero-2 {
+    animation-delay: 140ms;
+  }
+
+  .motion-hero-3 {
+    animation-delay: 210ms;
+  }
+
+  .motion-hero-4 {
+    animation-delay: 280ms;
+  }
+
+  .motion-hero-5 {
+    animation-delay: 350ms;
+  }
+
+  .motion-hero-visual {
+    animation: motion-hero-visual 760ms var(--ease-premium) 180ms both;
+  }
+
+  .motion-pop-in {
+    animation: motion-pop-in 220ms var(--ease-premium) both;
+    transform-origin: bottom right;
+  }
+
+  .motion-enter {
+    animation: motion-enter 240ms var(--ease-premium) both;
+  }
+
+  .motion-modal-overlay {
+    animation: motion-overlay-in 180ms var(--ease-premium) both;
+  }
+
+  .motion-modal-panel {
+    animation: motion-modal-in 240ms var(--ease-premium) both;
+    transform-origin: center;
+  }
+
+  .animate-fadeIn {
+    animation: motion-enter 220ms var(--ease-premium) both;
+  }
+}
+
+@keyframes motion-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--reveal-x, 0px), var(--reveal-y, 18px), 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes motion-hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes motion-hero-visual {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes motion-pop-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes motion-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes motion-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes motion-modal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
