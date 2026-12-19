@@ -8,17 +8,13 @@ export const useScrollProgress = <T extends HTMLElement>(
     const element = ref.current;
     if (!element) return;
 
-    const root = document.documentElement;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const desktopQuery = window.matchMedia("(min-width: 1024px)");
     let frame = 0;
     let active = false;
 
     const shouldRun = () =>
-      desktopQuery.matches &&
-      !reduceMotion.matches &&
-      !root.classList.contains("low-end-device") &&
-      !document.hidden;
+      desktopQuery.matches && !reduceMotion.matches && !document.hidden;
 
     const update = () => {
       frame = 0;

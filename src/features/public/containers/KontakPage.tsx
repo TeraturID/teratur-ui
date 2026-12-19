@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { PublicLayout } from "@/app/layouts/PublicLayout";
@@ -8,10 +8,6 @@ import { ContactInfoPanel } from "@/features/public/components/ContactInfoPanel"
 import { ContactForm } from "@/features/public/components/ContactForm";
 
 export const KontakPage: React.FC = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   return (
     <PublicLayout>
       <Seo

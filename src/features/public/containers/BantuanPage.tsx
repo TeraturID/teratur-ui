@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { PublicLayout } from "@/app/layouts/PublicLayout";
@@ -10,10 +10,6 @@ import { FaqAccordion } from "@/features/public/components/FaqAccordion";
 
 export const BantuanPage: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState("");
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
 
   return (
     <PublicLayout>

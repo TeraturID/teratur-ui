@@ -1,5 +1,4 @@
-import React, { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import React from "react";
 import { PublicLayout } from "@/app/layouts/PublicLayout";
 import { Seo } from "@/shared/ui/Seo";
 import { LandingHero } from "@/features/public/components/LandingHero";
@@ -14,25 +13,8 @@ import { FAQ } from "@/features/public/components/FAQ";
 import { PreFooter } from "@/features/public/components/PreFooter";
 import { CTASection } from "@/features/public/components/CTASection";
 import { FloatingContactWidget } from "@/features/public/components/FloatingContactWidget";
-import { getScrollBehavior } from "@/shared/lib/scroll";
 
 export const LandingPage: React.FC = () => {
-  const { pathname, hash } = useLocation();
-
-  useEffect(() => {
-    if (!hash) {
-      window.scrollTo(0, 0);
-      return;
-    }
-    const targetId = hash.replace("#", "");
-    const element = document.getElementById(targetId);
-    if (!element) return;
-    const timer = window.setTimeout(() => {
-      element.scrollIntoView({ behavior: getScrollBehavior() });
-    }, 150);
-    return () => window.clearTimeout(timer);
-  }, [pathname, hash]);
-
   return (
     <PublicLayout>
       <Seo

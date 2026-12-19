@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { CheckCircle2, BookOpen, ChevronRight } from "lucide-react";
 import { PublicLayout } from "@/app/layouts/PublicLayout";
@@ -17,10 +17,6 @@ const TUTORIAL_HIGHLIGHTS = [
 ];
 
 export const TutorialPage: React.FC = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   return (
     <PublicLayout>
       <Seo

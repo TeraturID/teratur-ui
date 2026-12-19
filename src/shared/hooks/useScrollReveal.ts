@@ -24,7 +24,6 @@ export const useScrollReveal = (key?: string) => {
 
     if (
       prefersReducedMotion() ||
-      root.classList.contains("low-end-device") ||
       typeof IntersectionObserver === "undefined" ||
       elements.length === 0
     ) {

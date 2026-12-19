@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { PublicLayout } from "@/app/layouts/PublicLayout";
 import { Seo } from "@/shared/ui/Seo";
 import { ChevronRight } from "lucide-react";
@@ -9,10 +9,6 @@ import { BlogFeaturedPost } from "@/features/public/components/BlogFeaturedPost"
 import { BlogPostCard } from "@/features/public/components/BlogPostCard";
 
 export const BlogPage: React.FC = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   const [featuredPost, ...otherPosts] = BLOG_POSTS;
 
   return (

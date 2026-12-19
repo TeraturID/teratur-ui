@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { ArrowRight, Zap } from "lucide-react";
 
 const steps = [
@@ -83,13 +84,13 @@ export const WorkflowSection: React.FC = () => {
                 </p>
 
                 {step.active && (
-                  <a
-                    href="#simulasi"
+                  <Link
+                    to="/#simulasi"
                     className="site-link site-link-light mt-6 text-[0.74rem] font-bold uppercase tracking-[0.1em]"
                   >
                     COBA SIMULASI KASIR LIVE
                     <ArrowRight className="h-3.5 w-3.5" />
-                  </a>
+                  </Link>
                 )}
               </div>
             </article>

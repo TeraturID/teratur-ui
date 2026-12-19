@@ -87,7 +87,7 @@ export const LegalDocument: React.FC<LegalDocumentProps> = ({
                 <section
                   key={section.title}
                   id={`legal-section-${index + 1}`}
-                  className="scroll-mt-28 border-b border-black/10 py-7 sm:py-8"
+                  className="border-b border-black/10 py-7 sm:py-8"
                 >
                   <h2 className="font-display text-[1.22rem] font-semibold tracking-[-0.02em] text-[#030303] sm:text-[1.32rem]">
                     {section.title}

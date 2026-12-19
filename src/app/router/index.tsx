@@ -2,6 +2,7 @@
 import { lazy } from "react";
 import { createBrowserRouter } from "react-router-dom";
 import { AuthLayout } from "@/app/layouts/AuthLayout";
+import { RootLayout } from "@/app/layouts/RootLayout";
 import { ROUTES } from "@/shared/constants/routes";
 
 const LandingPage = lazy(() => import("@/pages/landing/LandingPage"));
@@ -55,62 +56,70 @@ const PusatBantuanPage = lazy(
 );
 
 export const router = createBrowserRouter([
-  { path: ROUTES.LANDING, element: <LandingPage /> },
-  { path: ROUTES.TUTORIAL, element: <TutorialPage /> },
-  { path: ROUTES.VIDEO, element: <TutorialPage /> },
-  { path: ROUTES.HARDWARE, element: <HardwarePage /> },
-  { path: ROUTES.KONTAK, element: <KontakPage /> },
-  { path: ROUTES.BLOG, element: <BlogPage /> },
-  { path: ROUTES.BLOG_DETAIL, element: <BlogDetailPage /> },
-  { path: ROUTES.BANTUAN, element: <BantuanPage /> },
-  { path: ROUTES.POS, element: <POSPage /> },
-  { path: ROUTES.INVENTARIS, element: <InventarisPage /> },
-  { path: ROUTES.PRIVACY, element: <PrivacyPage /> },
-  { path: ROUTES.TERMS, element: <TermsPage /> },
-
   {
-    element: <AuthLayout />,
+    element: <RootLayout />,
     children: [
-      { path: ROUTES.AUTH.LOGIN, element: <LoginPage /> },
-      { path: ROUTES.AUTH.REGISTER, element: <RegisterPage /> },
+      { path: ROUTES.LANDING, element: <LandingPage /> },
+      { path: ROUTES.TUTORIAL, element: <TutorialPage /> },
+      { path: ROUTES.VIDEO, element: <TutorialPage /> },
+      { path: ROUTES.HARDWARE, element: <HardwarePage /> },
+      { path: ROUTES.KONTAK, element: <KontakPage /> },
+      { path: ROUTES.BLOG, element: <BlogPage /> },
+      { path: ROUTES.BLOG_DETAIL, element: <BlogDetailPage /> },
+      { path: ROUTES.BANTUAN, element: <BantuanPage /> },
+      { path: ROUTES.POS, element: <POSPage /> },
+      { path: ROUTES.INVENTARIS, element: <InventarisPage /> },
+      { path: ROUTES.PRIVACY, element: <PrivacyPage /> },
+      { path: ROUTES.TERMS, element: <TermsPage /> },
+
+      {
+        element: <AuthLayout />,
+        children: [
+          { path: ROUTES.AUTH.LOGIN, element: <LoginPage /> },
+          { path: ROUTES.AUTH.REGISTER, element: <RegisterPage /> },
+        ],
+      },
+      { path: ROUTES.DASHBOARD.HOME, element: <DashboardPage /> },
+      {
+        path: ROUTES.DASHBOARD.MASTER_DATA.INDEX,
+        element: <MasterDataIndexPage />,
+      },
+      {
+        path: ROUTES.DASHBOARD.MASTER_DATA.PRODUK,
+        element: <MasterProdukPage />,
+      },
+      {
+        path: ROUTES.DASHBOARD.MASTER_DATA.INVENTORY,
+        element: <MasterInventoryPage />,
+      },
+      {
+        path: ROUTES.DASHBOARD.MASTER_DATA.BAHAN_BAKU,
+        element: <MasterBahanBakuPage />,
+      },
+      {
+        path: ROUTES.DASHBOARD.MASTER_DATA.SUPPLIERS,
+        element: <MasterSuppliersPage />,
+      },
+      {
+        path: ROUTES.DASHBOARD.MASTER_DATA.WAREHOUSES,
+        element: <MasterWarehousesPage />,
+      },
+      { path: ROUTES.DASHBOARD.BILLING, element: <BillingPage /> },
+      {
+        path: ROUTES.DASHBOARD.PERSEDIAAN,
+        element: <ManajemenPersediaanPage />,
+      },
+      { path: ROUTES.DASHBOARD.PENGELUARAN, element: <PengeluaranPage /> },
+      { path: ROUTES.DASHBOARD.KARYAWAN, element: <KaryawanPage /> },
+      {
+        path: ROUTES.DASHBOARD.LAPORAN_TRANSAKSI,
+        element: <LaporanTransaksiPage />,
+      },
+      { path: ROUTES.DASHBOARD.LAPORAN_STOK, element: <LaporanStokPage /> },
+      { path: ROUTES.DASHBOARD.PROFILE, element: <ProfilePage /> },
+      { path: ROUTES.DASHBOARD.CHAT_AI, element: <ChatAIPage /> },
+      { path: ROUTES.DASHBOARD.PUSAT_BANTUAN, element: <PusatBantuanPage /> },
+      { path: ROUTES.NOT_FOUND, element: <NotFoundPage /> },
     ],
   },
-  { path: ROUTES.DASHBOARD.HOME, element: <DashboardPage /> },
-  {
-    path: ROUTES.DASHBOARD.MASTER_DATA.INDEX,
-    element: <MasterDataIndexPage />,
-  },
-  {
-    path: ROUTES.DASHBOARD.MASTER_DATA.PRODUK,
-    element: <MasterProdukPage />,
-  },
-  {
-    path: ROUTES.DASHBOARD.MASTER_DATA.INVENTORY,
-    element: <MasterInventoryPage />,
-  },
-  {
-    path: ROUTES.DASHBOARD.MASTER_DATA.BAHAN_BAKU,
-    element: <MasterBahanBakuPage />,
-  },
-  {
-    path: ROUTES.DASHBOARD.MASTER_DATA.SUPPLIERS,
-    element: <MasterSuppliersPage />,
-  },
-  {
-    path: ROUTES.DASHBOARD.MASTER_DATA.WAREHOUSES,
-    element: <MasterWarehousesPage />,
-  },
-  { path: ROUTES.DASHBOARD.BILLING, element: <BillingPage /> },
-  { path: ROUTES.DASHBOARD.PERSEDIAAN, element: <ManajemenPersediaanPage /> },
-  { path: ROUTES.DASHBOARD.PENGELUARAN, element: <PengeluaranPage /> },
-  { path: ROUTES.DASHBOARD.KARYAWAN, element: <KaryawanPage /> },
-  {
-    path: ROUTES.DASHBOARD.LAPORAN_TRANSAKSI,
-    element: <LaporanTransaksiPage />,
-  },
-  { path: ROUTES.DASHBOARD.LAPORAN_STOK, element: <LaporanStokPage /> },
-  { path: ROUTES.DASHBOARD.PROFILE, element: <ProfilePage /> },
-  { path: ROUTES.DASHBOARD.CHAT_AI, element: <ChatAIPage /> },
-  { path: ROUTES.DASHBOARD.PUSAT_BANTUAN, element: <PusatBantuanPage /> },
-  { path: ROUTES.NOT_FOUND, element: <NotFoundPage /> },
 ]);

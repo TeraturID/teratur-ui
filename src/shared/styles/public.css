@@ -372,8 +372,7 @@
   animation: site-marquee-scroll 34s linear infinite;
 }
 
-.site-marquee[data-paused="true"] .site-marquee-track,
-html.low-end-device .site-marquee-track {
+.site-marquee[data-paused="true"] .site-marquee-track {
   animation-play-state: paused;
 }
 

@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "./shared/styles/motion.css";
 @import "./shared/styles/public.css";
-@import "./shared/styles/performance.css";
 
 @font-face {
   font-family: "Inter";
@@ -87,14 +86,6 @@
     font-size: 14.5px;
   }
 
-  html.low-end-device {
-    scroll-behavior: auto;
-  }
-
-  section[id] {
-    scroll-margin-top: 6rem;
-  }
-
   body {
     @apply font-body bg-surface text-textdark;
   }
@@ -132,9 +123,6 @@
   }
   .animate-float-subtle {
     animation: float-subtle 4s ease-in-out infinite;
-  }
-  html.low-end-device .animate-float-subtle {
-    animation: none;
   }
 
   /* Hide scrollbar for clean horizontal scroll on mobile */

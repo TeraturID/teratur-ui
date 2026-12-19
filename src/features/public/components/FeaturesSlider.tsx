@@ -19,10 +19,7 @@ export const FeaturesShowcase: React.FC = () => {
 
   useEffect(() => {
     if (isPaused) return;
-    if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      document.documentElement.classList.contains("low-end-device")
-    ) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
     const timer = window.setTimeout(() => {
@@ -48,7 +45,7 @@ export const FeaturesShowcase: React.FC = () => {
     setActiveIndex((previous) => (previous + 1) % total);
 
   return (
-    <div id="master" ref={rootRef} className="scroll-mt-24 bg-white">
+    <div id="master" ref={rootRef} className="bg-white">
       <div className="public-container pb-10 pt-[clamp(4rem,7.5vw,7.5rem)]">
         <div
           className="grid gap-6 lg:grid-cols-12 lg:items-end"

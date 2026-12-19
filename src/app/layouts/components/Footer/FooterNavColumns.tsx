@@ -13,24 +13,24 @@ export const FooterNavColumns: React.FC = () => (
       </h4>
       <ul className="space-y-2.5">
         <li>
-          <a href="/#master" className={linkClass}>
+          <Link to="/#master" className={linkClass}>
             Master Bahan Baku
-          </a>
+          </Link>
         </li>
         <li>
-          <a href="/#master" className={linkClass}>
+          <Link to="/#master" className={linkClass}>
             Master Resep HPP
-          </a>
+          </Link>
         </li>
         <li>
-          <a href="/#inventory" className={linkClass}>
+          <Link to="/#inventory" className={linkClass}>
             Auto Stock Deduction
-          </a>
+          </Link>
         </li>
         <li>
-          <a href="/#inventory" className={linkClass}>
+          <Link to="/#inventory" className={linkClass}>
             Just In Time (JIT)
-          </a>
+          </Link>
         </li>
         <li>
           <Link to="/#pricing" className={linkClass}>
