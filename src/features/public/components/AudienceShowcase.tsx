@@ -16,8 +16,9 @@ export const AudienceShowcase: React.FC = () => {
           data-reveal="fade-up"
         >
           <div className="lg:col-span-7">
-            <h2 className="public-h1 mt-1 max-w-3xl">
-              Satu sistem untuk setiap jenis bisnis F&amp;B.
+            <h2 className="public-h2 mt-1 max-w-3xl">Satu sistem untuk</h2>
+            <h2 className="public-h2 mt-1 max-w-3xl">
+              setiap jenis bisnis F&amp;B.
             </h2>
           </div>
           <div className="lg:col-span-5">

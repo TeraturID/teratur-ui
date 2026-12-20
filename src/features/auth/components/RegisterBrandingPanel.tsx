@@ -1,8 +1,5 @@
 import React from "react";
-import {
-  IloveTeraturBgAuth,
-  IloveTeraturBgAuthSrcSet,
-} from "@/shared/assets";
+import { IloveTeraturBgAuth, IloveTeraturBgAuthSrcSet } from "@/shared/assets";
 import { LazyImage } from "@/shared/ui/LazyImage";
 
 interface RegisterBrandingPanelProps {
@@ -16,7 +13,7 @@ export const RegisterBrandingPanel: React.FC<RegisterBrandingPanelProps> = ({
 }) => (
   <aside className="flex min-h-dvh flex-col justify-center border-l border-[#0A0A0A]/10 bg-white px-10 py-10 xl:px-16 xl:py-12">
     <div className="mx-auto w-full max-w-[596px]">
-      <div className="relative h-[min(58vh,596px)] w-full overflow-hidden bg-[#0a0a0a]">
+      <div className="relative h-[min(58vh,596px)] w-full overflow-hidden bg-[#0a0a0a] rounded-xl">
         <LazyImage
           src={IloveTeraturBgAuth}
           srcSet={IloveTeraturBgAuthSrcSet}
