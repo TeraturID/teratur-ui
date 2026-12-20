@@ -1,164 +1,145 @@
-import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
+import React, { useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { SHOWCASE_FEATURES } from "@/features/public/data/showcaseFeatures";
-import { FeatureCarouselPanel } from "./FeatureCarouselPanel";
-import { usePageVisible } from "@/shared/hooks/usePageVisible";
-
-const AUTO_ADVANCE_MS = 6500;
-const total = SHOWCASE_FEATURES.length;
+import { FeatureShowcaseVisual } from "./FeatureShowcaseVisual";
 
 export const FeaturesShowcase: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [userPaused, setUserPaused] = useState(false);
-  const [isHovering, setIsHovering] = useState(false);
-  const [isInView, setIsInView] = useState(false);
-  const pageVisible = usePageVisible();
-  const rootRef = useRef<HTMLDivElement>(null);
-  const isPaused = userPaused || isHovering || !isInView || !pageVisible;
-  const activeFeature = SHOWCASE_FEATURES[activeIndex];
+  const triggerRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const total = SHOWCASE_FEATURES.length;
 
-  useEffect(() => {
-    if (isPaused) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
-    const timer = window.setTimeout(() => {
-      setActiveIndex((previous) => (previous + 1) % total);
-    }, AUTO_ADVANCE_MS);
-    return () => window.clearTimeout(timer);
-  }, [activeIndex, isPaused]);
+  const handleTriggerKeyDown = (
+    event: React.KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
+    let nextIndex: number | null = null;
+    if (event.key === "ArrowDown") nextIndex = (index + 1) % total;
+    if (event.key === "ArrowUp") nextIndex = (index - 1 + total) % total;
+    if (event.key === "Home") nextIndex = 0;
+    if (event.key === "End") nextIndex = total - 1;
+    if (nextIndex === null) return;
 
-  useEffect(() => {
-    const element = rootRef.current;
-    if (!element || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(
-      (entries) => setIsInView(Boolean(entries[0]?.isIntersecting)),
-      { threshold: 0.08 },
-    );
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
-  const goToPrevious = () =>
-    setActiveIndex((previous) => (previous - 1 + total) % total);
-  const goToNext = () =>
-    setActiveIndex((previous) => (previous + 1) % total);
+    event.preventDefault();
+    triggerRefs.current[nextIndex]?.focus();
+  };
 
   return (
-    <div id="master" ref={rootRef} className="bg-white">
-      <div className="public-container pb-10 pt-[clamp(4rem,7.5vw,7.5rem)]">
-        <div
-          className="grid gap-6 lg:grid-cols-12 lg:items-end"
-          data-reveal="fade-up"
-        >
-          <div className="lg:col-span-7">
-            <span className="public-eyebrow text-[#006aff]">
-              FITUR UNGGULAN TERATUR.ID
-            </span>
-            <h2 className="public-h2 mt-4 max-w-3xl">
+    <section
+      id="master"
+      aria-labelledby="showcase-title"
+      className="public-section bg-white"
+    >
+      <div className="public-container">
+        <div className="grid gap-y-8 lg:grid-cols-12 lg:gap-x-14 xl:gap-x-20">
+          <div
+            className="lg:col-span-5 lg:col-start-1 lg:row-start-1"
+            data-reveal="fade-up"
+          >
+            <h2 id="showcase-title" className="public-h2 max-w-[13ch]">
               Kenali fitur yang bikin semuanya lebih teratur.
             </h2>
           </div>
-          <p className="public-lead lg:col-span-5">
-            Solusi lengkap pengelolaan stok, HPP, &amp; keuangan outlet Anda
-            secara terstruktur tanpa proses manual yang rumit.
-          </p>
-        </div>
-      </div>
 
-      <div className="public-container pb-[clamp(4rem,7.5vw,7.5rem)]">
-        <div
-          className="rounded-[2rem] bg-[#f7f6f5] p-4 sm:p-6 lg:p-8"
-          data-reveal="fade-up"
-          onMouseEnter={() => setIsHovering(true)}
-          onMouseLeave={() => setIsHovering(false)}
-        >
-          <div className="flex flex-col gap-4 border-b border-black/10 pb-5 lg:flex-row lg:items-center lg:justify-between">
-            <div
-              role="tablist"
-              aria-label="Fitur unggulan Teratur.Id"
-              className="flex flex-wrap items-center gap-2"
-            >
-              {SHOWCASE_FEATURES.map((feature, index) => {
-                const selected = activeIndex === index;
-                return (
-                  <button
-                    key={feature.id}
-                    id={`feature-tab-${index}`}
-                    type="button"
-                    role="tab"
-                    aria-selected={selected}
-                    aria-controls={`feature-panel-${index}`}
-                    onClick={() => setActiveIndex(index)}
-                    className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-[0.78rem] font-semibold transition-[background-color,color] duration-300 ${
-                      selected
-                        ? "bg-[#030303] text-white"
-                        : "text-[#5f5f5f] hover:bg-black/5 hover:text-[#030303]"
-                    }`}
-                  >
-                    <span
-                      className={`font-mono text-[0.62rem] ${
-                        selected ? "text-[#84c163]" : "text-black/35"
-                      }`}
-                    >
-                      0{index + 1}
-                    </span>
-                    {feature.title}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setUserPaused((previous) => !previous)}
-                aria-label={
-                  userPaused ? "Lanjutkan rotasi fitur" : "Jeda rotasi fitur"
-                }
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white text-[#030303] transition-colors hover:bg-[#030303] hover:text-white"
-              >
-                {userPaused ? (
-                  <Play className="h-3.5 w-3.5" />
-                ) : (
-                  <Pause className="h-3.5 w-3.5" />
-                )}
-              </button>
-              <button
-                type="button"
-                onClick={goToPrevious}
-                aria-label="Fitur sebelumnya"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white text-[#030303] transition-colors hover:bg-[#030303] hover:text-white"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={goToNext}
-                aria-label="Fitur berikutnya"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white text-[#030303] transition-colors hover:bg-[#030303] hover:text-white"
-              >
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </div>
-
-          <div className="mt-4 h-[2px] w-full overflow-hidden bg-black/10">
-            <span
-              key={`${activeIndex}-${isPaused}`}
-              className="feature-progress block h-full bg-[#006aff]"
-              style={{ animationPlayState: isPaused ? "paused" : "running" }}
+          <div
+            className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-center"
+            data-reveal="fade-up"
+            data-reveal-delay="80"
+          >
+            <FeatureShowcaseVisual
+              features={SHOWCASE_FEATURES}
+              activeIndex={activeIndex}
             />
           </div>
 
-          <FeatureCarouselPanel
-            feature={activeFeature}
-            activeIndex={activeIndex}
-            total={total}
-            onSelect={setActiveIndex}
-          />
+          <div
+            className="lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:mt-9 xl:mt-10"
+            data-reveal="fade-up"
+            data-reveal-delay="120"
+          >
+            <div className="border-t border-[#0A0A0A]/10">
+              {SHOWCASE_FEATURES.map((feature, index) => {
+                const active = activeIndex === index;
+                const triggerId = `showcase-trigger-${feature.id}`;
+                const panelId = `showcase-panel-${feature.id}`;
+
+                return (
+                  <div
+                    key={feature.id}
+                    className={`group/item border-b border-l-2 border-[#0A0A0A]/10 transition-colors duration-200 motion-reduce:transition-none ${
+                      active
+                        ? "border-l-[#0066FF]"
+                        : "border-l-transparent hover:border-l-[#E2E2E2]"
+                    }`}
+                  >
+                    <h3>
+                      <button
+                        ref={(element) => {
+                          triggerRefs.current[index] = element;
+                        }}
+                        id={triggerId}
+                        type="button"
+                        aria-expanded={active}
+                        aria-controls={panelId}
+                        onClick={() => setActiveIndex(index)}
+                        onKeyDown={(event) =>
+                          handleTriggerKeyDown(event, index)
+                        }
+                        className="group flex w-full items-center justify-between gap-6 rounded-[2px] py-5 pl-4 pr-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0066FF]"
+                      >
+                        <span
+                          className={`font-display text-[clamp(1.22rem,1.75vw,1.55rem)] font-medium leading-[1.15] tracking-[-0.035em] transition-colors duration-200 motion-reduce:transition-none ${
+                            active
+                              ? "text-[#0A0A0A]"
+                              : "text-[#525252] group-hover:text-[#0A0A0A]"
+                          }`}
+                        >
+                          {feature.title}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className={`relative h-4 w-4 shrink-0 transition-colors duration-200 motion-reduce:transition-none ${
+                            active
+                              ? "text-[#0066FF]"
+                              : "text-[#525252] group-hover:text-[#0A0A0A]"
+                          }`}
+                        >
+                          <span className="absolute left-0 top-1/2 h-px w-4 -translate-y-1/2 bg-current" />
+                          <span
+                            className={`absolute left-1/2 top-0 h-4 w-px -translate-x-1/2 bg-current transition-transform duration-200 motion-reduce:transition-none ${
+                              active ? "scale-y-0" : "scale-y-100"
+                            }`}
+                          />
+                        </span>
+                      </button>
+                    </h3>
+
+                    <div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={triggerId}
+                      hidden={!active}
+                    >
+                      {active && (
+                        <div className="motion-enter pb-6 pl-4 pr-8 sm:pr-12">
+                          <p className="max-w-[34rem] text-[0.88rem] leading-[1.7] text-[#525252]">
+                            {feature.description}
+                          </p>
+                          <Link
+                            to={feature.link.to}
+                            className="site-link mt-3 text-[0.8rem]"
+                          >
+                            {feature.link.label}
+                          </Link>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };

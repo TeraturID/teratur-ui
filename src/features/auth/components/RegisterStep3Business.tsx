@@ -25,11 +25,11 @@ export const RegisterStep3Business: React.FC<RegisterStep3BusinessProps> = ({
 
   return (
     <div className="w-full">
-      <div className={isMobile ? "mb-6" : "mb-5"}>
-        <h2 className="font-display text-[1.85rem] font-semibold leading-[1.08] tracking-[-0.045em] text-[#030303]">
+      <div className="mb-7">
+        <h2 className="font-display text-[2.05rem] font-semibold leading-[1.05] tracking-[-0.045em] text-[#0A0A0A]">
           Detail bisnis
         </h2>
-        <p className="mt-2.5 text-[13px] leading-[1.5] text-[#5f5f5f]">
+        <p className="mt-3 text-[14px] leading-[1.5] text-[#525252]">
           Lengkapi informasi bisnis Anda untuk mulai mengelola.
         </p>
       </div>

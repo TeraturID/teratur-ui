@@ -10,7 +10,6 @@ import { MarketingCtaBanner } from "@/features/public/components/MarketingCtaBan
 import {
   FEATURES,
   HOW_IT_WORKS,
-  METRICS,
   TESTIMONIALS,
 } from "@/features/public/data/inventarisPageData";
 
@@ -23,26 +22,6 @@ export const InventarisPage: React.FC = () => {
         path={ROUTES.INVENTARIS}
       />
       <InventarisHero />
-
-      <section className="border-b border-black/10 bg-white pb-12 pt-10 sm:pb-16 sm:pt-14">
-        <div className="public-container grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
-          {METRICS.map((metric, index) => (
-            <div
-              key={metric.label}
-              data-reveal="fade-up"
-              data-reveal-delay={String(index * 70)}
-              className="border-t border-black/10 pt-5"
-            >
-              <p className="public-display text-[2.4rem] leading-none sm:text-[3rem]">
-                {metric.value}
-              </p>
-              <p className="mt-2.5 max-w-[10rem] text-[0.74rem] font-medium leading-snug text-[#737373]">
-                {metric.label}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
 
       <MarketingFeatureGrid
         tag="FITUR MANAJEMEN STOK"

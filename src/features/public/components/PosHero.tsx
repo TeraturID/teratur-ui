@@ -44,22 +44,6 @@ export const PosHero: React.FC = () => {
             </Link>
           </div>
 
-          <div className="motion-hero motion-hero-5 mt-7 flex items-center gap-3">
-            <div className="flex -space-x-2">
-              {["A", "B", "C", "D"].map((letter) => (
-                <span
-                  key={letter}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#030303] bg-[#84c163]/20 text-[0.62rem] font-bold text-[#a8d88f]"
-                >
-                  {letter}
-                </span>
-              ))}
-            </div>
-            <p className="text-[0.76rem] text-white/50">
-              <strong className="font-semibold text-white">1.500+</strong> outlet
-              aktif menggunakan POS TERATUR
-            </p>
-          </div>
         </div>
 
         <div className="motion-hero-visual relative lg:col-span-5">

@@ -70,13 +70,6 @@ export const HOW_IT_WORKS = [
   },
 ];
 
-export const METRICS = [
-  { value: "30%", label: "Pengurangan Food Waste", color: "text-emerald-600" },
-  { value: "98%", label: "Akurasi Stok Real-Time", color: "text-[#84C163]" },
-  { value: "< 0%", label: "Selisih Stok Opname", color: "text-blue-600" },
-  { value: "2x", label: "Lebih Cepat dari Manual", color: "text-purple-600" },
-];
-
 export const TESTIMONIALS = [
   {
     name: "Dewi Puspita",

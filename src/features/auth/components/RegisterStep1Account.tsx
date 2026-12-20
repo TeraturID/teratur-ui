@@ -39,12 +39,15 @@ export const RegisterStep1Account: React.FC<RegisterStep1AccountProps> = ({
 
   return (
     <div className="w-full">
-      <div className={isMobile ? "mb-6" : "mb-5"}>
-        <h2 className="font-display text-[1.85rem] font-semibold leading-[1.08] tracking-[-0.045em] text-[#030303]">
+      <div className="mb-7">
+        <h2 className="font-display text-[2.05rem] font-semibold leading-[1.05] tracking-[-0.045em] text-[#0A0A0A]">
           Buat akun gratis
         </h2>
-        <p className="mt-2.5 text-[13px] leading-[1.5] text-[#5f5f5f]">
-          Gratis, tanpa kartu kredit. Lengkapi data akun Anda.
+        <p className="mt-3 text-[14px] leading-[1.5] text-[#525252]">
+          Sudah punya akun?{" "}
+          <NavLink to={ROUTES.AUTH.LOGIN} className={AUTH_TEXT_LINK_CLASS}>
+            Masuk
+          </NavLink>
         </p>
       </div>
 
@@ -82,15 +85,6 @@ export const RegisterStep1Account: React.FC<RegisterStep1AccountProps> = ({
         >
           Lanjutkan
         </AuthButton>
-
-        {!isMobile && (
-          <p className="text-center text-[13px] leading-[1.5] text-[#5f5f5f]">
-            Sudah punya akun?{" "}
-            <NavLink to={ROUTES.AUTH.LOGIN} className={AUTH_TEXT_LINK_CLASS}>
-              Masuk
-            </NavLink>
-          </p>
-        )}
       </form>
     </div>
   );

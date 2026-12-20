@@ -1,10 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import {
-  AUDIENCE_ITEMS,
-  AUDIENCE_STATS,
-} from "@/features/public/data/audienceData";
+import { AUDIENCE_ITEMS } from "@/features/public/data/audienceData";
 import { buildUnsplashSrcSet } from "@/shared/lib/image";
 
 export const AudienceShowcase: React.FC = () => {
@@ -18,17 +15,14 @@ export const AudienceShowcase: React.FC = () => {
           data-reveal="fade-up"
         >
           <div className="lg:col-span-7">
-            <span className="public-eyebrow text-[#006aff]">
-              Untuk siapa Teratur.Id
-            </span>
-            <h2 className="public-h2 mt-4 max-w-3xl">
+            <h2 className="public-h1 mt-1 max-w-3xl">
               Satu sistem untuk setiap jenis bisnis F&amp;B.
             </h2>
           </div>
           <div className="lg:col-span-5">
             <p className="public-lead">
-              Dari kedai kopi hingga restoran multi-cabang, alur kerja yang
-              sama membantu tim Anda tetap cepat, akurat, dan terukur.
+              Dari kedai kopi hingga restoran multi-cabang, alur kerja yang sama
+              membantu tim Anda tetap cepat, akurat, dan terukur.
             </p>
             <Link to="/#pricing" className="site-link mt-4">
               Lihat paket yang sesuai
@@ -80,7 +74,7 @@ export const AudienceShowcase: React.FC = () => {
                   }`}
                 />
 
-                <span className="absolute left-5 top-5 inline-flex items-center gap-2 font-mono text-[0.66rem] tracking-[0.12em] text-white/65 sm:left-6 sm:top-6">
+                <span className="absolute left-5 top-5 inline-flex items-center gap-2 text-[0.66rem] tracking-[0.12em] text-white/65 sm:left-6 sm:top-6">
                   0{index + 1}
                 </span>
 
@@ -110,7 +104,7 @@ export const AudienceShowcase: React.FC = () => {
                         {item.features.map((feature) => (
                           <span
                             key={feature}
-                            className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[0.66rem] font-medium text-white/85 backdrop-blur"
+                            className=" bg-white/10 px-3 py-1 text-[0.66rem] font-medium text-white/85 backdrop-blur"
                           >
                             {feature}
                           </span>
@@ -122,23 +116,6 @@ export const AudienceShowcase: React.FC = () => {
               </button>
             );
           })}
-        </div>
-
-        <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-black/10 pt-8 lg:grid-cols-4 lg:gap-x-10">
-          {AUDIENCE_STATS.map((stat, index) => (
-            <div
-              key={stat.label}
-              data-reveal="fade-up"
-              data-reveal-delay={String(index * 70)}
-            >
-              <p className="public-display text-[2.3rem] leading-none sm:text-[3rem]">
-                {stat.value}
-              </p>
-              <p className="mt-2 text-[0.74rem] font-medium leading-snug text-[#737373]">
-                {stat.label}
-              </p>
-            </div>
-          ))}
         </div>
       </div>
     </section>

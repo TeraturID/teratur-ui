@@ -44,10 +44,10 @@ export const RegisterStep2Otp: React.FC<RegisterStep2OtpProps> = ({
   return (
     <div className="w-full">
       <div className="mb-7">
-        <h2 className="font-display text-[1.85rem] font-semibold leading-[1.08] tracking-[-0.045em] text-[#030303]">
+        <h2 className="font-display text-[2.05rem] font-semibold leading-[1.05] tracking-[-0.045em] text-[#0A0A0A]">
           Verifikasi email
         </h2>
-        <p className="mt-2.5 text-[14px] leading-[1.55] text-[#5f5f5f]">
+        <p className="mt-3 text-[14px] leading-[1.55] text-[#525252]">
           Kami mengirim kode 6 digit ke{" "}
           <span className="font-medium text-[#030303]">
             {email || "email Anda"}
