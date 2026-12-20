@@ -4,13 +4,9 @@ import { ArrowRight, PlayCircle } from "lucide-react";
 import { ROUTES } from "@/shared/constants/routes";
 import { useInView } from "@/shared/hooks/useInView";
 import { usePageVisible } from "@/shared/hooks/usePageVisible";
-import { buildUnsplashSrcSet } from "@/shared/lib/image";
-import { LazyImage } from "@/shared/ui/LazyImage";
 import { useHeroVideo } from "@/features/public/hooks/useHeroVideo";
 
 const HERO_VIDEO = "/Footage.mp4";
-const HERO_POSTER =
-  "https://images.unsplash.com/photo-1552566626-52f8b828add9?q=85&w=1600&auto=format&fit=crop";
 
 export const LandingHeroPrimary: React.FC = () => {
   const [heroRef, heroInView] = useInView<HTMLDivElement>({
@@ -19,7 +15,6 @@ export const LandingHeroPrimary: React.FC = () => {
   const pageVisible = usePageVisible();
   const videoRef = useRef<HTMLVideoElement>(null);
   const video = useHeroVideo(heroInView, videoRef);
-  const showVideo = video.videoEnabled && video.isReady;
 
   return (
     <div
@@ -27,34 +22,15 @@ export const LandingHeroPrimary: React.FC = () => {
       data-motion-paused={!heroInView || !pageVisible}
       className="relative flex h-full min-h-svh flex-1 flex-col overflow-hidden bg-[#0A0A0A] text-white"
     >
-      <LazyImage
-        src={HERO_POSTER}
-        srcSet={buildUnsplashSrcSet(HERO_POSTER, [640, 960, 1280, 1600])}
-        sizes="100vw"
-        width={1600}
-        height={900}
-        alt="Suasana operasional kafe dengan kasir dan pelanggan"
-        loading="eager"
-        fetchPriority="high"
-        placeholderClassName="bg-[#1A1A1A]"
-        fallbackClassName="bg-[#1A1A1A] text-white/55"
-        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 motion-reduce:transition-none ${
-          showVideo ? "opacity-0" : "opacity-65"
-        }`}
-      />
       {video.videoEnabled && (
         <video
           ref={videoRef}
-          onCanPlay={video.markReady}
-          onPlaying={video.markReady}
           onError={video.markError}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 motion-reduce:transition-none ${
-            showVideo ? "opacity-65" : "opacity-0"
-          }`}
+          className="absolute inset-0 h-full w-full object-cover opacity-65"
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           aria-hidden="true"
           tabIndex={-1}
           disablePictureInPicture
