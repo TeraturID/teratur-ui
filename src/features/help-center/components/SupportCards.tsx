@@ -16,7 +16,7 @@ export const SupportCards: React.FC<SupportCardsProps> = ({
   return (
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
       <a
-        href="https://wa.me/6281234567890"
+        href="https://wa.me/6282199887766"
         target="_blank"
         rel="noopener noreferrer"
         className="bg-white p-5 rounded-2xl border border-[#E2E2E2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-[translate,box-shadow,border-color] duration-300 ease-out flex items-start gap-4 group"

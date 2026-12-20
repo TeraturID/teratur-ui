@@ -9,8 +9,11 @@ export const summarizeTransactions = (transactions: TransactionRecord[]) => {
   const rataRataOmset =
     totalTransaksi > 0 ? Math.round(totalOmset / totalTransaksi) : 0;
   const totalDiskon = transactions.reduce((acc, curr) => acc + curr.diskon, 0);
+  const lunasCount = transactions.filter(
+    (tx) => tx.statusPembayaran === "Lunas",
+  ).length;
 
-  return { totalOmset, totalTransaksi, rataRataOmset, totalDiskon };
+  return { totalOmset, totalTransaksi, rataRataOmset, totalDiskon, lunasCount };
 };
 
 export const filterTransactions = (

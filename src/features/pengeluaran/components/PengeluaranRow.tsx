@@ -17,12 +17,14 @@ import type { PengeluaranItem } from "@/features/pengeluaran/types";
 interface PengeluaranRowProps {
   item: PengeluaranItem;
   onPreview: (item: PengeluaranItem) => void;
+  onEdit: (item: PengeluaranItem) => void;
   onDelete: (id: string) => void;
 }
 
 export const PengeluaranRow: React.FC<PengeluaranRowProps> = ({
   item,
   onPreview,
+  onEdit,
   onDelete,
 }) => {
   const katColor = KATEGORI_COLORS[item.kategori] || {
@@ -41,7 +43,11 @@ export const PengeluaranRow: React.FC<PengeluaranRowProps> = ({
           <span>{item.namaBarang}</span>
           {isAi && (
             <span
-              title={`Hasil Scan AI Vision (Akurasi ${item.receiptConfidence || 95}%)`}
+              title={
+                item.receiptConfidence != null
+                  ? `Hasil Scan AI Vision (Akurasi ${item.receiptConfidence}%)`
+                  : "Hasil Scan AI Vision"
+              }
               className="inline-flex items-center gap-1 bg-[#EBF3FF] text-[#0066FF] text-[10px] font-bold px-1.5 py-0.5 rounded border border-[#EBF3FF] cursor-help shrink-0"
             >
               <Sparkles className="w-2.5 h-2.5" />
@@ -110,7 +116,7 @@ export const PengeluaranRow: React.FC<PengeluaranRowProps> = ({
       </td>
       <td className="px-4 py-3.5 text-center whitespace-nowrap">
         <div className="flex items-center justify-center gap-1">
-          {isAi && item.receiptImageUrl && (
+          {item.receiptImageUrl && (
             <button
               onClick={() => onPreview(item)}
               className="p-1.5 hover:bg-[#EBF3FF] text-[#0066FF] rounded-lg transition"
@@ -120,6 +126,7 @@ export const PengeluaranRow: React.FC<PengeluaranRowProps> = ({
             </button>
           )}
           <button
+            onClick={() => onEdit(item)}
             className="p-1.5 hover:bg-[#F6F6F6] text-[#0066FF] rounded-lg transition"
             title="Edit"
           >

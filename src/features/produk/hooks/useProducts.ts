@@ -19,7 +19,9 @@ export interface CreateProductPayload {
   recipe?: RecipeLine[];
 }
 
-export type UpdateProductPayload = Partial<CreateProductPayload>;
+export type UpdateProductPayload = Partial<CreateProductPayload> & {
+  isActive?: boolean;
+};
 
 export interface PreviewHppPayload {
   sellingPriceIdr: number;

@@ -1,10 +1,11 @@
 import React from "react";
-import { Modal, Form, Input, InputNumber, Button, type FormInstance } from "antd";
+import { Modal, Form, Input, Checkbox, Button, type FormInstance } from "antd";
 import type { WarehouseFormValues } from "@/features/master-data/types";
 
 interface WarehouseEditModalProps {
   open: boolean;
   form: FormInstance<WarehouseFormValues>;
+  isSubmitting: boolean;
   onCancel: () => void;
   onFinish: (values: WarehouseFormValues) => void;
 }
@@ -12,6 +13,7 @@ interface WarehouseEditModalProps {
 export const WarehouseEditModal: React.FC<WarehouseEditModalProps> = ({
   open,
   form,
+  isSubmitting,
   onCancel,
   onFinish,
 }) => {
@@ -26,31 +28,15 @@ export const WarehouseEditModal: React.FC<WarehouseEditModalProps> = ({
         <Form.Item name="name" label="Nama Gudang / Lokasi Simpan" rules={[{ required: true, message: "Wajib diisi" }]}>
           <Input />
         </Form.Item>
-        <div className="grid grid-cols-2 gap-3">
-          <Form.Item name="code" label="Kode Gudang">
-            <Input />
-          </Form.Item>
-          <Form.Item name="picName" label="PIC Penanggung Jawab">
-            <Input />
-          </Form.Item>
-        </div>
-        <div className="grid grid-cols-2 gap-3">
-          <Form.Item name="location" label="Posisi / Letak Fisik">
-            <Input />
-          </Form.Item>
-          <Form.Item name="temperature" label="Pengaturan Suhu">
-            <Input />
-          </Form.Item>
-        </div>
-        <Form.Item name="capacityUsedPercent" label="Kapasitas Terpakai (%)">
-          <InputNumber min={0} max={100} className="w-full" />
+        <Form.Item name="code" label="Kode Gudang" rules={[{ required: true, message: "Wajib diisi" }]}>
+          <Input />
         </Form.Item>
-        <Form.Item name="notes" label="Catatan">
-          <Input.TextArea rows={2} />
+        <Form.Item name="isDefault" valuePropName="checked">
+          <Checkbox>Jadikan gudang utama outlet</Checkbox>
         </Form.Item>
         <div className="flex justify-end gap-2 pt-2">
           <Button onClick={onCancel}>Batal</Button>
-          <Button type="primary" htmlType="submit" style={{ backgroundColor: "#0066FF", borderColor: "#0066FF" }}>
+          <Button type="primary" htmlType="submit" loading={isSubmitting} style={{ backgroundColor: "#0066FF", borderColor: "#0066FF" }}>
             Perbarui
           </Button>
         </div>

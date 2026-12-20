@@ -6,13 +6,17 @@ import type { PengeluaranItem } from "@/features/pengeluaran/types";
 
 interface PengeluaranTableProps {
   filtered: PengeluaranItem[];
+  isLoading?: boolean;
   onPreview: (item: PengeluaranItem) => void;
+  onEdit: (item: PengeluaranItem) => void;
   onDelete: (id: string) => void;
 }
 
 export const PengeluaranTable: React.FC<PengeluaranTableProps> = ({
   filtered,
+  isLoading = false,
   onPreview,
+  onEdit,
   onDelete,
 }) => {
   return (
@@ -34,12 +38,19 @@ export const PengeluaranTable: React.FC<PengeluaranTableProps> = ({
           </tr>
         </thead>
         <tbody className="divide-y divide-[#F6F6F6]">
-          {filtered.length > 0 ? (
+          {isLoading ? (
+            <tr>
+              <td colSpan={11} className="px-4 py-12 text-center text-xs text-[#525252]">
+                Memuat catatan pengeluaran...
+              </td>
+            </tr>
+          ) : filtered.length > 0 ? (
             filtered.map((item) => (
               <PengeluaranRow
                 key={item.id}
                 item={item}
                 onPreview={onPreview}
+                onEdit={onEdit}
                 onDelete={onDelete}
               />
             ))

@@ -27,14 +27,6 @@ export const SupplierEditModal: React.FC<SupplierEditModalProps> = ({
           <Input />
         </Form.Item>
         <div className="grid grid-cols-2 gap-3">
-          <Form.Item name="picName" label="Nama PIC / Sales">
-            <Input />
-          </Form.Item>
-          <Form.Item name="category" label="Kategori Pasokan">
-            <Input />
-          </Form.Item>
-        </div>
-        <div className="grid grid-cols-2 gap-3">
           <Form.Item name="phone" label="No. Telepon / WhatsApp">
             <Input />
           </Form.Item>
@@ -42,19 +34,8 @@ export const SupplierEditModal: React.FC<SupplierEditModalProps> = ({
             <Input />
           </Form.Item>
         </div>
-        <div className="grid grid-cols-2 gap-3">
-          <Form.Item name="leadTimeDays" label="Lead Time Kirim (Hari)">
-            <Input type="number" min={1} />
-          </Form.Item>
-          <Form.Item name="paymentTerms" label="Syarat Pembayaran (TOP)">
-            <Input />
-          </Form.Item>
-        </div>
-        <Form.Item name="address" label="Alamat Kantor / Gudang">
-          <Input.TextArea rows={2} />
-        </Form.Item>
         <Form.Item name="notes" label="Catatan Tambahan">
-          <Input.TextArea rows={2} />
+          <Input.TextArea rows={3} />
         </Form.Item>
         <div className="flex justify-end gap-2 pt-2">
           <Button onClick={onCancel}>Batal</Button>

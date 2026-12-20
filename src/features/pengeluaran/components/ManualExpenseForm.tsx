@@ -15,6 +15,7 @@ import type { PengeluaranFormValues } from "@/features/pengeluaran/types";
 interface ManualExpenseFormProps {
   form: PengeluaranModalState["form"];
   calcTotal: number;
+  isSaving?: boolean;
   onFinish: (values: PengeluaranFormValues) => void;
   onValuesChange: (
     changed: unknown,
@@ -26,6 +27,7 @@ interface ManualExpenseFormProps {
 export const ManualExpenseForm: React.FC<ManualExpenseFormProps> = ({
   form,
   calcTotal,
+  isSaving = false,
   onFinish,
   onValuesChange,
   onCancel,
@@ -156,10 +158,13 @@ export const ManualExpenseForm: React.FC<ManualExpenseFormProps> = ({
       </Form.Item>
 
       <div className="flex justify-end gap-2 mt-4 pt-3 border-t border-[#E2E2E2]">
-        <Button onClick={onCancel}>Batal</Button>
+        <Button onClick={onCancel} disabled={isSaving}>
+          Batal
+        </Button>
         <Button
           type="primary"
           htmlType="submit"
+          loading={isSaving}
           style={{ backgroundColor: "#DC2626", borderColor: "#DC2626" }}
         >
           Simpan Pengeluaran

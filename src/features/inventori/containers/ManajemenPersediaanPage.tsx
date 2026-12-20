@@ -19,24 +19,19 @@ export const ManajemenPersediaanPage: React.FC = () => {
   const data = usePersediaanData();
   const transferActions = useTransferActions({
     createTransfer: data.createTransfer,
+    receiveTransfer: data.receiveTransfer,
+    cancelTransfer: data.cancelTransfer,
     ingredients: data.ingredients,
-    transfers: data.transfers,
-    localTransfers: data.localTransfers,
-    setLocalTransfers: data.setLocalTransfers,
   });
   const opnameActions = useOpnameActions({
     createOpname: data.createOpname,
+    approveOpname: data.approveOpname,
+    rejectOpname: data.rejectOpname,
     ingredients: data.ingredients,
-    opnames: data.opnames,
-    localOpnames: data.localOpnames,
-    setLocalOpnames: data.setLocalOpnames,
   });
   const wasteActions = useWasteActions({
     recordWaste: data.recordWaste,
     ingredients: data.ingredients,
-    wastes: data.wastes,
-    localWastes: data.localWastes,
-    setLocalWastes: data.setLocalWastes,
   });
 
   return (
@@ -89,18 +84,25 @@ export const ManajemenPersediaanPage: React.FC = () => {
         <TransferModal
           open={transferActions.isTransferModalOpen}
           form={transferActions.transferForm}
+          warehouses={data.warehouses}
+          ingredients={data.ingredients}
+          isSubmitting={data.isSubmittingTransfer}
           onClose={() => transferActions.setIsTransferModalOpen(false)}
           onSubmit={transferActions.handleAddTransfer}
         />
         <OpnameModal
           open={opnameActions.isOpnameModalOpen}
           form={opnameActions.opnameForm}
+          ingredients={data.ingredients}
+          isSubmitting={data.isSubmittingOpname}
           onClose={() => opnameActions.setIsOpnameModalOpen(false)}
           onSubmit={opnameActions.handleAddOpname}
         />
         <WasteModal
           open={wasteActions.isWasteModalOpen}
           form={wasteActions.wasteForm}
+          ingredients={data.ingredients}
+          isSubmitting={data.isSubmittingWaste}
           onClose={() => wasteActions.setIsWasteModalOpen(false)}
           onSubmit={wasteActions.handleAddWaste}
         />

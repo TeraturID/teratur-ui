@@ -10,6 +10,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import type { StockItem } from "../types";
+import { isNeedReorder } from "../data/stockHelpers";
 
 export const BarangCell: React.FC<{ record: StockItem }> = ({ record }) => (
   <div>
@@ -57,10 +58,11 @@ export const StokAkhirCell: React.FC<StokAkhirCellProps> = ({
   stokAkhir,
   record,
 }) => {
-  const percent = Math.min(
-    Math.round((stokAkhir / (record.reorderPoint * 2)) * 100),
-    100,
-  );
+  const base =
+    record.ropTersedia && record.reorderPoint > 0
+      ? record.reorderPoint * 2
+      : Math.max(record.stokMin * 2, 1);
+  const percent = Math.min(Math.round((stokAkhir / base) * 100), 100);
   let strokeColor = "#48C92B";
   if (record.statusStok === "Kritis") strokeColor = "#EF4444";
   if (record.statusStok === "Menipis") strokeColor = "#F59E0B";
@@ -87,9 +89,11 @@ export const StokAkhirCell: React.FC<StokAkhirCellProps> = ({
       <div className="text-[10px] text-[#525252] mt-0.5 flex items-center justify-between">
         <span>Est. habis:</span>
         <span
-          className={`font-bold ${record.estimasiHabisHari <= 2 ? "text-[#DC2626]" : "text-[#0A0A0A]"}`}
+          className={`font-bold ${record.estimasiHabisHari !== null && record.estimasiHabisHari <= 2 ? "text-[#DC2626]" : "text-[#0A0A0A]"}`}
         >
-          ~{record.estimasiHabisHari} Hari
+          {record.estimasiHabisHari === null
+            ? "-"
+            : `~${record.estimasiHabisHari} Hari`}
         </span>
       </div>
     </div>
@@ -137,7 +141,20 @@ export const StatusStokCell: React.FC<{
 };
 
 export const ReorderCell: React.FC<{ record: StockItem }> = ({ record }) => {
-  const isNeedReorder = record.stokAkhir <= record.reorderPoint;
+  if (!record.ropTersedia) {
+    return (
+      <div className="text-xs">
+        <div className="flex items-center justify-between text-[#525252] mb-0.5">
+          <span>Batas ROP:</span>
+          <span className="font-semibold text-[#0A0A0A]">-</span>
+        </div>
+        <div className="text-[11px] text-[#525252] mt-1">
+          ROP tidak tersedia pada paket Anda
+        </div>
+      </div>
+    );
+  }
+  const needReorder = isNeedReorder(record);
   return (
     <div className="text-xs">
       <div className="flex items-center justify-between text-[#525252] mb-0.5">
@@ -146,7 +163,7 @@ export const ReorderCell: React.FC<{ record: StockItem }> = ({ record }) => {
           {record.reorderPoint} {record.satuan}
         </span>
       </div>
-      {isNeedReorder ? (
+      {needReorder ? (
         <div className="bg-[#FFF5F5] border border-[#FCA5A5] p-1.5 rounded-lg mt-1 text-[11px]">
           <div className="text-[#DC2626] font-bold flex items-center gap-1">
             <ShoppingCart className="w-3 h-3" /> Saran Pesan: +

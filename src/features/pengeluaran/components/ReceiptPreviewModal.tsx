@@ -1,6 +1,6 @@
 import React from "react";
 import { Modal, Button } from "antd";
-import { CheckCircle2, Receipt } from "lucide-react";
+import { Receipt } from "lucide-react";
 import { rupiah } from "@/features/pengeluaran/data/constants";
 import type { PengeluaranItem } from "@/features/pengeluaran/types";
 
@@ -18,7 +18,7 @@ export const ReceiptPreviewModal: React.FC<ReceiptPreviewModalProps> = ({
       title={
         <div className="flex items-center gap-2 text-[#0066FF]">
           <Receipt className="w-5 h-5" />
-          <span className="font-bold">Bukti Fisik Struk &amp; Hasil Scan AI</span>
+          <span className="font-bold">Bukti Struk Pengeluaran</span>
         </div>
       }
       open={Boolean(previewItem)}
@@ -65,19 +65,22 @@ export const ReceiptPreviewModal: React.FC<ReceiptPreviewModalProps> = ({
                 {previewItem.pemasok}
               </span>
             </div>
-            <div className="flex justify-between">
-              <span className="text-[#525252]">Tingkat Keyakinan AI:</span>
-              <span className="font-bold text-[#1D7F0E]">
-                {previewItem.receiptConfidence || 95}%
-              </span>
-            </div>
-            <div className="flex justify-between items-center pt-2 border-t border-[#E2E2E2]">
-              <span className="text-[#525252]">Status Integritas:</span>
-              <span className="inline-flex items-center gap-1 bg-[#ECFAE9] text-[#1D7F0E] text-[10px] font-bold px-2 py-0.5 rounded-full">
-                <CheckCircle2 className="w-3 h-3" /> Terverifikasi Kasir
-                (Human-in-the-Loop)
-              </span>
-            </div>
+            {previewItem.receiptNumber && (
+              <div className="flex justify-between">
+                <span className="text-[#525252]">Nomor Struk:</span>
+                <span className="font-semibold text-[#0A0A0A]">
+                  {previewItem.receiptNumber}
+                </span>
+              </div>
+            )}
+            {previewItem.receiptConfidence != null && (
+              <div className="flex justify-between">
+                <span className="text-[#525252]">Tingkat Keyakinan AI:</span>
+                <span className="font-bold text-[#1D7F0E]">
+                  {previewItem.receiptConfidence}%
+                </span>
+              </div>
+            )}
           </div>
         </div>
       )}

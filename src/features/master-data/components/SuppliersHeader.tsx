@@ -17,7 +17,7 @@ export const SuppliersHeader: React.FC<SuppliersHeaderProps> = ({
           Master Supplier & Vendor Mitra
         </h1>
         <p className="text-sm text-[#525252]">
-          Kelola data rekanan pemasok bahan baku, kontak PIC pemesanan, dan waktu pengiriman (lead time).
+          Kelola data rekanan pemasok bahan baku dan kontak pemesanan.
         </p>
       </div>
 

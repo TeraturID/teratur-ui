@@ -15,16 +15,21 @@ export const MasterSuppliersPage: React.FC = () => {
     <MainLayout>
       <div className="space-y-6">
         <SuppliersHeader onOpenAdd={() => s.setIsAddModalOpen(true)} />
-        <SuppliersSummaryCards totalSuppliers={s.displayData.length} />
-        <SuppliersFilterBar
-          search={s.search}
-          onSearchChange={s.setSearch}
-          categories={s.categories}
-          categoryFilter={s.categoryFilter}
-          onCategoryChange={s.setCategoryFilter}
+        <SuppliersSummaryCards
+          totalSuppliers={s.displayData.length}
+          activeSuppliers={
+            s.displayData.filter((item) => item.status === "Aktif").length
+          }
+          inactiveSuppliers={
+            s.displayData.filter((item) => item.status === "Nonaktif").length
+          }
         />
+        <SuppliersFilterBar search={s.search} onSearchChange={s.setSearch} />
         <SuppliersTable
           isLoadingSuppliers={s.isLoadingSuppliers}
+          isError={s.isError}
+          errorMessage={s.errorMessage}
+          onRetry={() => s.refetchSuppliers()}
           filteredSuppliers={s.filteredSuppliers}
           onEdit={s.handleOpenEdit}
           onDelete={s.handleDelete}

@@ -54,8 +54,6 @@ export interface WasteFormProps {
   onWasteQtyChange: (value: string) => void;
   wasteReason: WasteReason;
   onWasteReasonChange: (value: WasteReason) => void;
-  wasteNotes: string;
-  onWasteNotesChange: (value: string) => void;
   onSubmit: () => void;
   onClose: () => void;
   isRecordingWaste: boolean;

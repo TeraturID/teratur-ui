@@ -14,6 +14,7 @@ interface TransaksiKpiCardsProps {
   totalTransaksi: number;
   rataRataOmset: number;
   totalDiskon: number;
+  lunasCount: number;
 }
 
 export const TransaksiKpiCards: React.FC<TransaksiKpiCardsProps> = ({
@@ -21,6 +22,7 @@ export const TransaksiKpiCards: React.FC<TransaksiKpiCardsProps> = ({
   totalTransaksi,
   rataRataOmset,
   totalDiskon,
+  lunasCount,
 }) => (
   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
     {/* Total Omset Penjualan */}
@@ -36,9 +38,9 @@ export const TransaksiKpiCards: React.FC<TransaksiKpiCardsProps> = ({
       <div className="text-2xl font-black text-[#0A0A0A]">
         Rp {totalOmset.toLocaleString("id-ID")}
       </div>
-      <p className="text-xs text-[#1D7F0E] font-semibold mt-1 flex items-center gap-1">
-        <ArrowUpRight className="w-3.5 h-3.5" /> +14.2% dibanding periode
-        sebelumnya
+      <p className="text-xs text-[#525252] font-medium mt-1 flex items-center gap-1">
+        <ArrowUpRight className="w-3.5 h-3.5" /> Akumulasi total bayar dari
+        transaksi terfilter
       </p>
     </Card>
 
@@ -57,7 +59,8 @@ export const TransaksiKpiCards: React.FC<TransaksiKpiCardsProps> = ({
         <span className="text-sm font-normal text-[#525252]">Struk</span>
       </div>
       <p className="text-xs text-[#1D7F0E] font-semibold mt-1 flex items-center gap-1">
-        <CheckCircle2 className="w-3.5 h-3.5" /> 100% Berhasil & Lunas
+        <CheckCircle2 className="w-3.5 h-3.5" /> {lunasCount} dari{" "}
+        {totalTransaksi} berstatus Lunas
       </p>
     </Card>
 

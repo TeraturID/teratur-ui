@@ -1,7 +1,6 @@
 import type { CreateExpensePayload } from "@/features/pengeluaran/hooks/useExpenses";
 import { today } from "@/features/pengeluaran/data/constants";
 import type {
-  DummyReceiptPreset,
   KategoriPengeluaran,
   PengeluaranFormValues,
   PengeluaranItem,
@@ -83,26 +82,39 @@ export const mapExpenseToItem = (e: Expense): PengeluaranItem => ({
   receiptNumber: e.receiptNumber ?? undefined,
 });
 
+const ALLOWED_UOMS: ReadonlyArray<CreateExpensePayload["uom"]> = [
+  "ml",
+  "gram",
+  "kg",
+  "pcs",
+  "liter",
+  "botol",
+  "karton",
+  "pouch",
+  "pack",
+  "orang",
+  "bulan",
+];
+
+const normalizeUom = (value?: string): CreateExpensePayload["uom"] => {
+  const normalized = (value || "").trim().toLowerCase();
+  return ALLOWED_UOMS.includes(normalized as CreateExpensePayload["uom"])
+    ? (normalized as CreateExpensePayload["uom"])
+    : "pcs";
+};
+
 export const buildExpensePayload = (
   values: PengeluaranFormValues,
-  isAi: boolean,
-  currentReceiptImage: string,
-  selectedReceipt: DummyReceiptPreset | null,
 ): CreateExpensePayload => ({
   date: values.tanggal ? values.tanggal.format("YYYY-MM-DD") : today,
   name: values.namaBarang || "Pengeluaran",
   category: CATEGORY_TO_API[values.kategori ?? ""] ?? "other",
   qty: Number(values.jumlah) || 1,
-  uom: (values.satuan?.toLowerCase() as CreateExpensePayload["uom"]) || "pcs",
+  uom: normalizeUom(values.satuan),
   unitPriceIdr: Number(values.hargaSatuan) || 0,
   supplierName: values.pemasok || undefined,
   paymentMethod: PAY_METHOD_TO_API[values.metodeBayar ?? ""] ?? "cash",
   payStatus: PAY_STATUS_TO_API[values.statusBayar ?? ""] ?? "paid",
   notes: values.catatan,
-  inputMethod: isAi ? "AI_RECEIPT" : "MANUAL",
-  receiptImageUrl: isAi ? currentReceiptImage : undefined,
-  receiptConfidence:
-    isAi && selectedReceipt ? selectedReceipt.confidence : undefined,
-  receiptNumber:
-    isAi && selectedReceipt ? selectedReceipt.receiptNumber : undefined,
+  inputMethod: "MANUAL",
 });

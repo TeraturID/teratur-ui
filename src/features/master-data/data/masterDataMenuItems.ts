@@ -83,7 +83,7 @@ export const masterDataMenuItems: MasterDataMenuItem[] = [
     link: ROUTES.DASHBOARD.MASTER_DATA.SUPPLIERS,
     Icon: Truck,
     description:
-      "Kelola data vendor pemasok bahan, kontak PIC pemesanan, dan lead time kirim.",
+      "Kelola data vendor pemasok bahan dan kontak pemesanan.",
     primary: "#F59E0B",
     light: "#FBBF24",
     styles: {
@@ -101,7 +101,7 @@ export const masterDataMenuItems: MasterDataMenuItem[] = [
     link: ROUTES.DASHBOARD.MASTER_DATA.WAREHOUSES,
     Icon: Warehouse,
     description:
-      "Kelola titik lokasi penyimpanan, monitor suhu chiller, dan kapasitas simpan.",
+      "Kelola titik lokasi penyimpanan bahan baku pada outlet aktif.",
     primary: "#1D7F0E",
     light: "#48C92B",
     styles: {

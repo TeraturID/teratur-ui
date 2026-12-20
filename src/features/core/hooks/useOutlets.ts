@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import apiClient from '@/shared/lib/apiClient';
 import { authStorage } from '@/shared/lib/authStorage';
 import { unwrap } from '@/shared/lib/apiResponse';
@@ -85,6 +85,32 @@ export const useOutlet = (outletId: string | null | undefined) =>
     enabled: Boolean(outletId) && authStorage.isAuthenticated(),
     staleTime: 1000 * 60 * 5,
   });
+
+export const useAllWarehouses = () => {
+  const { outlets, isLoadingOutlets } = useOutlets();
+
+  const queries = useQueries({
+    queries: outlets.map((outlet) => ({
+      queryKey: ['warehouses', outlet.id],
+      queryFn: async () =>
+        unwrap<Warehouse[]>(await apiClient.get(`/outlets/${outlet.id}/warehouses`)),
+      enabled: authStorage.isAuthenticated(),
+      staleTime: 1000 * 60 * 10,
+    })),
+  });
+
+  const warehouses = queries.flatMap((query, index) =>
+    (query.data || []).map((warehouse) => ({
+      ...warehouse,
+      outletName: outlets[index]?.name,
+    }))
+  );
+
+  return {
+    warehouses,
+    isLoading: isLoadingOutlets || queries.some((query) => query.isLoading),
+  };
+};
 
 export const useWarehouses = (outletId?: string | null) => {
   const targetOutletId = outletId || authStorage.getActiveOutletId();

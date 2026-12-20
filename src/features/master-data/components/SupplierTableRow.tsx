@@ -1,5 +1,5 @@
 import React from "react";
-import { Edit, MapPin, Phone, Trash2 } from "lucide-react";
+import { Edit, Phone, Trash2 } from "lucide-react";
 import { Popconfirm, Tag } from "antd";
 import type { SupplierItem } from "@/features/master-data/types";
 
@@ -18,29 +18,14 @@ export const SupplierTableRow: React.FC<SupplierTableRowProps> = ({
     <tr className="hover:bg-[#F6F6F6]/80 transition">
       <td className="px-5 py-4">
         <div className="font-bold text-[#0A0A0A]">{s.name}</div>
-        <div className="text-xs text-[#525252] flex items-center gap-1 mt-0.5">
-          <MapPin className="w-3 h-3" /> {s.address}
-        </div>
+        <div className="text-xs text-[#525252] mt-0.5">{s.notes}</div>
       </td>
       <td className="px-5 py-4">
-        <div className="text-xs font-semibold text-[#0A0A0A]">{s.picName}</div>
-        <div className="text-xs text-[#0066FF] font-mono flex items-center gap-1 mt-0.5">
+        <div className="text-xs text-[#0066FF] font-mono flex items-center gap-1">
           <Phone className="w-3 h-3" /> {s.phone}
         </div>
       </td>
-      <td className="px-5 py-4">
-        <Tag color="blue" className="rounded-full font-medium text-xs">
-          {s.category}
-        </Tag>
-      </td>
-      <td className="px-5 py-4 text-center">
-        <span className="font-bold text-[#0A0A0A]">{s.leadTimeDays} Hari</span>
-      </td>
-      <td className="px-5 py-4">
-        <span className="text-xs font-medium text-[#525252] bg-[#F6F6F6] px-2.5 py-1 rounded-md">
-          {s.paymentTerms}
-        </span>
-      </td>
+      <td className="px-5 py-4 text-xs text-[#525252]">{s.email}</td>
       <td className="px-5 py-4 text-center">
         <Tag color={s.status === "Aktif" ? "success" : "default"} className="rounded-full font-bold">
           {s.status}

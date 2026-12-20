@@ -1,11 +1,14 @@
 import React from "react";
-import { Button, Form, Input, InputNumber, Modal, type FormInstance } from "antd";
+import { Button, Form, Input, InputNumber, Modal, Select, type FormInstance } from "antd";
 import { ClipboardCheck } from "lucide-react";
+import type { Ingredient } from "@/shared/types/api";
 import type { OpnameFormValues } from "@/features/inventori/types";
 
 interface OpnameModalProps {
   open: boolean;
   form: FormInstance<OpnameFormValues>;
+  ingredients: Ingredient[];
+  isSubmitting?: boolean;
   onClose: () => void;
   onSubmit: (values: OpnameFormValues) => void;
 }
@@ -13,9 +16,16 @@ interface OpnameModalProps {
 export const OpnameModal: React.FC<OpnameModalProps> = ({
   open,
   form,
+  ingredients,
+  isSubmitting = false,
   onClose,
   onSubmit,
 }) => {
+  const ingredientOptions = ingredients.map((ingredient) => ({
+    value: ingredient.id,
+    label: `${ingredient.name} (${ingredient.sku}) — stok sistem ${Number(ingredient.qtyOnHand) || 0} ${ingredient.uom}`,
+  }));
+
   return (
     <Modal
       title={
@@ -35,45 +45,25 @@ export const OpnameModal: React.FC<OpnameModalProps> = ({
         onFinish={onSubmit}
         className="mt-4"
       >
-        <div className="grid grid-cols-2 gap-3">
-          <Form.Item
-            name="kodeBarang"
-            label="Kode SKU"
-            rules={[{ required: true }]}
-          >
-            <Input placeholder="BHN-001" />
-          </Form.Item>
-          <Form.Item
-            name="namaBarang"
-            label="Nama Barang"
-            rules={[{ required: true }]}
-          >
-            <Input placeholder="Susu UHT 1L" />
-          </Form.Item>
-        </div>
-        <div className="grid grid-cols-3 gap-3">
-          <Form.Item
-            name="stokSistem"
-            label="Stok Sistem"
-            rules={[{ required: true }]}
-          >
-            <InputNumber min={0} className="w-full" />
-          </Form.Item>
-          <Form.Item
-            name="stokFisik"
-            label="Stok Fisik Opname"
-            rules={[{ required: true }]}
-          >
-            <InputNumber min={0} className="w-full" />
-          </Form.Item>
-          <Form.Item
-            name="satuan"
-            label="Satuan"
-            rules={[{ required: true }]}
-          >
-            <Input placeholder="karton" />
-          </Form.Item>
-        </div>
+        <Form.Item
+          name="ingredientId"
+          label="Bahan Baku"
+          rules={[{ required: true, message: "Pilih bahan baku" }]}
+        >
+          <Select
+            placeholder="Pilih bahan baku"
+            options={ingredientOptions}
+            showSearch
+            optionFilterProp="label"
+          />
+        </Form.Item>
+        <Form.Item
+          name="stokFisik"
+          label="Stok Fisik Opname"
+          rules={[{ required: true, message: "Wajib diisi" }]}
+        >
+          <InputNumber min={0} step={1} className="w-full" />
+        </Form.Item>
         <Form.Item name="keterangan" label="Keterangan / Alasan Selisih">
           <Input.TextArea
             placeholder="Alasan jika ada selisih stok fisik vs sistem..."
@@ -85,6 +75,7 @@ export const OpnameModal: React.FC<OpnameModalProps> = ({
           <Button
             type="primary"
             htmlType="submit"
+            loading={isSubmitting}
             style={{ backgroundColor: "#48C92B", borderColor: "#48C92B" }}
             className="!text-[#0A0A0A] hover:!bg-[#1D7F0E] hover:!border-[#1D7F0E] hover:!text-white"
           >

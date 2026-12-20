@@ -10,6 +10,7 @@ const paymentColorMap: Record<
   Tunai: "bg-[#ECFAE9] text-[#1D7F0E] border-[#48C92B]/30",
   "Kartu Debit": "bg-[#EBF3FF] text-[#0066FF] border-[#0066FF]/20",
   "Transfer Bank": "bg-[#EBF3FF] text-[#0052CC] border-[#0066FF]/20",
+  Lainnya: "bg-[#F6F6F6] text-[#525252] border-[#E2E2E2]",
 };
 
 export const createTransaksiColumns = (

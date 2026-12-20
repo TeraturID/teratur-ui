@@ -10,8 +10,13 @@ export interface TransactionRecord {
   noNota: string;
   waktu: string;
   kasir: string;
-  tipePesanan: "Dine In" | "Takeaway" | "Delivery / Online";
-  metodePembayaran: "QRIS" | "Tunai" | "Kartu Debit" | "Transfer Bank";
+  tipePesanan: "Dine In" | "Takeaway" | "Delivery / Online" | "Lainnya";
+  metodePembayaran:
+    | "QRIS"
+    | "Tunai"
+    | "Kartu Debit"
+    | "Transfer Bank"
+    | "Lainnya";
   subtotal: number;
   diskon: number;
   pajak: number;
@@ -37,9 +42,10 @@ export interface StockItem {
   leadTimeHari: number;
   pemakaianHarian: number;
   reorderPoint: number;
+  ropTersedia: boolean;
   reorderRekomendasi: number;
   supplier: string;
-  estimasiHabisHari: number;
+  estimasiHabisHari: number | null;
 }
 
 export type StockTab = "semua" | "reorder" | "mutasi";

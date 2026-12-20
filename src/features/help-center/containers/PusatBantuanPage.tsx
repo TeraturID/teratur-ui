@@ -15,7 +15,6 @@ export const PusatBantuanPage: React.FC = () => {
     setSelectedCategory,
     isTicketModalOpen,
     setIsTicketModalOpen,
-    isSubmitted,
     ticketForm,
     filteredFAQ,
     handleTicketSubmit,
@@ -35,7 +34,6 @@ export const PusatBantuanPage: React.FC = () => {
         />
         <TicketModal
           open={isTicketModalOpen}
-          isSubmitted={isSubmitted}
           ticketForm={ticketForm}
           onClose={() => setIsTicketModalOpen(false)}
           onSubmit={handleTicketSubmit}

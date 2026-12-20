@@ -16,3 +16,28 @@ export const createIdempotencyKey = (): string => {
   }
   return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 };
+
+interface ApiErrorShape {
+  response?: {
+    data?: {
+      error?: {
+        message?: string;
+        details?: Array<{ message?: string }>;
+      };
+    };
+  };
+  message?: string;
+}
+
+export const getApiErrorMessage = (
+  error: unknown,
+  fallback = 'Terjadi kesalahan. Silakan coba lagi.'
+): string => {
+  const err = error as ApiErrorShape | null | undefined;
+  const apiError = err?.response?.data?.error;
+  const detail = apiError?.details?.[0]?.message;
+  if (detail) return detail;
+  if (apiError?.message) return apiError.message;
+  if (err?.message) return err.message;
+  return fallback;
+};

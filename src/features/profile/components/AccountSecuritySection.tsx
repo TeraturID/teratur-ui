@@ -1,12 +1,26 @@
 import React from "react";
-import { ChevronRight, Lock, Shield } from "lucide-react";
+import { ChevronRight, Lock, LogOut, RefreshCw, Shield } from "lucide-react";
 import { ProfileSection } from "@/features/profile/components/ProfileSection";
+import { formatDate } from "@/shared/lib/date";
+import type { UserSession } from "@/shared/types/api";
 
 interface AccountSecuritySectionProps {
+  sessions: UserSession[];
+  isLoadingSessions: boolean;
+  isRevokingSession: boolean;
+  isDisablingAccount: boolean;
+  onRevokeSession: (id: string) => void;
+  onDisableAccount: () => void;
   onOpenPassword: () => void;
 }
 
 export const AccountSecuritySection: React.FC<AccountSecuritySectionProps> = ({
+  sessions,
+  isLoadingSessions,
+  isRevokingSession,
+  isDisablingAccount,
+  onRevokeSession,
+  onDisableAccount,
   onOpenPassword,
 }) => (
   <ProfileSection
@@ -47,16 +61,51 @@ export const AccountSecuritySection: React.FC<AccountSecuritySectionProps> = ({
             </p>
           </div>
         </div>
-        <div className="bg-white rounded-xl border border-[#E2E2E2] p-3 flex items-center justify-between">
-          <div>
-            <p className="text-xs font-bold text-[#0A0A0A]">
-              Chrome — Windows 11
-            </p>
-            <p className="text-[10px] text-[#525252] mt-0.5">
-              Jakarta · Aktif sekarang
-            </p>
+
+        {isLoadingSessions && (
+          <div className="bg-white rounded-xl border border-[#E2E2E2] p-3 text-xs text-[#525252]">
+            Memuat sesi aktif...
           </div>
-          <span className="w-2 h-2 rounded-full bg-[#48C92B] shadow-[0_0_6px_#48C92B]" />
+        )}
+
+        {!isLoadingSessions && sessions.length === 0 && (
+          <div className="bg-white rounded-xl border border-[#E2E2E2] p-3 text-xs text-[#525252]">
+            Tidak ada sesi aktif yang tercatat.
+          </div>
+        )}
+
+        <div className="space-y-2">
+          {sessions.map((session) => (
+            <div
+              key={session.id}
+              className="bg-white rounded-xl border border-[#E2E2E2] p-3 flex items-center justify-between gap-3"
+            >
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-[#0A0A0A] truncate">
+                  {session.userAgent || "Perangkat tidak dikenal"}
+                </p>
+                <p className="text-[10px] text-[#525252] mt-0.5 truncate">
+                  {session.ipAddress || "IP tidak diketahui"}
+                  {session.createdAt
+                    ? ` · Login ${formatDate(session.createdAt, "dd MMM yyyy HH:mm")}`
+                    : ""}
+                </p>
+              </div>
+              <button
+                onClick={() => onRevokeSession(session.id)}
+                disabled={isRevokingSession}
+                className="shrink-0 inline-flex items-center gap-1 text-[11px] font-bold text-[#DC2626] border border-[#FCA5A5] bg-white hover:bg-[#FEE2E2] px-2.5 py-1.5 rounded-lg transition disabled:opacity-50 cursor-pointer"
+                title="Cabut Sesi"
+              >
+                {isRevokingSession ? (
+                  <RefreshCw className="w-3 h-3 animate-spin" />
+                ) : (
+                  <LogOut className="w-3 h-3" />
+                )}
+                Cabut
+              </button>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -65,8 +114,12 @@ export const AccountSecuritySection: React.FC<AccountSecuritySectionProps> = ({
         <p className="text-xs text-[#EF4444] mb-3">
           Tindakan ini bersifat permanen dan tidak dapat dibatalkan.
         </p>
-        <button className="text-xs font-bold text-[#DC2626] border border-[#FCA5A5] bg-white hover:bg-[#FEE2E2] px-3 py-1.5 rounded-lg transition">
-          Nonaktifkan Akun
+        <button
+          onClick={onDisableAccount}
+          disabled={isDisablingAccount}
+          className="text-xs font-bold text-[#DC2626] border border-[#FCA5A5] bg-white hover:bg-[#FEE2E2] px-3 py-1.5 rounded-lg transition disabled:opacity-50 cursor-pointer"
+        >
+          {isDisablingAccount ? "Menonaktifkan..." : "Nonaktifkan Akun"}
         </button>
       </div>
     </div>

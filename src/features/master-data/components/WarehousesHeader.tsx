@@ -17,7 +17,7 @@ export const WarehousesHeader: React.FC<WarehousesHeaderProps> = ({
           Master Gudang & Lokasi Simpan
         </h1>
         <p className="text-sm text-[#525252]">
-          Kelola titik penyimpanan bahan baku, monitor kapasitas ruang, suhu chiller, dan penanggung jawab gudang.
+          Kelola titik penyimpanan bahan baku pada outlet aktif.
         </p>
       </div>
 

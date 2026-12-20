@@ -46,25 +46,4 @@ export interface PengeluaranItem {
   receiptNumber?: string;
 }
 
-export interface DummyReceiptPreset {
-  id: string;
-  title: string;
-  subtitle: string;
-  merchant: string;
-  address: string;
-  date: string;
-  category: KategoriPengeluaran;
-  namaBarang: string;
-  jumlah: number;
-  satuan: string;
-  hargaSatuan: number;
-  totalHarga: number;
-  metodeBayar: MetodeBayar;
-  confidence: number;
-  receiptNumber: string;
-  svgDataUri: string;
-}
-
 export type FilterTanggal = "hari-ini" | "kemarin" | "semua";
-export type ActiveTab = "manual" | "ai_scan";
-export type ScanStep = "select" | "scanning" | "verify";

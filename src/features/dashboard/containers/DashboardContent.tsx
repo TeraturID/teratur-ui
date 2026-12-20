@@ -103,6 +103,7 @@ export const DashboardContent: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
           <DashboardLowStockCard lowStockItems={lowStockItems} />
           <DashboardWasteCard
+            wasteIdr={kpi?.wasteIdr}
             wastePct={kpi?.wastePct}
             onOpenWaste={() => setSelectedStockModal(true)}
           />
@@ -117,6 +118,7 @@ export const DashboardContent: React.FC = () => {
           />
           <DashboardRecentTransactionsCard
             recentTransactions={recentTransactions}
+            onRefresh={() => refetch()}
           />
         </div>
 
@@ -130,8 +132,6 @@ export const DashboardContent: React.FC = () => {
             onWasteQtyChange={wasteForm.setWasteQty}
             wasteReason={wasteForm.wasteReason}
             onWasteReasonChange={wasteForm.setWasteReason}
-            wasteNotes={wasteForm.wasteNotes}
-            onWasteNotesChange={wasteForm.setWasteNotes}
             onSubmit={wasteForm.submitWaste}
             onClose={() => setSelectedStockModal(false)}
             isRecordingWaste={wasteForm.isRecordingWaste}

@@ -53,6 +53,7 @@ export interface PayrollStub {
   id: string;
   staffId: string;
   staffName?: string | null;
+  staffRole?: string | null;
   periodStart: string;
   periodEnd: string;
   baseSalaryIdr: number;

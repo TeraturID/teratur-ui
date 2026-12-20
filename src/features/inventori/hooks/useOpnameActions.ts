@@ -1,7 +1,8 @@
-import { useState, type Dispatch, type SetStateAction } from "react";
+import { useState } from "react";
 import { Form } from "antd";
 import { toast } from "sonner";
-import type { Ingredient, Uom } from "@/shared/types/api";
+import type { Ingredient } from "@/shared/types/api";
+import { getApiErrorMessage } from "@/shared/lib/apiResponse";
 import type { CreateOpnamePayload } from "@/features/inventori/hooks/useOpnames";
 import type {
   OpnameFormValues,
@@ -10,81 +11,59 @@ import type {
 
 interface Params {
   createOpname: (payload: CreateOpnamePayload) => Promise<unknown>;
+  approveOpname: (id: string) => Promise<unknown>;
+  rejectOpname: (id: string) => Promise<unknown>;
   ingredients: Ingredient[];
-  opnames: StockOpnameItem[];
-  localOpnames: StockOpnameItem[];
-  setLocalOpnames: Dispatch<SetStateAction<StockOpnameItem[]>>;
 }
 
 export const useOpnameActions = ({
   createOpname,
+  approveOpname,
+  rejectOpname,
   ingredients,
-  opnames,
-  localOpnames,
-  setLocalOpnames,
 }: Params) => {
   const [isOpnameModalOpen, setIsOpnameModalOpen] = useState(false);
   const [opnameForm] = Form.useForm<OpnameFormValues>();
 
   const handleAddOpname = async (values: OpnameFormValues) => {
-    const selisih = values.stokFisik - values.stokSistem;
+    const ingredient = ingredients.find((i) => i.id === values.ingredientId);
+    if (!ingredient) {
+      toast.error("Bahan baku yang dipilih tidak ditemukan.");
+      return;
+    }
+
     try {
-      const targetIng = ingredients.find(
-        (i) =>
-          i.sku === values.kodeBarang ||
-          i.name
-            .toLowerCase()
-            .includes((values.namaBarang || "").toLowerCase()),
-      );
       await createOpname({
         itemType: "ingredient",
-        itemId: targetIng?.id || "temp-ing-id",
+        itemId: ingredient.id,
         physicalQty: Number(values.stokFisik) || 0,
-        uom: (values.satuan as Uom) || "pcs",
+        uom: ingredient.uom,
         notes: values.keterangan,
       });
       toast.success("Catatan stock opname berhasil dikirim!");
-    } catch {
-      const newItem: StockOpnameItem = {
-        id: `SO-00${opnames.length + 1}`,
-        tanggal: "Hari ini",
-        kodeBarang: values.kodeBarang,
-        namaBarang: values.namaBarang,
-        stokSistem: values.stokSistem,
-        stokFisik: values.stokFisik,
-        selisih,
-        satuan: values.satuan,
-        keterangan: values.keterangan || "-",
-        petugas: "Julian Firmansyah",
-        status: "Pending Review",
-      };
-      setLocalOpnames([newItem, ...localOpnames]);
-      toast.info("Stock opname dicatat secara lokal.");
+      setIsOpnameModalOpen(false);
+      opnameForm.resetFields();
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, "Gagal menyimpan stock opname."));
     }
-    setIsOpnameModalOpen(false);
-    opnameForm.resetFields();
   };
 
-  const handleApproveOpname = (record: StockOpnameItem) => {
-    setLocalOpnames((prev) =>
-      prev.map((o) =>
-        o.id === record.id ? { ...o, status: "Disetujui" } : o,
-      ),
-    );
-    toast.success(
-      `Audit opname ${record.namaBarang} disetujui Store Manager.`,
-    );
+  const handleApproveOpname = async (record: StockOpnameItem) => {
+    try {
+      await approveOpname(record.id);
+      toast.success(`Audit opname ${record.namaBarang} disetujui.`);
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, "Gagal menyetujui stock opname."));
+    }
   };
 
-  const handleReauditOpname = (record: StockOpnameItem) => {
-    setLocalOpnames((prev) =>
-      prev.map((o) =>
-        o.id === record.id ? { ...o, status: "Disetujui" } : o,
-      ),
-    );
-    toast.info(
-      `Audit opname ${record.namaBarang} ditandai butuh cek ulang.`,
-    );
+  const handleReauditOpname = async (record: StockOpnameItem) => {
+    try {
+      await rejectOpname(record.id);
+      toast.success(`Audit opname ${record.namaBarang} ditolak untuk dicek ulang.`);
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, "Gagal menolak stock opname."));
+    }
   };
 
   return {

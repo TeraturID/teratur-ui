@@ -1,14 +1,14 @@
 import React from "react";
 import { Package } from "lucide-react";
-import type { MockProductItem } from "@/features/produk/types";
+import type { ProductItem } from "@/features/produk/types";
 import { ProdukTableRow } from "@/features/produk/components/ProdukTableRow";
 
 interface ProdukTableProps {
   isLoading: boolean;
-  filteredProducts: MockProductItem[];
+  filteredProducts: ProductItem[];
   rupiah: (n: number) => string;
-  onOpenRecipe: (product: MockProductItem) => void;
-  onOpenEdit: (product: MockProductItem) => void;
+  onOpenRecipe: (product: ProductItem) => void;
+  onOpenEdit: (product: ProductItem) => void;
   onDelete: (id: string, nama: string) => void;
   onSwitchToCreate: () => void;
 }
@@ -31,8 +31,6 @@ export const ProdukTable: React.FC<ProdukTableProps> = ({
               <th className="px-5 py-3.5">Menu / Resep</th>
               <th className="px-5 py-3.5">Kategori & Jenis</th>
               <th className="px-5 py-3.5 text-right">Harga Jual</th>
-              <th className="px-5 py-3.5 text-right">Estimasi HPP</th>
-              <th className="px-5 py-3.5 text-center">Margin Laba</th>
               <th className="px-5 py-3.5 text-center">Status</th>
               <th className="px-5 py-3.5 text-center">Aksi</th>
             </tr>
@@ -40,7 +38,7 @@ export const ProdukTable: React.FC<ProdukTableProps> = ({
           <tbody className="divide-y divide-[#E2E2E2]">
             {isLoading ? (
               <tr>
-                <td colSpan={7} className="px-5 py-10 text-center text-[#525252]">
+                <td colSpan={5} className="px-5 py-10 text-center text-[#525252]">
                   Memuat daftar produk menu dari server...
                 </td>
               </tr>
@@ -57,7 +55,7 @@ export const ProdukTable: React.FC<ProdukTableProps> = ({
               ))
             ) : (
               <tr>
-                <td colSpan={7} className="px-5 py-12 text-center">
+                <td colSpan={5} className="px-5 py-12 text-center">
                   <div className="max-w-xs mx-auto text-[#525252] space-y-2">
                     <Package className="w-10 h-10 mx-auto text-[#A3A3A3]" />
                     <p className="text-sm font-medium">Tidak ada menu yang sesuai kriteria pencarian.</p>

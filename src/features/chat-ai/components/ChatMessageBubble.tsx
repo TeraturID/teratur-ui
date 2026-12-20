@@ -1,15 +1,12 @@
 import React from "react";
-import { User, Copy, Check, Loader2, FileText } from "lucide-react";
+import { User, Copy, Check } from "lucide-react";
 import { IloveTeraturLogo } from "@/shared/assets";
 import type { ChatMessage } from "@/features/chat-ai/types";
-import { ReceiptVerifyCard } from "@/features/chat-ai/components/ReceiptVerifyCard";
 
 interface ChatMessageBubbleProps {
   msg: ChatMessage;
   copiedId: string | null;
   onCopy: (id: string, text: string) => void;
-  onVerifyReceipt: (msgId: string) => void;
-  onRejectReceipt: (msgId: string) => void;
   onSend: (textToSend?: string) => void;
 }
 
@@ -17,8 +14,6 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
   msg,
   copiedId,
   onCopy,
-  onVerifyReceipt,
-  onRejectReceipt,
   onSend,
 }) => (
   <div
@@ -26,7 +21,6 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
       msg.sender === "user" ? "flex-row-reverse" : "flex-row"
     }`}
   >
-    {/* Avatar */}
     <div
       className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl flex items-center justify-center shrink-0 text-white font-bold text-xs shadow-xs ${
         msg.sender === "user" ? "bg-[#0066FF]" : ""
@@ -43,7 +37,6 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
       )}
     </div>
 
-    {/* Bubble */}
     <div
       className={`max-w-[92%] xs:max-w-[85%] sm:max-w-[78%] md:max-w-[72%] space-y-1 ${
         msg.sender === "user" ? "items-end text-right" : "items-start"
@@ -57,56 +50,8 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
         }`}
       >
         {msg.text}
-
-        {/* Attachments */}
-        {msg.attachments &&
-          msg.attachments.map((att) => (
-            <div key={att.id} className="mt-2">
-              {att.preview && att.type === "receipt_scan" && (
-                <div className="relative">
-                  <img
-                    src={att.preview}
-                    alt={att.name}
-                    className="max-h-36 sm:max-h-48 rounded-xl border border-white/30 object-contain bg-white/10 mt-1"
-                  />
-                  {att.isScanning && (
-                    <div className="absolute inset-0 bg-[#0A0A0A]/60 rounded-xl flex flex-col items-center justify-center gap-2">
-                      <Loader2 className="w-6 h-6 text-white animate-spin" />
-                      <p className="text-white text-[11px] font-bold">
-                        AI Memindai Struk...
-                      </p>
-                    </div>
-                  )}
-                </div>
-              )}
-              {att.type === "pdf" && (
-                <div className="mt-2 inline-flex items-center gap-2 bg-white/20 border border-white/30 rounded-lg px-2.5 py-1.5">
-                  <FileText className="w-4 h-4" />
-                  <span className="text-xs font-semibold">
-                    {att.name}
-                  </span>
-                </div>
-              )}
-            </div>
-          ))}
       </div>
 
-      {/* Receipt Verification Card */}
-      {msg.sender === "ai" &&
-        msg.isReceiptScan &&
-        msg.receiptData && (
-          <ReceiptVerifyCard
-            receiptData={msg.receiptData}
-            previewImg={msg.attachments?.[0]?.preview}
-            messageId={msg.id}
-            onVerify={onVerifyReceipt}
-            onReject={onRejectReceipt}
-            verified={msg.receiptVerified}
-            saved={msg.receiptSaved}
-          />
-        )}
-
-      {/* Timestamp & Copy Button */}
       <div
         className={`flex items-center gap-2 text-[10px] text-[#525252] px-1 ${
           msg.sender === "user" ? "justify-end" : "justify-start"
@@ -123,14 +68,11 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
             ) : (
               <Copy className="w-3 h-3" />
             )}
-            <span>
-              {copiedId === msg.id ? "Tersalin" : "Salin"}
-            </span>
+            <span>{copiedId === msg.id ? "Tersalin" : "Salin"}</span>
           </button>
         )}
       </div>
 
-      {/* Suggestion Pills */}
       {msg.suggestions && msg.suggestions.length > 0 && (
         <div className="flex flex-wrap gap-1 pt-1.5">
           {msg.suggestions.map((sug, i) => (

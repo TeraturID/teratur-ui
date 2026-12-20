@@ -1,12 +1,6 @@
 import React from "react";
-import {
-  BadgeCheck,
-  Calendar,
-  Camera,
-  CheckCircle,
-  Store,
-} from "lucide-react";
-import { PAKET_STYLE } from "@/features/profile/data/profileData";
+import { BadgeCheck, Calendar, Store } from "lucide-react";
+import { getPaketStyle } from "@/features/profile/utils/profileConstants";
 import type { BisnisProfile, UserProfile } from "@/features/profile/types";
 
 interface ProfileAvatarProps {
@@ -18,13 +12,15 @@ export const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
   user,
   bisnis,
 }) => {
-  const paket = PAKET_STYLE[bisnis.paket];
-  const initials = user.namaLengkap
-    .split(" ")
-    .map((n) => n[0])
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
+  const paket = getPaketStyle(bisnis.paket);
+  const initials =
+    user.namaLengkap
+      .split(" ")
+      .filter(Boolean)
+      .map((n) => n[0])
+      .slice(0, 2)
+      .join("")
+      .toUpperCase() || "?";
 
   return (
     <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 p-5 sm:p-6 bg-white rounded-2xl border border-[#E2E2E2] shadow-sm">
@@ -40,9 +36,6 @@ export const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
             initials
           )}
         </div>
-        <button className="absolute -bottom-1.5 -right-1.5 w-7 h-7 bg-[#0066FF] text-white rounded-xl flex items-center justify-center shadow-md hover:bg-[#0052CC] transition">
-          <Camera className="w-3.5 h-3.5" />
-        </button>
       </div>
 
       <div className="flex-1 text-center sm:text-left">
@@ -64,10 +57,6 @@ export const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
           <span className="flex items-center gap-1.5 justify-center sm:justify-start">
             <Calendar className="w-3.5 h-3.5 text-[#0066FF]" /> Bergabung{" "}
             {bisnis.bergabungSejak}
-          </span>
-          <span className="flex items-center gap-1.5 justify-center sm:justify-start">
-            <CheckCircle className="w-3.5 h-3.5 text-[#1D7F0E]" /> Akun
-            Terverifikasi
           </span>
         </div>
       </div>

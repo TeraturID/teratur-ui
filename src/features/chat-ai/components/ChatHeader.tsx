@@ -1,27 +1,17 @@
 import React from "react";
-import {
-  History,
-  PanelLeftClose,
-  Plus,
-  RotateCcw,
-  Sparkles,
-} from "lucide-react";
+import { Plus, RotateCcw, Sparkles } from "lucide-react";
 import { IloveTeraturLogo } from "@/shared/assets";
 
 interface ChatHeaderProps {
-  sessionsCount: number;
-  showHistorySidebar: boolean;
-  onToggleHistory: () => void;
   onNewChat: () => void;
   onResetCurrentChat: () => void;
+  isResetting: boolean;
 }
 
 export const ChatHeader: React.FC<ChatHeaderProps> = ({
-  sessionsCount,
-  showHistorySidebar,
-  onToggleHistory,
   onNewChat,
   onResetCurrentChat,
+  isResetting,
 }) => (
   <div className="flex items-center justify-between p-2.5 sm:p-3.5 md:p-4 bg-white rounded-xl sm:rounded-2xl border border-[#E2E2E2]/80 shadow-xs mb-1.5 sm:mb-2 shrink-0">
     <div className="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -37,45 +27,17 @@ export const ChatHeader: React.FC<ChatHeaderProps> = ({
           <h1 className="text-xs sm:text-sm md:text-base font-extrabold text-[#0A0A0A] truncate">
             Asisten Keuangan AI TERATUR
           </h1>
-          <span className="bg-[#ECFAE9] text-[#1D7F0E] text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#48C92B]/30 flex items-center gap-1 shrink-0">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#48C92B] animate-pulse" />{" "}
-            Online
-          </span>
-          <span className="hidden xs:inline-flex items-center gap-1 bg-[#EBF3FF] text-[#0066FF] text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#EBF3FF] shrink-0">
-            <Sparkles className="w-2.5 h-2.5" /> OCR Struk Ready
+          <span className="bg-[#EBF3FF] text-[#0066FF] text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#EBF3FF] flex items-center gap-1 shrink-0">
+            <Sparkles className="w-2.5 h-2.5" /> AI Chat
           </span>
         </div>
         <p className="text-[10px] sm:text-xs text-[#525252] truncate hidden xs:block">
-          Analisis real-time stok, omset, HPP & catat pengeluaran via foto
-          struk
+          Analisis stok, omset, dan HPP berbasis data outlet Anda
         </p>
       </div>
     </div>
 
-    {/* Action Controls */}
     <div className="flex items-center gap-1 sm:gap-2 shrink-0">
-      {/* History Toggle Button */}
-      <button
-        onClick={onToggleHistory}
-        className={`p-1.5 xs:px-2.5 sm:px-3 sm:py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
-          showHistorySidebar
-            ? "bg-[#EBF3FF] border-[#EBF3FF] text-[#0066FF]"
-            : "bg-white border-[#E2E2E2] text-[#525252] hover:bg-[#F6F6F6] hover:text-[#0A0A0A]"
-        }`}
-        title="Riwayat Chat"
-      >
-        {showHistorySidebar ? (
-          <PanelLeftClose className="w-4 h-4" />
-        ) : (
-          <History className="w-4 h-4 text-[#0066FF]" />
-        )}
-        <span className="hidden xs:inline">Riwayat</span>
-        <span className="bg-[#F6F6F6] text-[#525252] px-1.5 py-0.2 rounded-full text-[10px] font-bold border border-[#E2E2E2]">
-          {sessionsCount}
-        </span>
-      </button>
-
-      {/* New Chat Button */}
       <button
         onClick={onNewChat}
         className="p-1.5 xs:px-2.5 sm:px-3 sm:py-1.5 rounded-lg bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold text-xs flex items-center gap-1 transition-all shadow-xs cursor-pointer active:scale-95"
@@ -85,13 +47,16 @@ export const ChatHeader: React.FC<ChatHeaderProps> = ({
         <span className="hidden xs:inline">Chat Baru</span>
       </button>
 
-      {/* Reset Current Session Button */}
       <button
         onClick={onResetCurrentChat}
-        className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg text-[#525252] hover:text-[#525252] hover:bg-[#F6F6F6] border border-[#E2E2E2] text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
-        title="Reset Percakapan Ini"
+        disabled={isResetting}
+        className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg text-[#525252] hover:text-[#525252] hover:bg-[#F6F6F6] border border-[#E2E2E2] text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+        title="Reset Percakapan (Hapus Riwayat di Server)"
       >
         <RotateCcw className="w-3.5 h-3.5" />
+        <span className="hidden sm:inline">
+          {isResetting ? "Mereset..." : "Reset"}
+        </span>
       </button>
     </div>
   </div>

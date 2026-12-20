@@ -62,6 +62,16 @@ export const DashboardMenuPerformanceCard: React.FC<
           </tr>
         </thead>
         <tbody className="divide-y divide-[#E2E2E2]">
+          {menuPerformance.length === 0 && (
+            <tr>
+              <td
+                colSpan={6}
+                className="p-8 text-center text-xs font-semibold text-[#525252]"
+              >
+                Belum ada data penjualan menu pada periode ini.
+              </td>
+            </tr>
+          )}
           {menuPerformance.map((menu, idx) => (
             <tr key={idx} className="hover:bg-[#F6F6F6]/70 transition-colors duration-200">
               <td className="p-4">
@@ -89,7 +99,7 @@ export const DashboardMenuPerformanceCard: React.FC<
               </td>
               <td className="p-4">
                 <span className="inline-flex items-center font-bold px-2 py-0.5 rounded bg-[#ECFAE9] text-[#1D7F0E] text-xs">
-                  {menu.marginPct}%
+                  {menu.marginPct != null ? `${menu.marginPct}%` : "—"}
                 </span>
               </td>
               <td className="p-4 text-right font-black text-[#0066FF]">

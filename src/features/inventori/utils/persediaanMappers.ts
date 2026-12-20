@@ -20,24 +20,24 @@ const formatDate = (value: string) =>
 
 export const mapTransfer = (t: StockTransfer): TransferItem => {
   const ext = t as TransferApiItem;
+  const lineCount = t.lines?.length || 0;
   return {
     id: t.id,
-    noTransfer: t.noTransfer || `TRF-${t.id.slice(0, 6)}`,
+    noTransfer: t.noTransfer || "-",
     waktu: formatDate(t.createdAt),
-    gudangAsal: ext.fromWarehouseName || "Gudang Utama",
-    gudangTujuan: ext.toWarehouseName || "Outlet Teratur",
-    namaBarang: t.lines?.[0]
-      ? `Transfer (${t.lines.length} Item)`
-      : "Transfer Stok",
-    jumlah: t.lines?.[0]?.qty ? Number(t.lines[0].qty) : 1,
-    satuan: (t.lines?.[0]?.uom as string) || "item",
-    petugas: t.actorName || "Julian Firmansyah",
+    gudangAsal: ext.fromWarehouseName || "-",
+    gudangTujuan: ext.toWarehouseName || "-",
+    namaBarang:
+      lineCount > 0 ? `Transfer (${lineCount} Item)` : "Transfer Stok",
+    jumlah: Number(t.lines?.[0]?.qty) || 0,
+    satuan: (t.lines?.[0]?.uom as string) || "-",
+    petugas: t.actorName || "-",
     status:
       t.status === "completed"
         ? "Selesai"
         : t.status === "in_transit"
-        ? "Dalam Pengiriman"
-        : "Dibatalkan",
+          ? "Dalam Pengiriman"
+          : "Dibatalkan",
   };
 };
 
@@ -46,15 +46,20 @@ export const mapOpname = (o: StockOpname): StockOpnameItem => {
   return {
     id: o.id,
     tanggal: formatDate(o.createdAt),
-    kodeBarang: ext.itemSku || `ITM-${o.itemId?.slice(0, 5) || "01"}`,
-    namaBarang: ext.itemName || "Bahan Baku",
+    kodeBarang: ext.itemSku || "-",
+    namaBarang: ext.itemName || "-",
     stokSistem: Number(o.systemQty) || 0,
     stokFisik: Number(o.physicalQty) || 0,
     selisih: Number(o.varianceQty) || 0,
     satuan: o.uom,
     keterangan: o.notes || "-",
-    petugas: o.actorName || "Julian Firmansyah",
-    status: o.status === "approved" ? "Disetujui" : "Pending Review",
+    petugas: o.actorName || "-",
+    status:
+      o.status === "approved"
+        ? "Disetujui"
+        : o.status === "rejected"
+          ? "Ditolak"
+          : "Pending Review",
   };
 };
 
@@ -68,10 +73,10 @@ const REASON_MAP: Record<string, WasteItem["alasan"]> = {
 export const mapWaste = (w: WasteRecord): WasteItem => ({
   id: w.id,
   tanggal: formatDate(w.createdAt),
-  namaBarang: w.itemName || "Bahan Inventaris",
+  namaBarang: w.itemName || "-",
   jumlah: Number(w.qty) || 0,
   satuan: w.uom,
   alasan: REASON_MAP[w.reason] || "Rusak / Pecah",
   kerugianRp: Number(w.lossIdr) || 0,
-  petugas: w.actorName || "Julian Firmansyah",
+  petugas: w.actorName || "-",
 });

@@ -1,57 +1,88 @@
 import type { Shift, StaffMember } from "@/shared/types/api";
-import { UI_ROLE_MAP } from "@/features/karyawan/data/karyawanData";
+import { formatDate } from "@/shared/lib/date";
+import { UI_ROLE_MAP } from "@/features/karyawan/utils/constants";
 import type { ShiftLog, Staff } from "@/features/karyawan/types";
+
+const formatJoined = (s: StaffMember) => {
+  const raw = s.joinedOn || s.createdAt;
+  if (!raw) return "Baru bergabung";
+  const parsed = new Date(raw);
+  if (Number.isNaN(parsed.getTime())) return raw;
+  return formatDate(parsed, "dd MMM yyyy");
+};
 
 export const mapApiStaff = (s: StaffMember): Staff => ({
   id: s.id,
   name: s.name,
   role: UI_ROLE_MAP[s.staffRole] || "Barista",
   phone: s.phone || "-",
-  email:
-    s.email || `${s.name.toLowerCase().replace(/\s+/g, ".")}@teratur.id`,
+  email: s.email || "-",
   status:
     s.employmentType === "part_time"
       ? "Part-Time"
       : s.employmentType === "contract"
         ? "Kontrak"
         : "Full-Time",
-  joinedDate:
-    s.joinedOn ||
-    (s.createdAt
-      ? new Date(s.createdAt).toLocaleDateString("id-ID", {
-          day: "2-digit",
-          month: "short",
-          year: "numeric",
-        })
-      : "Baru bergabung"),
-  baseSalary: Number(s.baseSalaryIdr) || 3000000,
-  allowance: Number(s.allowanceIdr) || 500000,
-  currentShift: "Shift Pagi (07:00 - 15:00)",
+  joinedDate: formatJoined(s),
+  baseSalary: Number(s.baseSalaryIdr) || 0,
+  allowance: Number(s.allowanceIdr) || 0,
+  outletName: s.outletName || "-",
+  isActive: Boolean(s.isActive),
   totalSalesHandled: Number(s.totalSalesHandledIdr) || 0,
   totalTrx: Number(s.totalTrx) || 0,
-  ratingScore: 5.0,
 });
 
-export const mapApiShift = (sh: Shift): ShiftLog => ({
-  id: sh.id,
-  date: new Date(sh.openedAt).toLocaleDateString("id-ID", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  }),
-  shiftName: sh.shiftName === "evening" ? "Shift Malam" : "Shift Pagi",
-  cashierName: sh.cashierStaffName || sh.openedByName || "Kasir Teratur",
-  startingCash: Number(sh.startingCashIdr) || 0,
-  cashSales: Number(sh.cashSalesIdr) || 0,
-  qrisSales: Number(sh.qrisSalesIdr) || 0,
-  actualPhysicalCash:
-    Number(sh.actualPhysicalCashIdr) || Number(sh.expectedCashIdr) || 0,
-  difference: Number(sh.varianceIdr) || 0,
-  notes: sh.notes || "Shift kasir tersimpan.",
-  status:
+const formatTime = (value?: string | null) => {
+  if (!value) return "-";
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) return "-";
+  return parsed.toLocaleTimeString("id-ID", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+};
+
+export const mapApiShift = (
+  sh: Shift,
+  staffs: Staff[] = [],
+): ShiftLog => {
+  const status =
     sh.status === "open"
       ? "Sedang Berjalan"
-      : Number(sh.varianceIdr) === 0
-        ? "Selesai & Seimbang"
-        : "Selisih Kas",
-});
+      : sh.status === "variance" || Number(sh.varianceIdr) !== 0
+        ? "Selisih Kas"
+        : "Selesai & Seimbang";
+  const isOpen = sh.status === "open";
+  const cashierName =
+    sh.cashierStaffName ||
+    staffs.find((s) => s.id === sh.staffId)?.name ||
+    sh.openedByName ||
+    "-";
+  const startingCash = Number(sh.startingCashIdr) || 0;
+  const cashSales = Number(sh.cashSalesIdr) || 0;
+  const expectedCash = isOpen
+    ? startingCash + cashSales
+    : Number(sh.expectedCashIdr) || startingCash + cashSales;
+  const actualPhysicalCash = isOpen
+    ? null
+    : (sh.actualPhysicalCashIdr ?? sh.endingCashIdr ?? null);
+  const difference = isOpen ? null : (sh.varianceIdr ?? sh.differenceIdr ?? null);
+
+  return {
+    id: sh.id,
+    date: formatDate(sh.openedAt, "dd MMM yyyy"),
+    shiftName: sh.shiftName === "evening" ? "Shift Malam" : "Shift Pagi",
+    cashierName,
+    startingCash,
+    cashSales,
+    qrisSales: Number(sh.qrisSalesIdr) || 0,
+    expectedCash,
+    actualPhysicalCash:
+      actualPhysicalCash === null ? null : Number(actualPhysicalCash),
+    difference: difference === null ? null : Number(difference),
+    notes: sh.notes || "-",
+    status,
+    openedTime: formatTime(sh.openedAt),
+    closedTime: formatTime(sh.closedAt),
+  };
+};

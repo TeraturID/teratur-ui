@@ -1,8 +1,4 @@
 import React, { useState } from "react";
-import {
-  DEFAULT_NOTIFICATIONS,
-  type HeaderNotification,
-} from "./notifications";
 import { HeaderBar } from "./HeaderBar";
 import { NotificationPanel } from "./NotificationPanel";
 import { SidebarHeaderStyles } from "./headerStyles";
@@ -19,24 +15,6 @@ export const SidebarHeader: React.FC<SidebarHeaderProps> = ({
   colorBgContainer = "#ffffff",
 }) => {
   const [isNotifOpen, setIsNotifOpen] = useState(false);
-  const [notifications, setNotifications] =
-    useState<HeaderNotification[]>(DEFAULT_NOTIFICATIONS);
-
-  const unreadCount = notifications.filter((n) => !n.read).length;
-
-  const markAllRead = () => {
-    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
-  };
-
-  const markOneRead = (id: number) => {
-    setNotifications((prev) =>
-      prev.map((n) => (n.id === id ? { ...n, read: true } : n))
-    );
-  };
-
-  const clearAll = () => {
-    setNotifications([]);
-  };
 
   return (
     <>
@@ -45,18 +23,11 @@ export const SidebarHeader: React.FC<SidebarHeaderProps> = ({
         collapsed={collapsed}
         toggleCollapsed={toggleCollapsed}
         colorBgContainer={colorBgContainer}
-        unreadCount={unreadCount}
+        unreadCount={0}
         onOpenNotifications={() => setIsNotifOpen(true)}
       />
       {isNotifOpen && (
-        <NotificationPanel
-          notifications={notifications}
-          unreadCount={unreadCount}
-          onClose={() => setIsNotifOpen(false)}
-          onMarkAllRead={markAllRead}
-          onClearAll={clearAll}
-          onMarkOneRead={markOneRead}
-        />
+        <NotificationPanel onClose={() => setIsNotifOpen(false)} />
       )}
     </>
   );

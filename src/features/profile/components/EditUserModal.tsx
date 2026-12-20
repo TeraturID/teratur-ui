@@ -58,11 +58,11 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({
       <Form.Item
         name="email"
         label="Alamat Email"
-        rules={[{ required: true, type: "email", message: "Email tidak valid" }]}
+        extra="Email tidak dapat diubah dari halaman ini."
       >
         <Input
           prefix={<Mail className="w-4 h-4 text-[#525252]" />}
-          placeholder="email@domain.com"
+          disabled
         />
       </Form.Item>
       <Form.Item

@@ -1,54 +1,82 @@
-import { useState, type Dispatch, type FormEvent, type SetStateAction } from "react";
+import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
-import { INITIAL_HANDOVER_FORM } from "@/features/karyawan/data/karyawanData";
-import { formatRupiah } from "@/features/karyawan/utils/format";
-import type { HandoverForm, ShiftLog } from "@/features/karyawan/types";
+import { INITIAL_SHIFT_FORM } from "@/features/karyawan/utils/constants";
+import { getApiErrorMessage } from "@/shared/lib/apiResponse";
+import type { CloseShiftPayload, OpenShiftPayload } from "@/features/core/hooks/useShifts";
+import type { ShiftLog, ShiftForm } from "@/features/karyawan/types";
 
 interface UseShiftHandoverParams {
-  localShiftLogs: ShiftLog[];
-  setLocalShiftLogs: Dispatch<SetStateAction<ShiftLog[]>>;
+  activeShift: ShiftLog | null;
+  openShift: (payload: OpenShiftPayload) => Promise<unknown>;
+  closeShift: (payload: CloseShiftPayload) => Promise<unknown>;
   setIsShiftHandoverOpen: (open: boolean) => void;
 }
 
+interface CloseShiftResult {
+  varianceIdr?: number | null;
+  differenceIdr?: number | null;
+}
+
 export const useShiftHandover = ({
-  localShiftLogs,
-  setLocalShiftLogs,
+  activeShift,
+  openShift,
+  closeShift,
   setIsShiftHandoverOpen,
 }: UseShiftHandoverParams) => {
-  const [handoverForm, setHandoverForm] =
-    useState<HandoverForm>(INITIAL_HANDOVER_FORM);
+  const [shiftForm, setShiftForm] = useState<ShiftForm>(INITIAL_SHIFT_FORM);
 
-  const handleProcessShiftHandover = (e: FormEvent) => {
+  const handleProcessShiftHandover = async (e: FormEvent) => {
     e.preventDefault();
-    const systemExpectedCash = 500000 + 1480000; // 1.980.000
-    const diff = Number(handoverForm.physicalCashCount) - systemExpectedCash;
 
-    const newLog: ShiftLog = {
-      id: `SHF-${Date.now()}`,
-      date: "Hari ini (Selesai)",
-      shiftName: handoverForm.shiftName,
-      cashierName: handoverForm.cashierName,
-      startingCash: handoverForm.startingCash,
-      cashSales: 1480000,
-      qrisSales: 3250000,
-      actualPhysicalCash: Number(handoverForm.physicalCashCount),
-      difference: diff,
-      notes: handoverForm.notes || "Serah terima shift kasir berhasil.",
-      status: diff === 0 ? "Selesai & Seimbang" : "Selisih Kas",
-    };
-
-    setLocalShiftLogs([newLog, ...localShiftLogs]);
-    setIsShiftHandoverOpen(false);
-    if (diff === 0) {
-      toast.success(
-        "Serah terima shift selesai! Saldo uang fisik laci kasir SEIMBANG (Selisih Rp 0).",
-      );
-    } else {
-      toast.warning(
-        `Shift ditutup dengan selisih kas: ${formatRupiah(diff)}`,
+    try {
+      if (activeShift) {
+        const result = (await closeShift({
+          actualPhysicalCashIdr: Math.max(
+            0,
+            Math.round(Number(shiftForm.physicalCashCount) || 0),
+          ),
+          ...(shiftForm.notes.trim() ? { notes: shiftForm.notes.trim() } : {}),
+        })) as CloseShiftResult | undefined;
+        const diff = Number(result?.varianceIdr ?? result?.differenceIdr ?? 0);
+        if (diff === 0) {
+          toast.success("Shift ditutup dan kas laci seimbang.");
+        } else {
+          toast.warning(
+            `Shift ditutup dengan selisih kas Rp ${diff.toLocaleString("id-ID")}.`,
+          );
+        }
+      } else {
+        await openShift({
+          startingCashIdr: Math.max(
+            0,
+            Math.round(Number(shiftForm.startingCash) || 0),
+          ),
+          shiftName: shiftForm.shiftName,
+          ...(shiftForm.cashierStaffId
+            ? { cashierStaffId: shiftForm.cashierStaffId }
+            : {}),
+          ...(shiftForm.notes.trim() ? { notes: shiftForm.notes.trim() } : {}),
+        });
+        toast.success("Shift kasir berhasil dibuka.");
+      }
+      setIsShiftHandoverOpen(false);
+      setShiftForm(INITIAL_SHIFT_FORM);
+    } catch (error) {
+      toast.error(
+        getApiErrorMessage(
+          error,
+          activeShift
+            ? "Gagal menutup shift kasir."
+            : "Gagal membuka shift kasir.",
+        ),
       );
     }
   };
 
-  return { handoverForm, setHandoverForm, handleProcessShiftHandover };
+  return {
+    shiftForm,
+    setShiftForm,
+    resetShiftForm: () => setShiftForm(INITIAL_SHIFT_FORM),
+    handleProcessShiftHandover,
+  };
 };

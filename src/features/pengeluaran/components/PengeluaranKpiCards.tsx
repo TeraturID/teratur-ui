@@ -1,11 +1,6 @@
 import React from "react";
-import {
-  AlertCircle,
-  Calendar,
-  TrendingDown,
-  Wallet,
-} from "lucide-react";
-import { rupiah, yesterday } from "@/features/pengeluaran/data/constants";
+import { AlertCircle, Calendar, TrendingDown, Wallet } from "lucide-react";
+import { rupiah } from "@/features/pengeluaran/data/constants";
 import type { PengeluaranItem } from "@/features/pengeluaran/types";
 
 interface PengeluaranKpiCardsProps {
@@ -54,9 +49,7 @@ export const PengeluaranKpiCards: React.FC<PengeluaranKpiCardsProps> = ({
         <p className="text-sm sm:text-lg font-black text-[#0A0A0A] leading-tight">
           {rupiah(totalKemarin)}
         </p>
-        <p className="text-[10px] text-[#525252]">
-          {data.filter((d) => d.tanggal === yesterday).length} transaksi
-        </p>
+        <p className="text-[10px] text-[#525252]">Total pengeluaran kemarin</p>
       </div>
 
       <div className="bg-white p-4 rounded-xl border border-[#FCA5A5] shadow-sm flex flex-col gap-1.5">
@@ -72,15 +65,14 @@ export const PengeluaranKpiCards: React.FC<PengeluaranKpiCardsProps> = ({
           {rupiah(totalBelumBayar)}
         </p>
         <p className="text-[10px] text-[#D97706] font-medium">
-          {data.filter((d) => d.statusBayar === "Belum Bayar").length} item
-          perlu dibayar
+          Total belum dibayar
         </p>
       </div>
 
       <div className="bg-white p-4 rounded-xl border border-[#E2E2E2] shadow-sm flex flex-col gap-1.5">
         <div className="flex items-center justify-between">
           <p className="text-[10px] sm:text-xs text-[#525252] font-bold uppercase tracking-wide">
-            Total Semua
+            Total Ditampilkan
           </p>
           <div className="p-1.5 bg-[#ECFAE9] rounded-lg">
             <Wallet className="w-3.5 h-3.5 text-[#1D7F0E]" />
@@ -90,7 +82,7 @@ export const PengeluaranKpiCards: React.FC<PengeluaranKpiCardsProps> = ({
           {rupiah(data.reduce((s, d) => s + d.totalHarga, 0))}
         </p>
         <p className="text-[10px] text-[#525252]">
-          {data.length} total transaksi
+          {data.length} transaksi tampil
         </p>
       </div>
     </div>

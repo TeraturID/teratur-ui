@@ -4,6 +4,7 @@ import { HelmetProvider } from "react-helmet-async";
 import { Toaster } from "sonner";
 import { LoadingSkeleton } from "@/shared/ui/LoadingSkeleton";
 import { setUnauthorizedHandler } from "@/shared/lib/apiClient";
+import { ROUTES } from "@/shared/constants/routes";
 import { PwaRuntime } from "@/shared/pwa";
 import { router } from "@/app/router";
 
@@ -17,7 +18,7 @@ const queryClient = new QueryClient({
 });
 
 setUnauthorizedHandler(() => {
-  router.navigate('/login');
+  router.navigate(ROUTES.AUTH.LOGIN, { replace: true });
 });
 
 interface AppProvidersProps {

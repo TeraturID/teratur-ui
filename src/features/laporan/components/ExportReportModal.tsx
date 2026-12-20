@@ -1,54 +1,30 @@
-import React, { useEffect, useRef, useState } from "react";
-import { Modal, Radio, Checkbox, Button, Progress } from "antd";
+import React, { useState } from "react";
+import { Modal, Radio, Button, Progress } from "antd";
 import { Download, FileSpreadsheet, FileText } from "lucide-react";
 import { toast } from "sonner";
+import { format } from "date-fns";
+import { id as localeId } from "date-fns/locale";
+import { getApiErrorMessage } from "@/shared/lib/apiResponse";
+import { useExportSales } from "@/features/laporan/hooks/useReports";
+import {
+  buildExportDateRange,
+  pollExportJob,
+  type ExportRangeOption,
+} from "@/features/laporan/utils/exportHelpers";
+import type { OrderType, PaymentMethod } from "@/shared/types/api";
 
 interface ExportReportModalProps {
   open: boolean;
   onClose: () => void;
   reportTitle: string;
-  defaultFormat?: "xlsx" | "csv" | "pdf";
+  defaultFormat?: "xlsx" | "pdf";
   totalRows: number;
-}
-
-const useExportProgress = (
-  format: "xlsx" | "csv" | "pdf",
-  reportTitle: string,
-  onClose: () => void,
-) => {
-  const [isExporting, setIsExporting] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const timersRef = useRef<number[]>([]);
-
-  useEffect(
-    () => () => {
-      timersRef.current.forEach((id) => window.clearTimeout(id));
-      timersRef.current = [];
-    },
-    [],
-  );
-
-  const handleStartExport = () => {
-    timersRef.current.forEach((id) => window.clearTimeout(id));
-    timersRef.current = [];
-    setIsExporting(true);
-    setProgress(15);
-
-    const timer1 = window.setTimeout(() => setProgress(60), 400);
-    const timer2 = window.setTimeout(() => setProgress(100), 900);
-    const timer3 = window.setTimeout(() => {
-      setIsExporting(false);
-      setProgress(0);
-      onClose();
-      toast.success(
-        `File ${reportTitle} (${format.toUpperCase()}) berhasil digenerate dan diunduh!`,
-      );
-    }, 1200);
-    timersRef.current.push(timer1, timer2, timer3);
+  filters?: {
+    search?: string;
+    paymentMethod?: PaymentMethod;
+    orderType?: OrderType;
   };
-
-  return { isExporting, progress, handleStartExport };
-};
+}
 
 export const ExportReportModal: React.FC<ExportReportModalProps> = ({
   open,
@@ -56,15 +32,51 @@ export const ExportReportModal: React.FC<ExportReportModalProps> = ({
   reportTitle,
   defaultFormat = "xlsx",
   totalRows,
+  filters,
 }) => {
-  const [format, setFormat] = useState<"xlsx" | "csv" | "pdf">(defaultFormat);
-  const [range, setRange] = useState<"today" | "week" | "month" | "all">("month");
-  const [includeDetails, setIncludeDetails] = useState(true);
-  const { isExporting, progress, handleStartExport } = useExportProgress(
-    format,
-    reportTitle,
-    onClose,
-  );
+  const [fileFormat, setFileFormat] = useState<"xlsx" | "pdf">(defaultFormat);
+  const [range, setRange] = useState<ExportRangeOption>("month");
+  const [isExporting, setIsExporting] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const exportSales = useExportSales();
+
+  const monthLabel = format(new Date(), "MMMM yyyy", { locale: localeId });
+
+  const handleStartExport = async () => {
+    setIsExporting(true);
+    setProgress(20);
+    try {
+      const created = await exportSales.mutateAsync({
+        format: fileFormat,
+        search: filters?.search,
+        paymentMethod: filters?.paymentMethod,
+        orderType: filters?.orderType,
+        ...buildExportDateRange(range),
+      });
+      setProgress(50);
+      const job = await pollExportJob(created.jobId, setProgress);
+      setProgress(100);
+
+      if (job.status === "failed") {
+        toast.error("Gagal membuat file ekspor. Silakan coba lagi.");
+      } else if (job.status === "done" && job.downloadUrl) {
+        window.open(job.downloadUrl, "_blank", "noopener,noreferrer");
+        toast.success(
+          `File ${reportTitle} (${fileFormat.toUpperCase()}) berhasil dibuat.`,
+        );
+      } else {
+        toast.info(
+          "Permintaan ekspor diproses, tetapi berkas unduhan belum tersedia dari server.",
+        );
+      }
+      onClose();
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, "Gagal mengekspor laporan."));
+    } finally {
+      setIsExporting(false);
+      setProgress(0);
+    }
+  };
 
   return (
     <Modal
@@ -80,17 +92,16 @@ export const ExportReportModal: React.FC<ExportReportModalProps> = ({
       destroyOnClose
     >
       <div className="space-y-4 pt-2">
-        {/* Format Selection */}
         <div>
           <label className="block text-xs font-bold uppercase tracking-wider text-[#525252] mb-2">
             Pilih Format File
           </label>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 gap-3">
             <button
               type="button"
-              onClick={() => setFormat("xlsx")}
+              onClick={() => setFileFormat("xlsx")}
               className={`p-3 rounded-xl border text-center transition cursor-pointer flex flex-col items-center gap-1 ${
-                format === "xlsx"
+                fileFormat === "xlsx"
                   ? "border-[#1D7F0E] bg-[#ECFAE9]/50 text-[#1D7F0E] font-bold shadow-xs"
                   : "border-[#E2E2E2] text-[#525252] hover:bg-[#F6F6F6]"
               }`}
@@ -101,22 +112,9 @@ export const ExportReportModal: React.FC<ExportReportModalProps> = ({
 
             <button
               type="button"
-              onClick={() => setFormat("csv")}
+              onClick={() => setFileFormat("pdf")}
               className={`p-3 rounded-xl border text-center transition cursor-pointer flex flex-col items-center gap-1 ${
-                format === "csv"
-                  ? "border-[#0066FF] bg-[#EBF3FF]/50 text-[#0066FF] font-bold shadow-xs"
-                  : "border-[#E2E2E2] text-[#525252] hover:bg-[#F6F6F6]"
-              }`}
-            >
-              <FileSpreadsheet className="w-5 h-5 text-[#0066FF]" />
-              <span className="text-xs">CSV (.csv)</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setFormat("pdf")}
-              className={`p-3 rounded-xl border text-center transition cursor-pointer flex flex-col items-center gap-1 ${
-                format === "pdf"
+                fileFormat === "pdf"
                   ? "border-[#DC2626] bg-rose-50/50 text-[#DC2626] font-bold shadow-xs"
                   : "border-[#E2E2E2] text-[#525252] hover:bg-[#F6F6F6]"
               }`}
@@ -127,7 +125,6 @@ export const ExportReportModal: React.FC<ExportReportModalProps> = ({
           </div>
         </div>
 
-        {/* Rentang Waktu */}
         <div>
           <label className="block text-xs font-bold uppercase tracking-wider text-[#525252] mb-2">
             Rentang Periode Laporan
@@ -139,38 +136,33 @@ export const ExportReportModal: React.FC<ExportReportModalProps> = ({
           >
             <Radio.Button value="today">Hari Ini</Radio.Button>
             <Radio.Button value="week">7 Hari Terakhir</Radio.Button>
-            <Radio.Button value="month">Bulan Ini (Agustus 2026)</Radio.Button>
+            <Radio.Button value="month">Bulan Ini ({monthLabel})</Radio.Button>
             <Radio.Button value="all">Semua Data</Radio.Button>
           </Radio.Group>
         </div>
 
-        {/* Options */}
-        <div className="bg-[#F6F6F6] p-3 rounded-xl border border-[#E2E2E2]/80 space-y-2">
-          <Checkbox
-            checked={includeDetails}
-            onChange={(e) => setIncludeDetails(e.target.checked)}
-          >
-            <span className="text-xs text-[#525252] font-medium">
-              Sertakan rincian item transaksi & rekapitulasi pembayaran
-            </span>
-          </Checkbox>
-          <div className="text-[11px] text-[#525252] pl-6">
-            Estimasi data yang akan diekspor: ~{totalRows} baris transaksi.
+        <div className="bg-[#F6F6F6] p-3 rounded-xl border border-[#E2E2E2]/80">
+          <div className="text-[11px] text-[#525252]">
+            Data pada filter aktif saat ini: {totalRows} baris transaksi. Filter
+            pencarian dan metode pembayaran yang aktif akan disertakan pada
+            permintaan ekspor.
           </div>
         </div>
 
-        {/* Export Progress Bar */}
         {isExporting && (
           <div className="space-y-1.5 py-2">
             <div className="flex justify-between text-xs text-[#525252] font-medium">
-              <span>Menyiapkan file...</span>
+              <span>Memproses permintaan ekspor...</span>
               <span>{progress}%</span>
             </div>
-            <Progress percent={progress} showInfo={false} strokeColor="#0066FF" />
+            <Progress
+              percent={progress}
+              showInfo={false}
+              strokeColor="#0066FF"
+            />
           </div>
         )}
 
-        {/* Footer Actions */}
         <div className="flex justify-end gap-2 pt-3 border-t border-[#E2E2E2]">
           <Button onClick={onClose} disabled={isExporting}>
             Batal
@@ -182,7 +174,7 @@ export const ExportReportModal: React.FC<ExportReportModalProps> = ({
             icon={<Download className="w-4 h-4" />}
             style={{ backgroundColor: "#0066FF", borderColor: "#0066FF" }}
           >
-            Download Laporan ({format.toUpperCase()})
+            Download Laporan ({fileFormat.toUpperCase()})
           </Button>
         </div>
       </div>

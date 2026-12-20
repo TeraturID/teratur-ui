@@ -4,6 +4,8 @@ import type { BahanBakuItem } from "@/features/master-data/types";
 
 interface MasterBahanBakuTableProps {
   isLoading: boolean;
+  isError: boolean;
+  onRetry: () => void;
   filteredData: BahanBakuItem[];
   rupiah: (val: number) => string;
   onEdit: (item: BahanBakuItem) => void;
@@ -12,6 +14,8 @@ interface MasterBahanBakuTableProps {
 
 export const MasterBahanBakuTable: React.FC<MasterBahanBakuTableProps> = ({
   isLoading,
+  isError,
+  onRetry,
   filteredData,
   rupiah,
   onEdit,
@@ -33,7 +37,19 @@ export const MasterBahanBakuTable: React.FC<MasterBahanBakuTableProps> = ({
           </tr>
         </thead>
         <tbody className="divide-y divide-[#E2E2E2]">
-          {isLoading ? (
+          {isError ? (
+            <tr>
+              <td colSpan={8} className="px-5 py-8 text-center text-[#525252]">
+                Gagal memuat data bahan baku.{" "}
+                <button
+                  onClick={onRetry}
+                  className="text-[#0066FF] font-bold hover:underline cursor-pointer"
+                >
+                  Coba lagi
+                </button>
+              </td>
+            </tr>
+          ) : isLoading ? (
             <tr>
               <td colSpan={8} className="px-5 py-8 text-center text-[#525252]">
                 Memuat data bahan baku dari server...

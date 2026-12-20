@@ -1,16 +1,14 @@
-import { useState, type Dispatch, type SetStateAction } from "react";
+import { useState } from "react";
 import { Form } from "antd";
 import { toast } from "sonner";
-import type { Ingredient, Uom } from "@/shared/types/api";
+import type { Ingredient } from "@/shared/types/api";
+import { getApiErrorMessage } from "@/shared/lib/apiResponse";
 import type { RecordWastePayload } from "@/features/inventori/hooks/useWastes";
 import type { WasteFormValues, WasteItem } from "@/features/inventori/types";
 
 interface Params {
   recordWaste: (payload: RecordWastePayload) => Promise<unknown>;
   ingredients: Ingredient[];
-  wastes: WasteItem[];
-  localWastes: WasteItem[];
-  setLocalWastes: Dispatch<SetStateAction<WasteItem[]>>;
 }
 
 const REASON_TO_API_MAP: Record<
@@ -23,50 +21,32 @@ const REASON_TO_API_MAP: Record<
   Hilang: "lost",
 };
 
-export const useWasteActions = ({
-  recordWaste,
-  ingredients,
-  wastes,
-  localWastes,
-  setLocalWastes,
-}: Params) => {
+export const useWasteActions = ({ recordWaste, ingredients }: Params) => {
   const [isWasteModalOpen, setIsWasteModalOpen] = useState(false);
   const [wasteForm] = Form.useForm<WasteFormValues>();
 
   const handleAddWaste = async (values: WasteFormValues) => {
+    const ingredient = ingredients.find((i) => i.id === values.ingredientId);
+    if (!ingredient) {
+      toast.error("Bahan baku yang dipilih tidak ditemukan.");
+      return;
+    }
+
     try {
-      const targetIng = ingredients.find((i) =>
-        i.name
-          .toLowerCase()
-          .includes((values.namaBarang || "").toLowerCase()),
-      );
       await recordWaste({
         itemType: "ingredient",
-        itemId: targetIng?.id || "temp-waste-id",
-        qty: Number(values.jumlah) || 1,
-        uom: (values.satuan as Uom) || "pcs",
+        itemId: ingredient.id,
+        qty: Number(values.jumlah) || 0,
+        uom: ingredient.uom,
         reason: REASON_TO_API_MAP[values.alasan] || "damaged",
-        lossIdr: Number(values.kerugianRp) || 0,
+        lossIdr: Math.round(Number(values.kerugianRp) || 0),
       });
-      toast.success(
-        "Barang rusak/kadaluwarsa berhasil dicatat ke sistem!",
-      );
-    } catch {
-      const newItem: WasteItem = {
-        id: `WST-00${wastes.length + 1}`,
-        tanggal: "Hari ini",
-        namaBarang: values.namaBarang,
-        jumlah: values.jumlah,
-        satuan: values.satuan,
-        alasan: values.alasan,
-        kerugianRp: values.kerugianRp,
-        petugas: "Julian Firmansyah",
-      };
-      setLocalWastes([newItem, ...localWastes]);
-      toast.info("Data waste disimpan secara lokal.");
+      toast.success("Barang rusak/kadaluwarsa berhasil dicatat ke sistem!");
+      setIsWasteModalOpen(false);
+      wasteForm.resetFields();
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, "Gagal mencatat waste."));
     }
-    setIsWasteModalOpen(false);
-    wasteForm.resetFields();
   };
 
   return {

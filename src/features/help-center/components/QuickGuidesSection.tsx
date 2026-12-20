@@ -1,8 +1,11 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import { BookOpen, FileText } from "lucide-react";
 import { GUIDES } from "@/features/help-center/data/quickGuides";
 
 export const QuickGuidesSection: React.FC = () => {
+  const navigate = useNavigate();
+
   return (
     <div className="bg-white p-6 rounded-2xl border border-[#E2E2E2] shadow-sm space-y-4">
       <div className="flex items-center gap-2">
@@ -14,9 +17,11 @@ export const QuickGuidesSection: React.FC = () => {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {GUIDES.map((g) => (
-          <div
+          <button
             key={g.id}
-            className="p-4 rounded-xl border border-[#E2E2E2] bg-[#F6F6F6] hover:bg-white hover:shadow-sm hover:border-[#0066FF]/30 hover:-translate-y-0.5 transition-[translate,background-color,border-color,box-shadow] duration-200 ease-out space-y-2 cursor-pointer group"
+            type="button"
+            onClick={() => navigate(g.route)}
+            className="text-left p-4 rounded-xl border border-[#E2E2E2] bg-[#F6F6F6] hover:bg-white hover:shadow-sm hover:border-[#0066FF]/30 hover:-translate-y-0.5 transition-[translate,background-color,border-color,box-shadow] duration-200 ease-out space-y-2 cursor-pointer group"
           >
             <div className="flex items-center justify-between">
               <div className={`p-2 rounded-xl text-xs font-bold ${g.iconColor}`}>
@@ -32,7 +37,7 @@ export const QuickGuidesSection: React.FC = () => {
             <p className="text-[11px] text-[#525252] leading-relaxed">
               {g.description}
             </p>
-          </div>
+          </button>
         ))}
       </div>
     </div>

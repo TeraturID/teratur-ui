@@ -1,18 +1,15 @@
 import { useState } from "react";
 import { Form, message } from "antd";
 import { useInventory } from "@/features/inventori/hooks/useInventory";
-import { INITIAL_INVENTORY } from "@/features/inventori/data/masterInventory";
 import { mapApiInventoryItem } from "@/features/inventori/utils/inventoryMappers";
+import { getApiErrorMessage } from "@/shared/lib/apiResponse";
 import type { ItemType } from "@/shared/types/api";
 import type {
   InventoryItem,
-  InventoryStockStatus,
   StockAdjustmentFormValues,
 } from "@/features/inventori/types";
 
 export const useMasterInventory = () => {
-  const [localInventory, setLocalInventory] =
-    useState<InventoryItem[]>(INITIAL_INVENTORY);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTipe, setSelectedTipe] = useState<string>("All");
   const [isStockModalOpen, setIsStockModalOpen] = useState(false);
@@ -24,12 +21,13 @@ export const useMasterInventory = () => {
     selectedTipe === "Bahan Baku"
       ? "ingredient"
       : selectedTipe === "Barang Jadi / Produk"
-      ? "finished_good"
-      : undefined;
+        ? "finished_good"
+        : undefined;
 
   const {
     inventory: beInventory,
     isLoading,
+    isError,
     createAdjustment,
     isCreatingAdjustment,
   } = useInventory({
@@ -37,10 +35,9 @@ export const useMasterInventory = () => {
     itemType: itemTypeParam,
   });
 
-  const displayInventory: InventoryItem[] =
-    beInventory && beInventory.length > 0
-      ? beInventory.map(mapApiInventoryItem)
-      : localInventory;
+  const displayInventory: InventoryItem[] = beInventory.map(
+    mapApiInventoryItem,
+  );
 
   const filteredInventory = displayInventory.filter((item) => {
     const matchSearch =
@@ -52,46 +49,29 @@ export const useMasterInventory = () => {
 
   const handleStockAdjustment = async (values: StockAdjustmentFormValues) => {
     const targetItem = displayInventory.find((i) => i.sku === values.sku);
+    if (!targetItem) {
+      message.error("Barang inventaris yang dipilih tidak ditemukan.");
+      return;
+    }
     const direction = values.jenis === "MASUK" ? "in" : "out";
 
     try {
-      if (targetItem) {
-        await createAdjustment({
-          itemType:
-            targetItem.tipe === "Bahan Baku" ? "ingredient" : "finished_good",
-          itemId: targetItem.id,
-          direction,
-          qty: Number(values.jumlah) || 1,
-          notes: values.catatan,
-        });
-        message.success("Adjustment stok berhasil disimpan ke server!");
-      }
-    } catch {
-      const updated = localInventory.map((item) => {
-        if (item.sku === values.sku) {
-          const newStok =
-            values.jenis === "MASUK"
-              ? item.stokFisik + values.jumlah
-              : Math.max(0, item.stokFisik - values.jumlah);
-          let newStatus: InventoryStockStatus = "Aman";
-          if (newStok === 0) newStatus = "Kritis / Habis";
-          else if (newStok <= item.stokMinimum) newStatus = "Menipis";
-
-          return {
-            ...item,
-            stokFisik: newStok,
-            stokTersedia: newStok,
-            statusStok: newStatus,
-          };
-        }
-        return item;
+      await createAdjustment({
+        itemType:
+          targetItem.tipe === "Bahan Baku" ? "ingredient" : "finished_good",
+        itemId: targetItem.id,
+        direction,
+        qty: Number(values.jumlah) || 1,
+        notes: values.catatan,
       });
-      setLocalInventory(updated);
-      message.info("Penyesuaian stok disimpan secara lokal.");
+      message.success("Adjustment stok berhasil disimpan ke server!");
+      setIsStockModalOpen(false);
+      form.resetFields();
+    } catch (error) {
+      message.error(
+        getApiErrorMessage(error, "Gagal menyimpan adjustment stok."),
+      );
     }
-
-    setIsStockModalOpen(false);
-    form.resetFields();
   };
 
   const openAdjustment = (item: InventoryItem) => {
@@ -108,6 +88,7 @@ export const useMasterInventory = () => {
     displayInventory,
     filteredInventory,
     isLoading,
+    isError,
     isCreatingAdjustment,
     searchQuery,
     setSearchQuery,

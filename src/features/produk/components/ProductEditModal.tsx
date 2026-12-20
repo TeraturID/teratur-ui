@@ -1,5 +1,5 @@
 import React from "react";
-import { Modal, Form, Input, InputNumber, Select, Switch, type FormInstance } from "antd";
+import { Modal, Form, Input, InputNumber, Switch, type FormInstance } from "antd";
 import type { ProductEditFormValues } from "@/features/produk/types";
 
 interface ProductEditModalProps {
@@ -27,13 +27,7 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
           <Input placeholder="Contoh: Es Kopi Susu Pandan" />
         </Form.Item>
         <Form.Item name="kategori" label="Kategori" rules={[{ required: true, message: "Wajib diisi" }]}>
-          <Select>
-            <Select.Option value="Coffee">Coffee</Select.Option>
-            <Select.Option value="Non-Coffee">Non-Coffee</Select.Option>
-            <Select.Option value="Pastry">Pastry</Select.Option>
-            <Select.Option value="Ready to Drink">Ready to Drink</Select.Option>
-            <Select.Option value="Food">Food / Makanan Utama</Select.Option>
-          </Select>
+          <Input placeholder="Contoh: Coffee, Non-Coffee, Pastry" />
         </Form.Item>
         <Form.Item name="hargaJual" label="Harga Jual (Rp)" rules={[{ required: true, message: "Wajib diisi" }]}>
           <InputNumber className="w-full" min={0} step={500} />

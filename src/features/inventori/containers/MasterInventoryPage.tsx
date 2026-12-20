@@ -1,4 +1,5 @@
 import React from "react";
+import { Alert } from "antd";
 import { MainLayout } from "@/app/layouts/MainLayout";
 import { useMasterInventory } from "@/features/inventori/hooks/useMasterInventory";
 import { InventoryHeader } from "@/features/inventori/components/InventoryHeader";
@@ -26,6 +27,14 @@ export const MasterInventoryPage: React.FC = () => {
           selectedTipe={inventory.selectedTipe}
           onTipeChange={inventory.setSelectedTipe}
         />
+        {inventory.isError && (
+          <Alert
+            type="error"
+            showIcon
+            message="Gagal memuat data persediaan dari server."
+            className="rounded-xl"
+          />
+        )}
         <InventoryTable
           items={inventory.filteredInventory}
           isLoading={inventory.isLoading}

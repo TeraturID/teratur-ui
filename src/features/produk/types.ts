@@ -19,22 +19,14 @@ export interface MarginInfo {
   label: string;
 }
 
-export interface MockProductItem {
+export interface ProductItem {
   id: string;
   sku: string;
   nama: string;
   kategori: string;
   hargaJual: number;
-  hppEstimasi: number;
-  marginPersen: number;
   status: "Aktif" | "Nonaktif";
-  jenis: "Diracik saat order" | "Barang Jadi / Siap Jual";
-  resep: {
-    namaBahan: string;
-    qty: number;
-    satuan: string;
-    biayaSubtotal: number;
-  }[];
+  jenis: "Diracik saat order" | "Barang Jadi / Siap Jual" | "Pre-Order";
 }
 
 export interface ProductEditFormValues {

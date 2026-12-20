@@ -6,7 +6,7 @@ interface ProdukRecipeCardProps {
   rows: RecipeRow[];
   bahanDB: BahanDbItem[];
   rupiah: (n: number) => string;
-  getBahan: (skuCode: string) => BahanDbItem;
+  getBahan: (skuCode: string) => BahanDbItem | undefined;
   onAddRow: () => void;
   onUpdateRow: (id: number, key: "bahanSku" | "qty", value: string) => void;
   onRemoveRow: (id: number) => void;

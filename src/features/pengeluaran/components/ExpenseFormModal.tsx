@@ -1,8 +1,7 @@
 import React from "react";
 import { Modal } from "antd";
-import { FileText, ShoppingCart, Sparkles } from "lucide-react";
+import { ShoppingCart } from "lucide-react";
 import { ManualExpenseForm } from "@/features/pengeluaran/components/ManualExpenseForm";
-import { AiScanTab } from "@/features/pengeluaran/components/AiScanTab";
 import type { PengeluaranModalState } from "@/features/pengeluaran/hooks/usePengeluaranModal";
 
 interface ExpenseFormModalProps {
@@ -12,32 +11,24 @@ interface ExpenseFormModalProps {
 export const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
   modal,
 }) => {
-  const { activeTab, scanStep, isModalOpen } = modal;
+  const { isModalOpen } = modal;
 
   return (
     <Modal
       title={
         <div className="flex items-center justify-between pb-3 border-b border-[#E2E2E2]">
           <div className="flex items-center gap-2">
-            {activeTab === "ai_scan" ? (
-              <div className="p-1.5 bg-[#EBF3FF] text-[#0066FF] rounded-lg">
-                <Sparkles className="w-5 h-5" />
-              </div>
-            ) : (
-              <div className="p-1.5 bg-[#FEE2E2] text-[#DC2626] rounded-lg">
-                <ShoppingCart className="w-5 h-5" />
-              </div>
-            )}
+            <div className="p-1.5 bg-[#FEE2E2] text-[#DC2626] rounded-lg">
+              <ShoppingCart className="w-5 h-5" />
+            </div>
             <div>
               <span className="font-black text-[#0A0A0A] text-base">
-                {activeTab === "ai_scan"
-                  ? "Scan Struk AI — Human-in-the-Loop"
-                  : "Catat Pengeluaran Baru (Manual)"}
+                {modal.editingId
+                  ? "Edit Pengeluaran"
+                  : "Catat Pengeluaran Baru"}
               </span>
               <p className="text-[11px] text-[#525252] font-normal">
-                {activeTab === "ai_scan"
-                  ? "Foto struk diunggah → AI ekstrak data sementara → Verifikasi kasir sebelum disimpan."
-                  : "Formulir manual pencatatan kas keluar harian."}
+                Formulir pencatatan kas keluar harian.
               </p>
             </div>
           </div>
@@ -47,46 +38,18 @@ export const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
       onCancel={modal.closeModal}
       footer={null}
       destroyOnClose
-      width={activeTab === "ai_scan" && scanStep === "verify" ? 880 : 640}
+      width={640}
     >
-      <div className="flex bg-[#F6F6F6] p-1 rounded-xl mt-3 mb-4">
-        <button
-          type="button"
-          onClick={() => modal.setActiveTab("manual")}
-          className={`flex-1 flex items-center justify-center gap-2 py-2 text-xs font-bold rounded-lg transition ${
-            activeTab === "manual"
-              ? "bg-white text-[#DC2626] shadow-sm"
-              : "text-[#525252] hover:text-[#0A0A0A]"
-          }`}
-        >
-          <FileText className="w-3.5 h-3.5" />
-          Input Manual
-        </button>
-        <button
-          type="button"
-          onClick={() => modal.setActiveTab("ai_scan")}
-          className={`flex-1 flex items-center justify-center gap-2 py-2 text-xs font-bold rounded-lg transition ${
-            activeTab === "ai_scan"
-              ? "bg-[#0066FF] text-white shadow-sm"
-              : "text-[#525252] hover:text-[#0066FF]"
-          }`}
-        >
-          <Sparkles className="w-3.5 h-3.5" />
-          ✨ Scan Struk AI (Auto-Fill)
-        </button>
-      </div>
-
-      {activeTab === "manual" && (
+      <div className="mt-3">
         <ManualExpenseForm
           form={modal.form}
           calcTotal={modal.calcTotal}
+          isSaving={modal.isSaving}
           onFinish={modal.handleFinish}
           onValuesChange={modal.handleFormValuesChange}
-          onCancel={() => modal.setIsModalOpen(false)}
+          onCancel={modal.closeModal}
         />
-      )}
-
-      {activeTab === "ai_scan" && <AiScanTab modal={modal} />}
+      </div>
     </Modal>
   );
 };

@@ -1,35 +1,31 @@
 import React from "react";
-import { Button, Modal, Radio } from "antd";
-import { CreditCard, QrCode } from "lucide-react";
+import { Button, Modal } from "antd";
+import { Info } from "lucide-react";
+import { PLAN_TIERS } from "@/features/billing/data/billingPlans";
 
 interface UpgradePlanModalProps {
   open: boolean;
   planName: string;
   billingCycle: "monthly" | "annually";
-  paymentMethod: string;
-  onPaymentMethodChange: (method: string) => void;
   onClose: () => void;
-  onProcess: () => void;
 }
 
 export const UpgradePlanModal: React.FC<UpgradePlanModalProps> = ({
   open,
   planName,
   billingCycle,
-  paymentMethod,
-  onPaymentMethodChange,
   onClose,
-  onProcess,
 }) => {
-  let total = "Rp 149.000";
-  if (planName === "Enterprise Scale") {
-    total =
-      billingCycle === "monthly" ? "Rp 899.000" : "Rp 8.628.000 / thn";
-  }
+  const tier = PLAN_TIERS.find((plan) => plan.name === planName);
+  const price = tier
+    ? billingCycle === "monthly"
+      ? tier.monthly
+      : tier.annual
+    : "-";
 
   return (
     <Modal
-      title={`Konfirmasi Upgrade Paket: ${planName}`}
+      title={`Ajukan Upgrade Paket: ${planName || "-"}`}
       open={open}
       onCancel={onClose}
       footer={null}
@@ -38,7 +34,7 @@ export const UpgradePlanModal: React.FC<UpgradePlanModalProps> = ({
         <div className="p-4 bg-[#F6F6F6] rounded-xl border border-[#E2E2E2]/80 text-xs space-y-1.5">
           <div className="flex justify-between">
             <span className="text-[#525252]">Paket yang dipilih:</span>
-            <span className="font-bold text-[#0A0A0A]">{planName}</span>
+            <span className="font-bold text-[#0A0A0A]">{planName || "-"}</span>
           </div>
           <div className="flex justify-between">
             <span className="text-[#525252]">Siklus Penagihan:</span>
@@ -49,54 +45,30 @@ export const UpgradePlanModal: React.FC<UpgradePlanModalProps> = ({
             </span>
           </div>
           <div className="flex justify-between border-t border-[#E2E2E2] pt-2 text-sm font-extrabold text-[#0A0A0A]">
-            <span>Total Tagihan:</span>
-            <span className="text-[#0066FF]">{total}</span>
+            <span>Estimasi Biaya:</span>
+            <span className="text-[#0066FF]">{price} / bulan</span>
           </div>
         </div>
 
-        <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-[#525252] mb-2">
-            Pilih Metode Pembayaran
-          </label>
-          <Radio.Group
-            value={paymentMethod}
-            onChange={(e) => onPaymentMethodChange(e.target.value)}
-            className="flex flex-col gap-2 w-full"
-          >
-            <div className="border border-[#E2E2E2] rounded-xl p-3 flex items-center justify-between transition-[border-color,background-color] duration-200 hover:border-[#0066FF]/30 hover:bg-[#F6F6F6]/60">
-              <Radio value="bca_va">BCA Virtual Account (Otomatis)</Radio>
-              <span className="text-[10px] font-bold text-[#525252]">
-                Verifikasi Instan
-              </span>
-            </div>
-            <div className="border border-[#E2E2E2] rounded-xl p-3 flex items-center justify-between transition-[border-color,background-color] duration-200 hover:border-[#0066FF]/30 hover:bg-[#F6F6F6]/60">
-              <Radio value="mandiri_va">Mandiri Livin Virtual Account</Radio>
-              <span className="text-[10px] font-bold text-[#525252]">
-                Verifikasi Instan
-              </span>
-            </div>
-            <div className="border border-[#E2E2E2] rounded-xl p-3 flex items-center justify-between transition-[border-color,background-color] duration-200 hover:border-[#0066FF]/30 hover:bg-[#F6F6F6]/60">
-              <Radio value="qris">QRIS / GoPay / ShopeePay</Radio>
-              <QrCode className="w-4 h-4 text-[#525252]" />
-            </div>
-            <div className="border border-[#E2E2E2] rounded-xl p-3 flex items-center justify-between transition-[border-color,background-color] duration-200 hover:border-[#0066FF]/30 hover:bg-[#F6F6F6]/60">
-              <Radio value="cc">
-                Kartu Kredit / Debit Visa & Mastercard
-              </Radio>
-              <CreditCard className="w-4 h-4 text-[#525252]" />
-            </div>
-          </Radio.Group>
+        <div className="flex items-start gap-2.5 p-4 bg-[#EBF3FF] border border-[#EBF3FF] rounded-xl text-[#0052CC]">
+          <Info className="w-4 h-4 shrink-0 mt-0.5" />
+          <p className="text-xs leading-relaxed">
+            Pembayaran dan perubahan paket secara mandiri belum tersedia di
+            aplikasi. Hubungi tim dukungan Teratur melalui email untuk
+            menyelesaikan proses upgrade paket Anda.
+          </p>
         </div>
 
         <div className="flex justify-end gap-2 pt-3 border-t border-[#E2E2E2]">
-          <Button onClick={onClose}>Batal</Button>
-          <Button
-            type="primary"
-            onClick={onProcess}
-            style={{ backgroundColor: "#0066FF", borderColor: "#0066FF" }}
-          >
-            Lanjutkan Pembayaran
-          </Button>
+          <Button onClick={onClose}>Tutup</Button>
+          <a href="mailto:support@teratur.id?subject=Permintaan%20Upgrade%20Paket">
+            <Button
+              type="primary"
+              style={{ backgroundColor: "#0066FF", borderColor: "#0066FF" }}
+            >
+              Hubungi Dukungan
+            </Button>
+          </a>
         </div>
       </div>
     </Modal>

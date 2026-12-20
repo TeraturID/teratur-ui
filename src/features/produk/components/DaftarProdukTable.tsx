@@ -18,7 +18,12 @@ export const DaftarProdukTable: React.FC<DaftarProdukTableProps> = ({
   return (
     <div className="space-y-6">
       {/* Top Banner KPI */}
-      <ProdukSummaryCards totalMenu={d.totalMenu} avgMargin={d.avgMargin} />
+      <ProdukSummaryCards
+        totalMenu={d.totalMenu}
+        activeCount={d.activeCount}
+        categoryCount={d.categoryCount}
+        topCategory={d.topCategory}
+      />
 
       {/* Action Bar (Search, Category Filter, and Add Button) */}
       <ProdukActionBar

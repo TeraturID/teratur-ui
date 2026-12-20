@@ -112,12 +112,17 @@ export const buildLowStockItems = (
     currentStock: `${item.currentQty} ${item.uom}`,
     minStock: `${item.minStock} ${item.uom}`,
     supplier: item.supplierName ?? "—",
-    status: item.status === "critical" ? "Kritis" : "Menipis",
+    status:
+      item.status === "critical"
+        ? "Kritis"
+        : item.status === "overstock"
+          ? "Berlebih"
+          : "Menipis",
     burnRate:
       item.burnRatePerDay != null
         ? `~${item.burnRatePerDay} ${item.uom} / hari`
         : "—",
-    action: item.status === "critical" ? "PO Urgent" : "Reorder",
+    action: item.status === "overstock" ? "Cek Stok" : "Kelola Stok",
   }));
 
 export const sortMenuPerformance = (

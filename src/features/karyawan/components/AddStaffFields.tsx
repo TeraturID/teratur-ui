@@ -101,40 +101,22 @@ export const AddStaffFields: React.FC<AddStaffFieldsProps> = ({
       </div>
     </div>
 
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      <div>
-        <label className="block font-bold text-[#525252] mb-1">
-          Gaji Pokok (Rp)
-        </label>
-        <input
-          type="number"
-          value={newStaff.baseSalary}
-          onChange={(e) =>
-            setNewStaff({
-              ...newStaff,
-              baseSalary: Number(e.target.value),
-            })
-          }
-          className="w-full px-3.5 py-2 rounded-xl border border-[#E2E2E2] bg-[#F6F6F6] focus:bg-white focus:border-[#0066FF] focus:outline-none"
-        />
-      </div>
-
-      <div>
-        <label className="block font-bold text-[#525252] mb-1">
-          Tunjangan (Rp)
-        </label>
-        <input
-          type="number"
-          value={newStaff.allowance}
-          onChange={(e) =>
-            setNewStaff({
-              ...newStaff,
-              allowance: Number(e.target.value),
-            })
-          }
-          className="w-full px-3.5 py-2 rounded-xl border border-[#E2E2E2] bg-[#F6F6F6] focus:bg-white focus:border-[#0066FF] focus:outline-none"
-        />
-      </div>
+    <div>
+      <label className="block font-bold text-[#525252] mb-1">
+        Gaji Pokok Bulanan (Rp)
+      </label>
+      <input
+        type="number"
+        min={0}
+        value={newStaff.baseSalary}
+        onChange={(e) =>
+          setNewStaff({
+            ...newStaff,
+            baseSalary: Number(e.target.value),
+          })
+        }
+        className="w-full px-3.5 py-2 rounded-xl border border-[#E2E2E2] bg-[#F6F6F6] focus:bg-white focus:border-[#0066FF] focus:outline-none"
+      />
     </div>
   </>
 );

@@ -5,6 +5,7 @@ import type { NewStaffForm } from "@/features/karyawan/types";
 
 interface AddStaffModalProps {
   open: boolean;
+  isEditing?: boolean;
   newStaff: NewStaffForm;
   setNewStaff: Dispatch<SetStateAction<NewStaffForm>>;
   onSubmit: (e: FormEvent) => void;
@@ -13,6 +14,7 @@ interface AddStaffModalProps {
 
 export const AddStaffModal: React.FC<AddStaffModalProps> = ({
   open,
+  isEditing = false,
   newStaff,
   setNewStaff,
   onSubmit,
@@ -27,7 +29,9 @@ export const AddStaffModal: React.FC<AddStaffModalProps> = ({
           <div className="flex items-center gap-2">
             <UserPlus className="w-5 h-5 text-[#0066FF]" />
             <h3 className="font-bold text-[#0A0A0A] text-base">
-              Tambah Data Karyawan Baru
+              {isEditing
+                ? "Edit Data Karyawan"
+                : "Tambah Data Karyawan Baru"}
             </h3>
           </div>
           <button
@@ -53,7 +57,7 @@ export const AddStaffModal: React.FC<AddStaffModalProps> = ({
               type="submit"
               className="px-4 py-2 rounded-xl text-xs font-bold bg-[#0066FF] hover:bg-[#0052CC] text-white shadow-xs cursor-pointer"
             >
-              Simpan Data Staf
+              {isEditing ? "Simpan Perubahan" : "Simpan Data Staf"}
             </button>
           </div>
         </form>

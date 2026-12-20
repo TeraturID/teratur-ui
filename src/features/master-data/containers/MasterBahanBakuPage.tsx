@@ -22,6 +22,8 @@ export const MasterBahanBakuPage: React.FC = () => {
         />
         <MasterBahanBakuTable
           isLoading={b.isLoading}
+          isError={b.isError}
+          onRetry={() => b.refetch()}
           filteredData={b.filteredData}
           rupiah={b.rupiah}
           onEdit={b.handleOpenEdit}

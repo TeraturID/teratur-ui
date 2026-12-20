@@ -3,11 +3,7 @@ import { useTransfers } from "@/features/inventori/hooks/useTransfers";
 import { useOpnames } from "@/features/inventori/hooks/useOpnames";
 import { useWastes } from "@/features/inventori/hooks/useWastes";
 import { useIngredients } from "@/features/core/hooks/useIngredients";
-import {
-  MOCK_OPNAMES,
-  MOCK_TRANSFERS,
-  MOCK_WASTES,
-} from "@/features/inventori/data/manajemenPersediaan";
+import { useAllWarehouses } from "@/features/core/hooks/useOutlets";
 import {
   mapOpname,
   mapTransfer,
@@ -22,48 +18,53 @@ import type {
 
 export const usePersediaanData = () => {
   const [activeTab, setActiveTab] = useState<PersediaanTab>("transfer");
-  const [localTransfers, setLocalTransfers] =
-    useState<TransferItem[]>(MOCK_TRANSFERS);
-  const [localOpnames, setLocalOpnames] =
-    useState<StockOpnameItem[]>(MOCK_OPNAMES);
-  const [localWastes, setLocalWastes] = useState<WasteItem[]>(MOCK_WASTES);
   const [search, setSearch] = useState("");
 
-  const { transfers: beTransfers, createTransfer } = useTransfers();
-  const { opnames: beOpnames, createOpname } = useOpnames();
-  const { wastes: beWastes, recordWaste } = useWastes();
+  const {
+    transfers: beTransfers,
+    createTransfer,
+    receiveTransfer,
+    cancelTransfer,
+    isCreatingTransfer,
+    isReceivingTransfer,
+    isCancellingTransfer,
+  } = useTransfers();
+  const {
+    opnames: beOpnames,
+    createOpname,
+    approveOpname,
+    rejectOpname,
+    isCreatingOpname,
+    isApprovingOpname,
+    isRejectingOpname,
+  } = useOpnames();
+  const { wastes: beWastes, recordWaste, isRecordingWaste } = useWastes();
   const { ingredients } = useIngredients();
+  const { warehouses } = useAllWarehouses();
 
-  const transfers: TransferItem[] =
-    beTransfers && beTransfers.length > 0
-      ? beTransfers.map(mapTransfer)
-      : localTransfers;
-
-  const opnames: StockOpnameItem[] =
-    beOpnames && beOpnames.length > 0
-      ? beOpnames.map(mapOpname)
-      : localOpnames;
-
-  const wastes: WasteItem[] =
-    beWastes && beWastes.length > 0 ? beWastes.map(mapWaste) : localWastes;
+  const transfers: TransferItem[] = beTransfers.map(mapTransfer);
+  const opnames: StockOpnameItem[] = beOpnames.map(mapOpname);
+  const wastes: WasteItem[] = beWastes.map(mapWaste);
 
   return {
     activeTab,
     setActiveTab,
-    localTransfers,
-    setLocalTransfers,
-    localOpnames,
-    setLocalOpnames,
-    localWastes,
-    setLocalWastes,
     search,
     setSearch,
     transfers,
     opnames,
     wastes,
-    createTransfer,
-    createOpname,
-    recordWaste,
+    warehouses,
     ingredients,
+    createTransfer,
+    receiveTransfer,
+    cancelTransfer,
+    createOpname,
+    approveOpname,
+    rejectOpname,
+    recordWaste,
+    isSubmittingTransfer: isCreatingTransfer || isReceivingTransfer || isCancellingTransfer,
+    isSubmittingOpname: isCreatingOpname || isApprovingOpname || isRejectingOpname,
+    isSubmittingWaste: isRecordingWaste,
   };
 };

@@ -13,6 +13,7 @@ import { sidebarMenuItems } from "./menuItems";
 import { ROUTES } from "@/shared/constants/routes";
 import { LogOutIcon } from "lucide-react";
 import { LazyImage } from "@/shared/ui/LazyImage";
+import { useAuth } from "@/features/auth/hooks/useAuth";
 
 interface SidebarProps {
   collapsed: boolean;
@@ -21,6 +22,15 @@ interface SidebarProps {
 export const Sidebar: React.FC<SidebarProps> = ({ collapsed }) => {
   const location = useLocation();
   const navigate = useNavigate();
+  const { logout } = useAuth();
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+    } finally {
+      navigate(ROUTES.AUTH.LOGIN, { replace: true });
+    }
+  };
 
   const selectedKey =
     routeToMenuKeyMap[location.pathname] || "dashboard-statistik";
@@ -103,7 +113,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed }) => {
                 label: "Logout",
                 icon: <LogOutIcon style={{ color: "#DC2626" }} size={18} />,
                 onClick: () => {
-                  navigate("/");
+                  void handleLogout();
                 },
               },
             ]}

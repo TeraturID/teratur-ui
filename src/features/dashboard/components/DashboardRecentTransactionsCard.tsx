@@ -1,5 +1,4 @@
 import React from "react";
-import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { ROUTES } from "@/shared/constants/routes";
@@ -8,11 +7,12 @@ import { formatRupiah } from "../utils/dashboardHelpers";
 
 interface DashboardRecentTransactionsCardProps {
   recentTransactions: RecentTransactionItem[];
+  onRefresh: () => void;
 }
 
 export const DashboardRecentTransactionsCard: React.FC<
   DashboardRecentTransactionsCardProps
-> = ({ recentTransactions }) => {
+> = ({ recentTransactions, onRefresh }) => {
   const navigate = useNavigate();
 
   return (
@@ -35,6 +35,11 @@ export const DashboardRecentTransactionsCard: React.FC<
       </div>
 
       <div className="divide-y divide-[#E2E2E2] flex-1">
+        {recentTransactions.length === 0 && (
+          <div className="p-8 text-center text-xs font-semibold text-[#525252]">
+            Belum ada transaksi pada periode ini.
+          </div>
+        )}
         {recentTransactions.map((trx) => (
           <div
             key={trx.id}
@@ -71,14 +76,10 @@ export const DashboardRecentTransactionsCard: React.FC<
 
       <div className="p-3 bg-[#F6F6F6] border-t border-[#E2E2E2] text-center">
         <button
-          onClick={() =>
-            toast.success(
-              "Sistem kasir tersinkronisasi otomatis dengan cloud database",
-            )
-          }
+          onClick={onRefresh}
           className="text-xs font-bold text-[#0066FF] hover:underline cursor-pointer"
         >
-          + Refresh Antrian Kasir
+          Refresh Data Penjualan
         </button>
       </div>
     </div>

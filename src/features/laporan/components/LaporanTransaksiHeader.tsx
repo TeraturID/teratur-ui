@@ -1,13 +1,18 @@
 import React from "react";
 import { DatePicker, Dropdown, Button, type MenuProps } from "antd";
+import type { Dayjs } from "dayjs";
 import { Receipt, Download } from "lucide-react";
 
 interface LaporanTransaksiHeaderProps {
   exportMenuItems: MenuProps["items"];
+  dateRange: [Dayjs | null, Dayjs | null] | null;
+  onDateRangeChange: (range: [Dayjs | null, Dayjs | null] | null) => void;
 }
 
 export const LaporanTransaksiHeader: React.FC<LaporanTransaksiHeaderProps> = ({
   exportMenuItems,
+  dateRange,
+  onDateRangeChange,
 }) => (
   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-[#E2E2E2] shadow-sm">
     <div>
@@ -31,6 +36,12 @@ export const LaporanTransaksiHeader: React.FC<LaporanTransaksiHeaderProps> = ({
       <DatePicker.RangePicker
         className="rounded-xl border-[#E2E2E2]"
         placeholder={["Tgl Mulai", "Tgl Akhir"]}
+        value={dateRange}
+        onChange={(values) =>
+          onDateRangeChange(
+            values as [Dayjs | null, Dayjs | null] | null,
+          )
+        }
       />
       <Dropdown menu={{ items: exportMenuItems }} placement="bottomRight">
         <Button

@@ -1,4 +1,4 @@
-import { TrendingUp, Boxes, DollarSign, Zap, Receipt } from "lucide-react";
+import { TrendingUp, Boxes, DollarSign, Zap } from "lucide-react";
 import type { QuickPrompt } from "@/features/chat-ai/types";
 
 export const QUICK_PROMPTS: QuickPrompt[] = [
@@ -25,10 +25,5 @@ export const QUICK_PROMPTS: QuickPrompt[] = [
     title: "Ide Bundling",
     prompt:
       "Berikan ide paket bundling menu kopi dan pastry untuk meningkatkan penjualan di jam sepi.",
-  },
-  {
-    icon: <Receipt className="w-3.5 h-3.5 text-rose-500" />,
-    title: "Scan Struk",
-    prompt: "__SCAN_RECEIPT__",
   },
 ];

@@ -37,18 +37,6 @@ export const useLoginForm = () => {
     performLogin(email, password);
   };
 
-  const handleFillDemoAccount = (demoEmail: string, demoPass: string) => {
-    setEmail(demoEmail);
-    setPassword(demoPass);
-    toast.info("Akun demo terisi! Klik Masuk atau Masuk Langsung.");
-  };
-
-  const handleQuickLogin = (demoEmail: string, demoPass: string) => {
-    setEmail(demoEmail);
-    setPassword(demoPass);
-    performLogin(demoEmail, demoPass);
-  };
-
   return {
     email,
     setEmail,
@@ -60,7 +48,5 @@ export const useLoginForm = () => {
     setRememberMe,
     loading: isLoggingIn,
     handleSubmit,
-    handleFillDemoAccount,
-    handleQuickLogin,
   };
 };

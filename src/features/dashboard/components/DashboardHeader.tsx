@@ -1,5 +1,4 @@
 import React from "react";
-import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import { Clock, Package, RefreshCw, Sparkles, Store } from "lucide-react";
 import { ROUTES } from "@/shared/constants/routes";
@@ -81,10 +80,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
           {["hari", "kemarin", "minggu", "bulan"].map((type) => (
             <button
               key={type}
-              onClick={() => {
-                onTimeRangeChange(type);
-                toast.info(`Memuat data statistik periode: ${type}`);
-              }}
+              onClick={() => onTimeRangeChange(type)}
               className={`px-3 py-1.5 rounded-lg capitalize transition-all font-semibold cursor-pointer ${
                 timeRange === type
                   ? "bg-white text-[#0066FF] shadow-sm font-bold"

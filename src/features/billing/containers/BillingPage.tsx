@@ -18,25 +18,22 @@ export const BillingPage: React.FC = () => {
           onChangeCycle={b.setBillingCycle}
         />
         <ActivePlanCard
-          onUpgrade={() => b.openUpgrade("Enterprise")}
-          onAutoRenewal={b.handleAutoRenewal}
+          subscription={b.subscription}
+          isLoading={b.isLoadingSubscription}
+          isError={Boolean(b.subscriptionError)}
+          onRetry={() => b.refetchSubscription()}
         />
         <PricingTierSection
           billingCycle={b.billingCycle}
+          currentPlanCode={b.subscription?.planCode}
           onSelectPlan={b.openUpgrade}
         />
-        <InvoiceHistoryTable
-          invoices={b.invoices}
-          onDownload={b.handleDownloadInvoice}
-        />
+        <InvoiceHistoryTable />
         <UpgradePlanModal
           open={b.isUpgradeModalOpen}
           planName={b.selectedPlanToUpgrade}
           billingCycle={b.billingCycle}
-          paymentMethod={b.selectedPaymentMethod}
-          onPaymentMethodChange={b.setSelectedPaymentMethod}
           onClose={() => b.setIsUpgradeModalOpen(false)}
-          onProcess={b.handleProcessUpgrade}
         />
       </div>
     </MainLayout>

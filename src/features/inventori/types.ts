@@ -47,7 +47,7 @@ export interface StockOpnameItem {
   satuan: string;
   keterangan: string;
   petugas: string;
-  status: "Disetujui" | "Pending Review";
+  status: "Disetujui" | "Pending Review" | "Ditolak";
 }
 
 export interface WasteItem {
@@ -64,26 +64,22 @@ export interface WasteItem {
 export type PersediaanTab = "transfer" | "opname" | "waste";
 
 export interface TransferFormValues {
-  gudangAsal: string;
-  gudangTujuan: string;
-  namaBarang: string;
+  fromWarehouseId: string;
+  toWarehouseId: string;
+  ingredientId: string;
   jumlah: number;
-  satuan: string;
+  catatan?: string;
 }
 
 export interface OpnameFormValues {
-  kodeBarang: string;
-  namaBarang: string;
-  stokSistem: number;
+  ingredientId: string;
   stokFisik: number;
-  satuan: string;
   keterangan?: string;
 }
 
 export interface WasteFormValues {
-  namaBarang: string;
+  ingredientId: string;
   jumlah: number;
-  satuan: string;
   alasan: WasteItem["alasan"];
   kerugianRp: number;
 }

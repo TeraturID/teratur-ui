@@ -1,5 +1,4 @@
 import React from "react";
-import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import { AlertTriangle, ChevronRight, Package } from "lucide-react";
 import { ROUTES } from "@/shared/constants/routes";
@@ -41,6 +40,11 @@ export const DashboardLowStockCard: React.FC<DashboardLowStockCardProps> = ({
       </div>
 
       <div className="divide-y divide-[#E2E2E2]">
+        {lowStockItems.length === 0 && (
+          <div className="p-8 text-center text-xs font-semibold text-[#525252]">
+            Tidak ada bahan baku yang perlu perhatian saat ini.
+          </div>
+        )}
         {lowStockItems.map((item) => (
           <div
             key={item.id}
@@ -80,11 +84,7 @@ export const DashboardLowStockCard: React.FC<DashboardLowStockCardProps> = ({
               </div>
 
               <button
-                onClick={() => {
-                  toast.success(
-                    `Purchase Order untuk ${item.name} disiapkan ke ${item.supplier}`,
-                  );
-                }}
+                onClick={() => navigate(ROUTES.DASHBOARD.PERSEDIAAN)}
                 className="px-3 py-1.5 bg-[#0066FF] hover:bg-[#0052CC] text-white rounded-lg text-xs font-bold transition-[translate,background-color,scale] duration-200 shadow-sm hover:-translate-y-0.5 active:scale-95 cursor-pointer"
               >
                 {item.action}

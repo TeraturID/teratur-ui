@@ -1,10 +1,15 @@
 import React, { useState } from "react";
-import { Table, type MenuProps } from "antd";
+import { Alert, Table, type MenuProps } from "antd";
+import type { Dayjs } from "dayjs";
 import { FileSpreadsheet, FileText } from "lucide-react";
 import { useSales } from "@/features/laporan/hooks/useSales";
 import { ExportReportModal } from "@/features/laporan/components/ExportReportModal";
 import type { TransactionRecord } from "../types";
-import { mapSalesToTransactions } from "../data/transaksiMappers";
+import {
+  mapSalesToTransactions,
+  toApiOrderType,
+  toApiPaymentMethod,
+} from "../data/transaksiMappers";
 import {
   filterTransactions,
   summarizeTransactions,
@@ -19,19 +24,33 @@ export const LaporanTransaksiContent: React.FC = () => {
   const [search, setSearch] = useState("");
   const [selectedMetode, setSelectedMetode] = useState<string>("All");
   const [selectedTipe, setSelectedTipe] = useState<string>("All");
+  const [dateRange, setDateRange] = useState<
+    [Dayjs | null, Dayjs | null] | null
+  >(null);
   const [selectedTxDetail, setSelectedTxDetail] =
     useState<TransactionRecord | null>(null);
   const [isExportModalOpen, setIsExportModalOpen] = useState(false);
-  const [exportFormat, setExportFormat] = useState<"xlsx" | "csv" | "pdf">("xlsx");
+  const [exportFormat, setExportFormat] = useState<"xlsx" | "pdf">("xlsx");
+
+  const from = dateRange?.[0]?.format("YYYY-MM-DD");
+  const to = dateRange?.[1]?.format("YYYY-MM-DD");
 
   // Koneksi BE via useSales
-  const { sales } = useSales({
+  const { sales, isLoading, isError } = useSales({
     search: search || undefined,
+    from,
+    to,
+    limit: 100,
   });
 
   const transactions = mapSalesToTransactions(sales);
-  const { totalOmset, totalTransaksi, rataRataOmset, totalDiskon } =
-    summarizeTransactions(transactions);
+  const {
+    totalOmset,
+    totalTransaksi,
+    rataRataOmset,
+    totalDiskon,
+    lunasCount,
+  } = summarizeTransactions(transactions);
   const filteredData = filterTransactions(
     transactions,
     search,
@@ -65,7 +84,11 @@ export const LaporanTransaksiContent: React.FC = () => {
   return (
     <div className="space-y-6 mx-auto">
       {/* Header Page */}
-      <LaporanTransaksiHeader exportMenuItems={exportMenuItems} />
+      <LaporanTransaksiHeader
+        exportMenuItems={exportMenuItems}
+        dateRange={dateRange}
+        onDateRangeChange={setDateRange}
+      />
 
       {/* KPI Stats Cards */}
       <TransaksiKpiCards
@@ -73,10 +96,19 @@ export const LaporanTransaksiContent: React.FC = () => {
         totalTransaksi={totalTransaksi}
         rataRataOmset={rataRataOmset}
         totalDiskon={totalDiskon}
+        lunasCount={lunasCount}
       />
 
       {/* Main Table Container */}
       <div className="bg-white p-5 rounded-2xl border border-[#E2E2E2] shadow-sm space-y-4">
+        {isError && (
+          <Alert
+            type="error"
+            showIcon
+            message="Gagal memuat laporan transaksi dari server."
+            className="rounded-xl"
+          />
+        )}
         {/* Filters */}
         <TransaksiFilters
           search={search}
@@ -92,6 +124,7 @@ export const LaporanTransaksiContent: React.FC = () => {
           dataSource={filteredData}
           columns={columns}
           rowKey="id"
+          loading={isLoading}
           pagination={{ pageSize: 10, showSizeChanger: true }}
           className="border border-[#E2E2E2] rounded-xl overflow-hidden"
           scroll={{ x: 750 }}
@@ -111,6 +144,11 @@ export const LaporanTransaksiContent: React.FC = () => {
         reportTitle="Laporan Transaksi Penjualan Kasir"
         defaultFormat={exportFormat}
         totalRows={filteredData.length}
+        filters={{
+          search: search || undefined,
+          paymentMethod: toApiPaymentMethod(selectedMetode),
+          orderType: toApiOrderType(selectedTipe),
+        }}
       />
     </div>
   );

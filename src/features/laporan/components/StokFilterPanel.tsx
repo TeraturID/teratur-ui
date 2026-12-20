@@ -84,9 +84,12 @@ export const StokFilterPanel: React.FC<StokFilterPanelProps> = ({
         className="w-full rounded-xl"
         options={[
           { value: "All", label: "Semua Kategori" },
-          { value: "Bahan Baku", label: "Bahan Baku" },
-          { value: "Bahan Tambahan", label: "Bahan Tambahan" },
+          { value: "Biji Kopi", label: "Biji Kopi" },
+          { value: "Susu & Olahan", label: "Susu & Olahan" },
+          { value: "Sirup & Pemanis", label: "Sirup & Pemanis" },
+          { value: "Bubuk Flavor", label: "Bubuk Flavor" },
           { value: "Kemasan", label: "Kemasan & Packaging" },
+          { value: "Lainnya", label: "Lainnya" },
         ]}
       />
 

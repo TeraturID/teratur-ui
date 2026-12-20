@@ -82,7 +82,9 @@ export const OpnameTable: React.FC<OpnameTableProps> = ({
       key: "status",
       render: (st: StockOpnameItem["status"]) => (
         <Tag
-          color={st === "Disetujui" ? "success" : "warning"}
+          color={
+            st === "Disetujui" ? "success" : st === "Ditolak" ? "error" : "warning"
+          }
           className="rounded-full font-bold"
         >
           {st}
@@ -112,8 +114,12 @@ export const OpnameTable: React.FC<OpnameTableProps> = ({
               </button>
             </>
           ) : (
-            <span className="text-xs text-[#1D7F0E] font-semibold flex items-center gap-1">
-              <Check className="w-3.5 h-3.5" /> Disetujui
+            <span
+              className={`text-xs font-semibold flex items-center gap-1 ${
+                record.status === "Disetujui" ? "text-[#1D7F0E]" : "text-[#DC2626]"
+              }`}
+            >
+              <Check className="w-3.5 h-3.5" /> {record.status}
             </span>
           )}
         </div>

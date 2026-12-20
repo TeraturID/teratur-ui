@@ -1,3 +1,5 @@
+import type { PlanCode } from "@/shared/types/api";
+
 export interface UserProfile {
   namaLengkap: string;
   jabatan: string;
@@ -13,7 +15,7 @@ export interface BisnisProfile {
   kota: string;
   noTeleponOutlet: string;
   bergabungSejak: string;
-  paket: "Starter" | "Pro" | "Enterprise";
+  paket: PlanCode;
 }
 
 export interface NotifSetting {

@@ -1,13 +1,13 @@
 import React from "react";
-import { Coffee, Edit, Eye, Percent, Tag, Trash2 } from "lucide-react";
+import { Coffee, Edit, Eye, Tag, Trash2 } from "lucide-react";
 import { Popconfirm, Tag as AntTag } from "antd";
-import type { MockProductItem } from "@/features/produk/types";
+import type { ProductItem } from "@/features/produk/types";
 
 interface ProdukTableRowProps {
-  product: MockProductItem;
+  product: ProductItem;
   rupiah: (n: number) => string;
-  onOpenRecipe: (product: MockProductItem) => void;
-  onOpenEdit: (product: MockProductItem) => void;
+  onOpenRecipe: (product: ProductItem) => void;
+  onOpenEdit: (product: ProductItem) => void;
   onDelete: (id: string, nama: string) => void;
 }
 
@@ -18,9 +18,6 @@ export const ProdukTableRow: React.FC<ProdukTableRowProps> = ({
   onOpenEdit,
   onDelete,
 }) => {
-  const isHealthy = p.marginPersen >= 50;
-  const isWarning = p.marginPersen >= 30 && p.marginPersen < 50;
-
   return (
     <tr className="hover:bg-[#F6F6F6]/80 transition">
       <td className="px-5 py-4">
@@ -44,23 +41,6 @@ export const ProdukTableRow: React.FC<ProdukTableRowProps> = ({
       </td>
       <td className="px-5 py-4 text-right font-bold text-[#0A0A0A]">
         {rupiah(p.hargaJual)}
-      </td>
-      <td className="px-5 py-4 text-right font-medium text-[#525252]">
-        {rupiah(p.hppEstimasi)}
-      </td>
-      <td className="px-5 py-4 text-center">
-        <span
-          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold ${
-            isHealthy
-              ? "bg-[#ECFAE9] text-[#1D7F0E] border border-[#48C92B]/30"
-              : isWarning
-              ? "bg-amber-50 text-amber-700 border border-amber-200/60"
-              : "bg-rose-50 text-rose-700 border border-rose-200/60"
-          }`}
-        >
-          <Percent className="w-3 h-3" />
-          {p.marginPersen}%
-        </span>
       </td>
       <td className="px-5 py-4 text-center">
         <AntTag

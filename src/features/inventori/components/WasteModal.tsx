@@ -1,11 +1,14 @@
 import React from "react";
-import { Button, Form, Input, InputNumber, Modal, Select, type FormInstance } from "antd";
+import { Button, Form, InputNumber, Modal, Select, type FormInstance } from "antd";
 import { Trash2 } from "lucide-react";
+import type { Ingredient } from "@/shared/types/api";
 import type { WasteFormValues } from "@/features/inventori/types";
 
 interface WasteModalProps {
   open: boolean;
   form: FormInstance<WasteFormValues>;
+  ingredients: Ingredient[];
+  isSubmitting?: boolean;
   onClose: () => void;
   onSubmit: (values: WasteFormValues) => void;
 }
@@ -13,9 +16,16 @@ interface WasteModalProps {
 export const WasteModal: React.FC<WasteModalProps> = ({
   open,
   form,
+  ingredients,
+  isSubmitting = false,
   onClose,
   onSubmit,
 }) => {
+  const ingredientOptions = ingredients.map((ingredient) => ({
+    value: ingredient.id,
+    label: `${ingredient.name} (${ingredient.sku}) — ${ingredient.uom}`,
+  }));
+
   return (
     <Modal
       title={
@@ -36,32 +46,28 @@ export const WasteModal: React.FC<WasteModalProps> = ({
         className="mt-4"
       >
         <Form.Item
-          name="namaBarang"
-          label="Nama Barang"
-          rules={[{ required: true }]}
+          name="ingredientId"
+          label="Bahan Baku"
+          rules={[{ required: true, message: "Pilih bahan baku" }]}
         >
-          <Input placeholder="Contoh: Croissant Ready-to-Bake" />
+          <Select
+            placeholder="Pilih bahan baku"
+            options={ingredientOptions}
+            showSearch
+            optionFilterProp="label"
+          />
         </Form.Item>
-        <div className="grid grid-cols-2 gap-3">
-          <Form.Item
-            name="jumlah"
-            label="Jumlah"
-            rules={[{ required: true }]}
-          >
-            <InputNumber min={1} className="w-full" />
-          </Form.Item>
-          <Form.Item
-            name="satuan"
-            label="Satuan"
-            rules={[{ required: true }]}
-          >
-            <Input placeholder="pcs / kg" />
-          </Form.Item>
-        </div>
+        <Form.Item
+          name="jumlah"
+          label="Jumlah"
+          rules={[{ required: true, message: "Wajib diisi" }]}
+        >
+          <InputNumber min={0.01} step={1} className="w-full" />
+        </Form.Item>
         <Form.Item
           name="alasan"
           label="Alasan Waste"
-          rules={[{ required: true }]}
+          rules={[{ required: true, message: "Pilih alasan" }]}
         >
           <Select placeholder="Pilih alasan">
             <Select.Option value="Kadaluwarsa">Kadaluwarsa</Select.Option>
@@ -75,7 +81,7 @@ export const WasteModal: React.FC<WasteModalProps> = ({
         <Form.Item
           name="kerugianRp"
           label="Estimasi Kerugian (Rp)"
-          rules={[{ required: true }]}
+          rules={[{ required: true, message: "Wajib diisi" }]}
         >
           <InputNumber
             min={0}
@@ -87,7 +93,7 @@ export const WasteModal: React.FC<WasteModalProps> = ({
         </Form.Item>
         <div className="flex justify-end gap-2 mt-4">
           <Button onClick={onClose}>Batal</Button>
-          <Button type="primary" danger htmlType="submit">
+          <Button type="primary" danger htmlType="submit" loading={isSubmitting}>
             Simpan Records Waste
           </Button>
         </div>

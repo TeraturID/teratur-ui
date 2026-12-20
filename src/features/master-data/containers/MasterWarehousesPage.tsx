@@ -15,20 +15,30 @@ export const MasterWarehousesPage: React.FC = () => {
       <div className="space-y-6">
         <WarehousesHeader onOpenAdd={() => w.setIsAddModalOpen(true)} />
         <WarehousesSearch search={w.search} onSearchChange={w.setSearch} />
+        {!w.hasActiveOutlet && (
+          <div className="bg-amber-50 border border-amber-200 text-amber-800 text-sm rounded-xl p-4">
+            Pilih outlet aktif terlebih dahulu untuk mengelola data gudang.
+          </div>
+        )}
         <WarehousesGrid
           filteredWarehouses={w.filteredWarehouses}
+          isLoading={w.isLoading}
+          isError={w.isError}
+          errorMessage={w.errorMessage}
+          onRetry={w.onRetry}
           onEdit={w.handleOpenEdit}
-          onDelete={w.handleDelete}
         />
         <WarehouseAddModal
           open={w.isAddModalOpen}
           form={w.addForm}
+          isSubmitting={w.isCreating}
           onCancel={() => w.setIsAddModalOpen(false)}
           onFinish={w.handleCreate}
         />
         <WarehouseEditModal
           open={w.isEditModalOpen}
           form={w.editForm}
+          isSubmitting={w.isUpdating}
           onCancel={() => w.setIsEditModalOpen(false)}
           onFinish={w.handleUpdate}
         />

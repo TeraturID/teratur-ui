@@ -2,11 +2,13 @@ import React from "react";
 import { Clock, UserPlus, Users } from "lucide-react";
 
 interface KaryawanHeaderProps {
+  hasActiveShift: boolean;
   onOpenShiftHandover: () => void;
   onOpenAddStaff: () => void;
 }
 
 export const KaryawanHeader: React.FC<KaryawanHeaderProps> = ({
+  hasActiveShift,
   onOpenShiftHandover,
   onOpenAddStaff,
 }) => (
@@ -21,8 +23,8 @@ export const KaryawanHeader: React.FC<KaryawanHeaderProps> = ({
         </h1>
       </div>
       <p className="text-xs sm:text-sm text-[#525252]">
-        Kelola data staf, serah terima shift kasir, jadwal kerja mingguan,
-        performa tim, dan payroll gaji.
+        Kelola data staf, buka & tutup shift kasir, performa penjualan tim, dan
+        payroll gaji.
       </p>
     </div>
 
@@ -32,7 +34,7 @@ export const KaryawanHeader: React.FC<KaryawanHeaderProps> = ({
         className="px-3.5 py-2 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors shadow-xs active:scale-95 cursor-pointer"
       >
         <Clock className="w-3.5 h-3.5 text-amber-600" />
-        Serah Terima Shift Kasir
+        {hasActiveShift ? "Tutup & Serah Terima Shift" : "Buka Shift Kasir"}
       </button>
 
       <button

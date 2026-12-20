@@ -2,42 +2,44 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { useIngredients } from "@/features/core/hooks/useIngredients";
 import { useProducts } from "@/features/produk/hooks/useProducts";
-import { defaultBahanDB } from "@/features/produk/data/defaultBahanDB";
 import { formatRupiah, getMarginInfo } from "@/features/produk/utils/produkUtils";
+import { getApiErrorMessage } from "@/shared/lib/apiResponse";
+import type { ProductKind, RecipeLine } from "@/shared/types/api";
 import type { RecipeRow } from "@/features/produk/types";
-import type { RecipeLine } from "@/shared/types/api";
+
+const JENIS_TO_KIND: Record<string, ProductKind> = {
+  "Diracik saat order": "made_to_order",
+  "Barang Jadi / Siap Jual": "finished_good",
+};
 
 export const useProdukForm = () => {
   const { ingredients } = useIngredients();
   const { createProduct, isCreating } = useProducts();
 
-  const bahanDB =
-    ingredients && ingredients.length > 0
-      ? ingredients.map((ing) => ({
-          sku: ing.sku,
-          nama: ing.name,
-          satuan: ing.uom,
-          biaya:
-            Number(ing.purchasePriceIdr) ||
-            Number(ing.purchaseUnitCost) ||
-            0,
-        }))
-      : defaultBahanDB;
+  const bahanDB = ingredients.map((ing) => ({
+    sku: ing.sku,
+    nama: ing.name,
+    satuan: ing.uom,
+    biaya:
+      Number(ing.purchasePriceIdr) ||
+      Number(ing.purchaseUnitCost) ||
+      0,
+  }));
 
-  const [nama, setNama] = useState("Es Kopi Susu Pandan");
+  const [nama, setNama] = useState("");
   const [kategori, setKategori] = useState("Coffee Shop");
   const [sku, setSku] = useState("");
-  const [harga, setHarga] = useState(28000);
+  const [harga, setHarga] = useState(0);
   const [jenis, setJenis] = useState("Diracik saat order");
   const [rows, setRows] = useState<RecipeRow[]>([
-    { id: 1, bahanSku: bahanDB[0]?.sku || "I-SUSU", qty: "150" },
+    { id: 1, bahanSku: "", qty: "" },
   ]);
   const [rowSeq, setRowSeq] = useState(2);
 
   const rupiah = (n: number) => formatRupiah(n);
 
   const getBahan = (skuCode: string) =>
-    bahanDB.find((b) => b.sku === skuCode) || bahanDB[0];
+    bahanDB.find((b) => b.sku === skuCode);
 
   const currentHpp = () =>
     rows.reduce((total, r) => {
@@ -46,7 +48,7 @@ export const useProdukForm = () => {
     }, 0);
 
   const addRow = () => {
-    setRows([...rows, { id: rowSeq, bahanSku: bahanDB[0]?.sku || "I-SUSU", qty: "" }]);
+    setRows([...rows, { id: rowSeq, bahanSku: bahanDB[0]?.sku || "", qty: "" }]);
     setRowSeq(rowSeq + 1);
   };
 
@@ -81,30 +83,37 @@ export const useProdukForm = () => {
       toast.error("Nama menu wajib diisi.");
       return;
     }
-    const finalSku = sku || `P-${Date.now().toString().slice(-6)}`;
 
-    const recipe: RecipeLine[] = rows
-      .filter((r) => parseFloat(r.qty) > 0)
-      .map((r) => {
-        const foundIng = ingredients.find((i) => i.sku === r.bahanSku);
-        return {
-          componentType: "ingredient",
-          componentId: foundIng?.id || r.bahanSku,
-          qty: parseFloat(r.qty) || 1,
-        };
+    const recipe: RecipeLine[] = [];
+    for (const row of rows) {
+      const qty = parseFloat(row.qty);
+      if (!qty || qty <= 0) continue;
+      const foundIng = ingredients.find((i) => i.sku === row.bahanSku);
+      if (!foundIng) {
+        toast.error("Pilih bahan baku yang valid untuk setiap baris resep.");
+        return;
+      }
+      recipe.push({
+        componentType: "ingredient",
+        componentId: foundIng.id,
+        qty,
       });
+    }
+
+    const finalSku = sku || `P-${Date.now().toString().slice(-6)}`;
 
     try {
       await createProduct({
         name: nama,
         category: kategori,
         sku: finalSku,
-        sellingPriceIdr: harga,
+        sellingPriceIdr: Math.round(Number(harga) || 0),
+        kind: JENIS_TO_KIND[jenis] || "made_to_order",
         recipe: recipe.length > 0 ? recipe : undefined,
       });
       toast.success(`Menu "${nama}" berhasil disimpan ke sistem!`);
-    } catch {
-      toast.info(`Menu "${nama}" disimpan secara lokal.`);
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, "Gagal menyimpan menu."));
     }
   };
 

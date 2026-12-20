@@ -1,30 +1,34 @@
 import { useState, type Dispatch, type FormEvent, type SetStateAction } from "react";
 import { toast } from "sonner";
-import { API_ROLE_MAP, INITIAL_NEW_STAFF } from "@/features/karyawan/data/karyawanData";
-import type { CreateStaffPayload } from "@/features/karyawan/hooks/useStaff";
+import { API_ROLE_MAP, INITIAL_NEW_STAFF } from "@/features/karyawan/utils/constants";
+import type {
+  CreateStaffPayload,
+  UpdateStaffPayload,
+} from "@/features/karyawan/hooks/useStaff";
+import { getApiErrorMessage } from "@/shared/lib/apiResponse";
 import type { EmploymentType } from "@/shared/types/api";
 import type { NewStaffForm, Staff } from "@/features/karyawan/types";
 
 interface UseAddStaffFormParams {
-  staffs: Staff[];
   createStaff: (payload: CreateStaffPayload) => Promise<unknown>;
-  localStaffs: Staff[];
-  setLocalStaffs: Dispatch<SetStateAction<Staff[]>>;
+  updateStaff: (args: { id: string; data: UpdateStaffPayload }) => Promise<unknown>;
+  editingStaff: Staff | null;
+  setEditingStaff: Dispatch<SetStateAction<Staff | null>>;
   setIsAddStaffOpen: (open: boolean) => void;
 }
 
 export const useAddStaffForm = ({
-  staffs,
   createStaff,
-  localStaffs,
-  setLocalStaffs,
+  updateStaff,
+  editingStaff,
+  setEditingStaff,
   setIsAddStaffOpen,
 }: UseAddStaffFormParams) => {
   const [newStaff, setNewStaff] = useState<NewStaffForm>(INITIAL_NEW_STAFF);
 
   const handleAddStaff = async (e: FormEvent) => {
     e.preventDefault();
-    if (!newStaff.name || !newStaff.phone) {
+    if (!newStaff.name.trim() || !newStaff.phone.trim()) {
       toast.error("Nama dan nomor WhatsApp wajib diisi!");
       return;
     }
@@ -36,46 +40,36 @@ export const useAddStaffForm = ({
           ? "contract"
           : "full_time";
 
-    try {
-      await createStaff({
-        fullName: newStaff.name,
-        role: API_ROLE_MAP[newStaff.role] || "barista",
-        phone: newStaff.phone,
-        email: newStaff.email || undefined,
-        monthlySalaryIdr: Number(newStaff.baseSalary),
-        employmentType: empType,
-      });
-      toast.success(
-        `Data karyawan "${newStaff.name}" berhasil disimpan ke server!`,
-      );
-    } catch {
-      const created: Staff = {
-        id: `STF-00${staffs.length + 1}`,
-        name: newStaff.name,
-        role: newStaff.role,
-        phone: newStaff.phone,
-        email:
-          newStaff.email ||
-          `${newStaff.name.toLowerCase().replace(/\s+/g, ".")}@teratur.id`,
-        status: newStaff.status,
-        joinedDate: new Date().toLocaleDateString("id-ID", {
-          day: "2-digit",
-          month: "short",
-          year: "numeric",
-        }),
-        baseSalary: Number(newStaff.baseSalary),
-        allowance: Number(newStaff.allowance),
-        currentShift: newStaff.currentShift,
-        totalSalesHandled: 0,
-        totalTrx: 0,
-        ratingScore: 5.0,
-      };
-      setLocalStaffs([created, ...localStaffs]);
-      toast.info(`Data karyawan disimpan secara lokal.`);
-    }
+    const payload: CreateStaffPayload = {
+      fullName: newStaff.name.trim(),
+      role: API_ROLE_MAP[newStaff.role] || "barista",
+      phone: newStaff.phone.trim(),
+      email: newStaff.email.trim() || undefined,
+      monthlySalaryIdr: Math.max(0, Math.round(Number(newStaff.baseSalary) || 0)),
+      employmentType: empType,
+    };
 
-    setIsAddStaffOpen(false);
-    setNewStaff(INITIAL_NEW_STAFF);
+    try {
+      if (editingStaff) {
+        await updateStaff({ id: editingStaff.id, data: payload });
+        toast.success(`Data karyawan "${newStaff.name}" berhasil diperbarui!`);
+      } else {
+        await createStaff(payload);
+        toast.success(`Data karyawan "${newStaff.name}" berhasil disimpan.`);
+      }
+      setIsAddStaffOpen(false);
+      setEditingStaff(null);
+      setNewStaff(INITIAL_NEW_STAFF);
+    } catch (error) {
+      toast.error(
+        getApiErrorMessage(
+          error,
+          editingStaff
+            ? "Gagal memperbarui data karyawan."
+            : "Gagal menyimpan data karyawan.",
+        ),
+      );
+    }
   };
 
   return { newStaff, setNewStaff, handleAddStaff };

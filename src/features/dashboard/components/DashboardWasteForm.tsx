@@ -10,8 +10,6 @@ export const DashboardWasteForm: React.FC<WasteFormProps> = ({
   onWasteQtyChange,
   wasteReason,
   onWasteReasonChange,
-  wasteNotes,
-  onWasteNotesChange,
   onSubmit,
   onClose,
   isRecordingWaste,
@@ -73,19 +71,6 @@ export const DashboardWasteForm: React.FC<WasteFormProps> = ({
           <option value="lost">Selisih Stock Opname</option>
         </select>
       </div>
-    </div>
-
-    <div>
-      <label className="block font-bold text-[#525252] mb-1">
-        Catatan Penanggung Jawab Kasir/Barista
-      </label>
-      <textarea
-        rows={2}
-        value={wasteNotes}
-        onChange={(e) => onWasteNotesChange(e.target.value)}
-        placeholder="e.g. Kemasan susu bocor saat pengiriman pagi..."
-        className="w-full px-3.5 py-2 rounded-xl border border-[#E2E2E2] bg-[#F6F6F6] focus:bg-white focus:border-[#0066FF] focus:outline-none resize-none"
-      />
     </div>
 
     <div className="pt-3 border-t border-[#E2E2E2] flex items-center justify-end gap-2.5">

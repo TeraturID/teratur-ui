@@ -1,117 +1,108 @@
 import { useState } from "react";
 import { Form, message } from "antd";
 import { useSuppliers } from "@/features/master-data/hooks/useSuppliers";
-import { DEFAULT_SUPPLIERS } from "@/features/master-data/data/suppliersData";
+import { getApiErrorMessage } from "@/shared/lib/apiResponse";
 import type {
   SupplierFormValues,
   SupplierItem,
 } from "@/features/master-data/types";
 
 export const useMasterSuppliers = () => {
-  const [suppliers, setSuppliers] = useState<SupplierItem[]>(DEFAULT_SUPPLIERS);
   const [search, setSearch] = useState("");
-  const [categoryFilter, setCategoryFilter] = useState("All");
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<SupplierItem | null>(null);
   const [addForm] = Form.useForm<SupplierFormValues>();
   const [editForm] = Form.useForm<SupplierFormValues>();
 
-  const { suppliers: beSuppliers, isLoadingSuppliers } = useSuppliers();
+  const {
+    suppliers: beSuppliers,
+    isLoadingSuppliers,
+    suppliersError,
+    refetchSuppliers,
+    createSupplier,
+    updateSupplier,
+    deleteSupplier,
+  } = useSuppliers();
 
-  const displayData: SupplierItem[] =
-    beSuppliers && beSuppliers.length > 0
-      ? beSuppliers.map((s) => ({
-          id: s.id,
-          name: s.name,
-          picName: s.phone ? "PIC Vendor" : "-",
-          phone: s.phone || "-",
-          email: s.email || "-",
-          address: "Gudang Distribusi Mitra",
-          category: "Bahan Baku & Suplai",
-          leadTimeDays: 2,
-          paymentTerms: "Sesuai Kontrak",
-          status: s.isActive !== false ? "Aktif" : "Nonaktif",
-          notes: s.notes || "-",
-        }))
-      : suppliers;
+  const displayData: SupplierItem[] = beSuppliers.map((s) => ({
+    id: s.id,
+    name: s.name,
+    phone: s.phone || "-",
+    email: s.email || "-",
+    notes: s.notes || "-",
+    status: s.isActive !== false ? "Aktif" : "Nonaktif",
+  }));
 
   const filteredSuppliers = displayData.filter((sup) => {
-    const matchSearch =
-      sup.name.toLowerCase().includes(search.toLowerCase()) ||
-      sup.picName.toLowerCase().includes(search.toLowerCase()) ||
-      sup.phone.includes(search) ||
-      sup.email.toLowerCase().includes(search.toLowerCase());
-    const matchCat = categoryFilter === "All" || sup.category === categoryFilter;
-    return matchSearch && matchCat;
+    const query = search.toLowerCase();
+    return (
+      sup.name.toLowerCase().includes(query) ||
+      sup.phone.toLowerCase().includes(query) ||
+      sup.email.toLowerCase().includes(query) ||
+      sup.notes.toLowerCase().includes(query)
+    );
   });
 
-  const categories = [
-    "All",
-    ...Array.from(new Set(displayData.map((s) => s.category))),
-  ];
-
-  const handleCreateSupplier = (values: SupplierFormValues) => {
-    const newItem: SupplierItem = {
-      id: `SUP-${Date.now().toString().slice(-4)}`,
-      name: values.name,
-      picName: values.picName || "PIC Vendor",
-      phone: values.phone || "-",
-      email: values.email || "-",
-      address: values.address || "-",
-      category: values.category || "Bahan Baku & Suplai",
-      leadTimeDays: Number(values.leadTimeDays) || 2,
-      paymentTerms: values.paymentTerms || "Tempo 14 Hari",
-      status: "Aktif",
-      notes: values.notes || "",
-    };
-    setSuppliers([newItem, ...suppliers]);
-    message.success(`Supplier "${values.name}" berhasil ditambahkan.`);
-    setIsAddModalOpen(false);
-    addForm.resetFields();
+  const handleCreateSupplier = async (values: SupplierFormValues) => {
+    try {
+      await createSupplier({
+        name: values.name,
+        phone: values.phone || undefined,
+        email: values.email || undefined,
+        notes: values.notes || undefined,
+      });
+      message.success(`Supplier "${values.name}" berhasil ditambahkan.`);
+      setIsAddModalOpen(false);
+      addForm.resetFields();
+    } catch (error) {
+      message.error(getApiErrorMessage(error, "Gagal menambahkan supplier."));
+    }
   };
 
-  const handleUpdateSupplier = (values: SupplierFormValues) => {
+  const handleUpdateSupplier = async (values: SupplierFormValues) => {
     if (!editingItem) return;
-    setSuppliers(
-      suppliers.map((s) =>
-        s.id === editingItem.id
-          ? {
-              ...s,
-              name: values.name,
-              picName: values.picName as string,
-              phone: values.phone as string,
-              email: values.email as string,
-              address: values.address as string,
-              category: values.category as string,
-              leadTimeDays: values.leadTimeDays as number,
-              paymentTerms: values.paymentTerms as string,
-              notes: values.notes,
-            }
-          : s
-      )
-    );
-    message.success(`Data supplier "${values.name}" berhasil diperbarui.`);
-    setIsEditModalOpen(false);
-    setEditingItem(null);
+    try {
+      await updateSupplier({
+        id: editingItem.id,
+        data: {
+          name: values.name,
+          phone: values.phone || undefined,
+          email: values.email || undefined,
+          notes: values.notes || undefined,
+        },
+      });
+      message.success(`Data supplier "${values.name}" berhasil diperbarui.`);
+      setIsEditModalOpen(false);
+      setEditingItem(null);
+    } catch (error) {
+      message.error(getApiErrorMessage(error, "Gagal memperbarui supplier."));
+    }
   };
 
-  const handleDelete = (id: string, name: string) => {
-    setSuppliers(suppliers.filter((s) => s.id !== id));
-    message.success(`Supplier "${name}" telah dihapus.`);
+  const handleDelete = async (id: string, name: string) => {
+    try {
+      await deleteSupplier(id);
+      message.success(`Supplier "${name}" telah dihapus.`);
+    } catch (error) {
+      message.error(getApiErrorMessage(error, "Gagal menghapus supplier."));
+    }
   };
 
   const handleOpenEdit = (s: SupplierItem) => {
     setEditingItem(s);
-    editForm.setFieldsValue(s);
+    editForm.setFieldsValue({
+      name: s.name,
+      phone: s.phone === "-" ? "" : s.phone,
+      email: s.email === "-" ? "" : s.email,
+      notes: s.notes === "-" ? "" : s.notes,
+    });
     setIsEditModalOpen(true);
   };
 
   return {
     search,
     setSearch,
-    categoryFilter,
-    setCategoryFilter,
     isAddModalOpen,
     setIsAddModalOpen,
     isEditModalOpen,
@@ -120,9 +111,13 @@ export const useMasterSuppliers = () => {
     addForm,
     editForm,
     isLoadingSuppliers,
+    isError: Boolean(suppliersError),
+    errorMessage: suppliersError
+      ? getApiErrorMessage(suppliersError, "Gagal memuat data supplier.")
+      : null,
+    refetchSuppliers,
     displayData,
     filteredSuppliers,
-    categories,
     handleCreateSupplier,
     handleUpdateSupplier,
     handleDelete,

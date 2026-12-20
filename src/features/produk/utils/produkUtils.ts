@@ -1,4 +1,4 @@
-import type { MarginInfo, MockProductItem } from "@/features/produk/types";
+import type { MarginInfo, ProductItem } from "@/features/produk/types";
 import type { Product } from "@/shared/types/api";
 
 export const formatRupiah = (n: number) =>
@@ -27,31 +27,18 @@ export const getMarginInfo = (
   return { laba, pct, color, tint, label };
 };
 
-export const mapProductToItem = (p: Product): MockProductItem => {
-  const sellingPrice = Number(p.sellingPriceIdr) || 0;
-  const mockHpp = Math.round(sellingPrice * 0.35);
-  const margin =
-    sellingPrice > 0 ? ((sellingPrice - mockHpp) / sellingPrice) * 100 : 0;
-  return {
-    id: p.id,
-    sku: p.sku || `P-${p.id.slice(0, 6)}`,
-    nama: p.name,
-    kategori: p.category || "Umum",
-    hargaJual: sellingPrice,
-    hppEstimasi: mockHpp,
-    marginPersen: Math.round(margin * 10) / 10,
-    status: p.isActive ? "Aktif" : "Nonaktif",
-    jenis:
-      p.kind === "made_to_order"
-        ? "Diracik saat order"
-        : "Barang Jadi / Siap Jual",
-    resep: [
-      {
-        namaBahan: "Komposisi Resep Utama",
-        qty: 1,
-        satuan: "porsi",
-        biayaSubtotal: mockHpp,
-      },
-    ],
-  };
+const kindLabelMap: Record<string, ProductItem["jenis"]> = {
+  made_to_order: "Diracik saat order",
+  finished_good: "Barang Jadi / Siap Jual",
+  pre_order: "Pre-Order",
 };
+
+export const mapProductToItem = (p: Product): ProductItem => ({
+  id: p.id,
+  sku: p.sku || "-",
+  nama: p.name,
+  kategori: p.category || "Umum",
+  hargaJual: Number(p.sellingPriceIdr) || 0,
+  status: p.isActive ? "Aktif" : "Nonaktif",
+  jenis: kindLabelMap[p.kind] || "Barang Jadi / Siap Jual",
+});

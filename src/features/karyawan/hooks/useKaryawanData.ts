@@ -1,37 +1,39 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useStaff } from "@/features/karyawan/hooks/useStaff";
 import { useShifts } from "@/features/core/hooks/useShifts";
-import { usePayroll } from "@/features/karyawan/hooks/usePayroll";
-import {
-  INITIAL_SHIFT_LOGS,
-  INITIAL_STAFFS,
-} from "@/features/karyawan/data/karyawanData";
 import { mapApiShift, mapApiStaff } from "@/features/karyawan/utils/mappers";
 import type { ShiftLog, Staff } from "@/features/karyawan/types";
 
 export const useKaryawanData = () => {
-  const [localStaffs, setLocalStaffs] = useState<Staff[]>(INITIAL_STAFFS);
-  const [localShiftLogs, setLocalShiftLogs] =
-    useState<ShiftLog[]>(INITIAL_SHIFT_LOGS);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedRoleFilter, setSelectedRoleFilter] = useState("all");
 
-  const { staff: beStaff, createStaff } = useStaff();
-  const { shifts: beShifts } = useShifts();
-  usePayroll();
+  const staffHook = useStaff({ limit: 100 });
+  const shiftHook = useShifts({ limit: 50 });
 
-  const staffs: Staff[] =
-    beStaff && beStaff.length > 0 ? beStaff.map(mapApiStaff) : localStaffs;
+  const staffs: Staff[] = useMemo(
+    () => staffHook.staffList.map(mapApiStaff),
+    [staffHook.staffList],
+  );
 
-  const shiftLogs: ShiftLog[] =
-    beShifts && beShifts.length > 0
-      ? beShifts.map(mapApiShift)
-      : localShiftLogs;
+  const shiftLogs: ShiftLog[] = useMemo(
+    () => (shiftHook.shifts || []).map((sh) => mapApiShift(sh, staffs)),
+    [shiftHook.shifts, staffs],
+  );
+
+  const activeShift: ShiftLog | null = useMemo(
+    () =>
+      shiftHook.activeShift
+        ? mapApiShift(shiftHook.activeShift, staffs)
+        : null,
+    [shiftHook.activeShift, staffs],
+  );
 
   const filteredStaffs = staffs.filter((stf) => {
+    const query = searchQuery.toLowerCase();
     const matchesSearch =
-      stf.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      stf.role.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      stf.name.toLowerCase().includes(query) ||
+      stf.role.toLowerCase().includes(query) ||
       stf.phone.includes(searchQuery);
     const matchesRole =
       selectedRoleFilter === "all" || stf.role === selectedRoleFilter;
@@ -41,15 +43,24 @@ export const useKaryawanData = () => {
   return {
     staffs,
     shiftLogs,
+    activeShift,
     filteredStaffs,
     searchQuery,
     setSearchQuery,
     selectedRoleFilter,
     setSelectedRoleFilter,
-    createStaff,
-    localStaffs,
-    setLocalStaffs,
-    localShiftLogs,
-    setLocalShiftLogs,
+    isLoadingStaff: staffHook.isLoadingStaff,
+    staffError: staffHook.staffError,
+    refetchStaff: staffHook.refetchStaff,
+    createStaff: staffHook.createStaff,
+    updateStaff: staffHook.updateStaff,
+    deleteStaff: staffHook.deleteStaff,
+    isLoadingShifts: shiftHook.isLoadingShifts,
+    shiftsError: shiftHook.shiftsError,
+    refetchShifts: shiftHook.refetchShifts,
+    openShift: shiftHook.openShift,
+    closeShift: shiftHook.closeShift,
+    isOpeningShift: shiftHook.isOpeningShift,
+    isClosingShift: shiftHook.isClosingShift,
   };
 };

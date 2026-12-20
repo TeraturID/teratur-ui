@@ -18,10 +18,10 @@ export interface Staff {
   joinedDate: string;
   baseSalary: number;
   allowance: number;
-  currentShift: string;
+  outletName: string;
+  isActive: boolean;
   totalSalesHandled: number;
   totalTrx: number;
-  ratingScore: number;
 }
 
 export interface ShiftLog {
@@ -32,10 +32,13 @@ export interface ShiftLog {
   startingCash: number;
   cashSales: number;
   qrisSales: number;
-  actualPhysicalCash: number;
-  difference: number;
+  expectedCash: number | null;
+  actualPhysicalCash: number | null;
+  difference: number | null;
   notes: string;
   status: "Selesai & Seimbang" | "Selisih Kas" | "Sedang Berjalan";
+  openedTime: string;
+  closedTime: string | null;
 }
 
 export type KaryawanTab =
@@ -52,14 +55,22 @@ export interface NewStaffForm {
   email: string;
   status: StaffStatus;
   baseSalary: number;
-  allowance: number;
-  currentShift: string;
 }
 
-export interface HandoverForm {
-  cashierName: string;
-  shiftName: "Shift Pagi" | "Shift Malam";
+export interface ShiftForm {
+  shiftName: "morning" | "evening";
   startingCash: number;
+  cashierStaffId: string;
   physicalCashCount: number;
+  notes: string;
+}
+
+export interface PayrollForm {
+  staffId: string;
+  periodStart: string;
+  periodEnd: string;
+  baseSalaryIdr: number;
+  bonusIdr: number;
+  deductionsIdr: number;
   notes: string;
 }

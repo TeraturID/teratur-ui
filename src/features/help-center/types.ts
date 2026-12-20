@@ -17,4 +17,5 @@ export interface QuickGuide {
   description: string;
   duration: string;
   iconColor: string;
+  route: string;
 }
