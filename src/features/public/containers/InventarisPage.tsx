@@ -2,7 +2,7 @@ import React from "react";
 import { PublicLayout } from "@/app/layouts/PublicLayout";
 import { Seo } from "@/shared/ui/Seo";
 import { ROUTES } from "@/shared/constants/routes";
-import { InventarisHero } from "@/features/public/components/InventarisHero";
+// import { InventarisHero } from "@/features/public/components/InventarisHero";
 import { MarketingFeatureGrid } from "@/features/public/components/MarketingFeatureGrid";
 import { MarketingHowItWorks } from "@/features/public/components/MarketingHowItWorks";
 import { MarketingTestimonials } from "@/features/public/components/MarketingTestimonials";
