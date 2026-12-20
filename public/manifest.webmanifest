@@ -1,0 +1,78 @@
+{
+  "id": "/",
+  "name": "Teratur.id — POS & Smart Inventory F&B",
+  "short_name": "Teratur.id",
+  "description": "Aplikasi POS dan manajemen stok untuk bisnis F&B: kasir, resep HPP, auto stock deduction, waste control, dan laporan keuangan.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0066FF",
+  "categories": ["business", "finance", "productivity"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "POS Kasir",
+      "short_name": "POS",
+      "description": "Buka halaman Point of Sale",
+      "url": "/layanan/pos",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Manajemen Inventaris",
+      "short_name": "Inventaris",
+      "description": "Buka halaman manajemen inventaris",
+      "url": "/layanan/inventaris",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Masuk Dashboard",
+      "short_name": "Masuk",
+      "description": "Masuk ke akun Teratur.id",
+      "url": "/auth/login",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

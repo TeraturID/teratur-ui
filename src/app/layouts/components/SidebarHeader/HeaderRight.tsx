@@ -14,6 +14,7 @@ import {
   SunOutlined,
   UserOutlined,
 } from "@ant-design/icons";
+import { PwaInstallButton } from "@/shared/pwa";
 
 const PROFILE_MENU_ITEMS: MenuProps["items"] = [
   { key: "profile", icon: <UserOutlined />, label: "Profil Saya" },
@@ -47,6 +48,7 @@ export const HeaderRight: React.FC<HeaderRightProps> = ({
   onProfileMenuClick,
 }) => (
       <div style={{ display: "flex", alignItems: "center", gap: isMobile ? 8 : 12, flexShrink: 0 }}>
+        <PwaInstallButton variant="icon" />
         <Tooltip title="Notifikasi" placement="bottom">
           <div style={{ position: "relative", display: "inline-flex" }}>
             <Button

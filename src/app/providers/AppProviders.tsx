@@ -4,6 +4,7 @@ import { HelmetProvider } from "react-helmet-async";
 import { Toaster } from "sonner";
 import { LoadingSkeleton } from "@/shared/ui/LoadingSkeleton";
 import { setUnauthorizedHandler } from "@/shared/lib/apiClient";
+import { PwaRuntime } from "@/shared/pwa";
 import { router } from "@/app/router";
 
 const queryClient = new QueryClient({
@@ -31,6 +32,7 @@ export const AppProviders: React.FC<AppProvidersProps> = ({ children }) => {
           <Suspense fallback={<LoadingSkeleton />}>
             {children}
           </Suspense>
+          <PwaRuntime />
           <Toaster position="top-right" richColors />
         </QueryClientProvider>
       </HelmetProvider>

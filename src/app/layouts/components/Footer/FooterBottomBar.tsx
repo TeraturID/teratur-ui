@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ROUTES } from "@/shared/constants/routes";
+import { PwaInstallButton } from "@/shared/pwa";
 
 const legalLink = "transition-colors hover:text-white";
 
@@ -22,6 +23,7 @@ export const FooterBottomBar: React.FC = () => (
       <Link to={ROUTES.TERMS} className={legalLink}>
         Syarat &amp; Ketentuan
       </Link>
+      <PwaInstallButton variant="footer" />
     </div>
   </div>
 );

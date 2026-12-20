@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { ROUTES } from "@/shared/constants/routes";
+import { PwaInstallButton } from "@/shared/pwa";
 import { MobileNavSubmenu } from "./MobileNavSubmenu";
 import { NAV_GROUPS } from "./navLinks";
 
@@ -138,6 +139,7 @@ export const MobileNavMenu: React.FC<MobileNavMenuProps> = ({
         </div>
 
         <div className="shrink-0 border-t border-[#0A0A0A]/10 bg-white px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
+          <PwaInstallButton variant="mobile" className="mb-2" />
           <div className="grid grid-cols-2 gap-2">
             <Link
               to={ROUTES.AUTH.LOGIN}
