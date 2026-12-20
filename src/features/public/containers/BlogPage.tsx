@@ -41,9 +41,6 @@ export const BlogPage: React.FC = () => {
             data-reveal="fade-up"
           >
             <div className="lg:col-span-8">
-              <span className="public-eyebrow text-[#0066FF]">
-                Blog &amp; Insight Bisnis TERATUR
-              </span>
               <h1 className="public-h1-page mt-4 max-w-4xl">
                 Edukasi &amp; Tips Kelola Bisnis{" "}
                 <span className="text-[#0066FF]">F&amp;B Modern</span>

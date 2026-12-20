@@ -35,9 +35,9 @@ export const BlogPostCard: React.FC<BlogPostCardProps> = ({
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
-        <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[0.62rem] font-semibold uppercase tracking-wider text-[#0A0A0A] backdrop-blur-sm">
+        {/* <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[0.62rem] font-semibold uppercase tracking-wider text-[#0A0A0A] backdrop-blur-sm">
           {post.category}
-        </span>
+        </span> */}
       </Link>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
