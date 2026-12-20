@@ -3,6 +3,7 @@ import {
   IloveTeraturBgAuth,
   IloveTeraturBgAuthSrcSet,
 } from "@/shared/assets";
+import { LazyImage } from "@/shared/ui/LazyImage";
 
 const HIGHLIGHTS = [
   "Catat transaksi lebih cepat",
@@ -16,7 +17,7 @@ export const LoginBrandingPanel: React.FC = () => (
   <aside className="flex min-h-dvh flex-col justify-center border-l border-[#0A0A0A]/10 bg-white px-10 py-10 xl:px-16 xl:py-12">
     <div className="mx-auto w-full max-w-[596px]">
       <div className="relative h-[min(58vh,596px)] w-full overflow-hidden bg-[#0a0a0a]">
-        <img
+        <LazyImage
           src={IloveTeraturBgAuth}
           srcSet={IloveTeraturBgAuthSrcSet}
           sizes="(min-width: 1280px) 596px, 46vw"
@@ -24,7 +25,8 @@ export const LoginBrandingPanel: React.FC = () => (
           height={540}
           alt=""
           loading="lazy"
-          decoding="async"
+          placeholderClassName="bg-[#1A1A1A]"
+          fallbackClassName="bg-[#1A1A1A]"
           className="absolute inset-0 h-full w-full object-cover opacity-25 grayscale"
         />
         <div className="absolute inset-0 bg-gradient-to-br from-[#0A0A0A] via-[#0A0A0A]/85 to-[#0A0A0A]/55" />

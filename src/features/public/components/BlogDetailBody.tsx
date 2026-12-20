@@ -2,6 +2,7 @@ import React from "react";
 import { Tag } from "lucide-react";
 import type { BlogPost } from "@/features/public/data/blogData";
 import { buildUnsplashSrcSet } from "@/shared/lib/image";
+import { LazyImage } from "@/shared/ui/LazyImage";
 
 interface BlogDetailBodyProps {
   post: BlogPost;
@@ -26,15 +27,15 @@ export const BlogDetailBody: React.FC<BlogDetailBodyProps> = ({ post }) => {
         className="mt-8 overflow-hidden rounded-[1.75rem] border border-[#0A0A0A]/10 bg-[#0A0A0A] shadow-[0_24px_70px_rgba(10, 10, 10,0.12)]"
         data-reveal="zoom"
       >
-        <img
+        <LazyImage
           src={post.image}
           srcSet={buildUnsplashSrcSet(post.image, [640, 960, 1200])}
           sizes="(min-width: 1024px) 900px, 92vw"
           width={1200}
           height={675}
           alt={post.title}
+          loading="eager"
           fetchPriority="high"
-          decoding="async"
           className="h-[17rem] w-full object-cover sm:h-[25rem] lg:h-[30rem]"
         />
       </div>

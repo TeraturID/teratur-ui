@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import type { BlogPost } from "@/features/public/data/blogData";
 import { buildUnsplashSrcSet } from "@/shared/lib/image";
+import { LazyImage } from "@/shared/ui/LazyImage";
 import { BlogPostMeta } from "./BlogPostMeta";
 
 interface BlogFeaturedPostProps {
@@ -19,15 +20,15 @@ export const BlogFeaturedPost: React.FC<BlogFeaturedPostProps> = ({ post }) => {
         to={`/blog/${post.id}`}
         className="relative block overflow-hidden lg:order-2 lg:col-span-7"
       >
-        <img
+        <LazyImage
           src={post.image}
           srcSet={buildUnsplashSrcSet(post.image, [640, 960, 1200])}
           sizes="(min-width: 1024px) 58vw, 92vw"
           width={1200}
           height={675}
           alt={post.title}
+          loading="eager"
           fetchPriority="high"
-          decoding="async"
           className="h-64 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] sm:h-[22rem] lg:h-full lg:min-h-[26rem]"
         />
         <span className="absolute left-5 top-5 rounded-full bg-white/95 px-3 py-1 text-[0.64rem] font-semibold uppercase tracking-wider text-[#0A0A0A] backdrop-blur-sm">

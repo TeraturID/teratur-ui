@@ -8,6 +8,7 @@ import {
   // WifiOff,
 } from "lucide-react";
 import { buildUnsplashSrcSet } from "@/shared/lib/image";
+import { LazyImage } from "@/shared/ui/LazyImage";
 
 const POS_IMAGE =
   "https://images.unsplash.com/photo-1556740758-90de374c12ad?q=80&w=900&auto=format&fit=crop";
@@ -60,30 +61,30 @@ export const LandingHeroSecondary: React.FC = () => {
 
           <div className="relative hidden h-[24rem] sm:block lg:col-span-6 lg:h-[30rem]">
             <div className="site-image-frame absolute right-0 top-0 h-[88%] w-[72%] shadow-[0_30px_70px_rgba(10, 10, 10,0.16)]">
-              <img
+              <LazyImage
                 src={POS_IMAGE}
                 srcSet={buildUnsplashSrcSet(POS_IMAGE, [480, 720, 900])}
                 sizes="(min-width: 1024px) 42vw, 70vw"
                 width={900}
                 height={600}
                 alt="Transaksi kasir modern dengan pembayaran digital"
-                className="h-full w-full object-cover"
                 loading="lazy"
-                decoding="async"
+                fetchPriority="low"
+                className="h-full w-full object-cover"
               />
             </div>
 
             <div className="absolute bottom-0 left-0 w-[42%] overflow-hidden rounded-[1.5rem] border-4 border-[#F6F6F6] bg-white shadow-xl">
-              <img
+              <LazyImage
                 src={COFFEE_IMAGE}
                 srcSet={buildUnsplashSrcSet(COFFEE_IMAGE, [280, 420, 560])}
                 sizes="220px"
                 width={560}
                 height={560}
                 alt="Secangkir kopi dari resep bahan baku terukur"
-                className="aspect-square w-full object-cover"
                 loading="lazy"
-                decoding="async"
+                fetchPriority="low"
+                className="aspect-square w-full object-cover"
               />
             </div>
           </div>

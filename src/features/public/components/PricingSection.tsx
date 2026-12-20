@@ -61,7 +61,7 @@ const planButtonClass = (popular: boolean, isContact: boolean) => {
 
 export const PricingSection: React.FC = () => {
   return (
-    <section id="pricing" className="public-section bg-white">
+    <section className="public-section bg-white">
       <div className="public-container">
         <div
           className="mb-10 grid gap-6 sm:mb-14 lg:grid-cols-12 lg:items-end"

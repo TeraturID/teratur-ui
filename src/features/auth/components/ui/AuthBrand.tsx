@@ -5,6 +5,7 @@ import {
   IloveTeraturLogoDimensions,
 } from "@/shared/assets";
 import { ROUTES } from "@/shared/constants/routes";
+import { LazyImage } from "@/shared/ui/LazyImage";
 
 interface AuthBrandProps {
   inverted?: boolean;
@@ -20,12 +21,15 @@ export const AuthBrand: React.FC<AuthBrandProps> = ({
     aria-label="Teratur.Id Beranda"
     className={`inline-flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current ${className}`}
   >
-    <img
+    <LazyImage
       src={IloveTeraturLogo}
       alt=""
       width={IloveTeraturLogoDimensions.width}
       height={IloveTeraturLogoDimensions.height}
-      decoding="async"
+      loading="eager"
+      fetchPriority="high"
+      placeholderClassName="bg-current/10"
+      fallbackClassName="bg-current/10"
       className="h-7 w-7 object-contain"
     />
     <span

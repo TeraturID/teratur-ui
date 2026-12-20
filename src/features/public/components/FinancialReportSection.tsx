@@ -3,17 +3,18 @@ import { Link } from "react-router-dom";
 import { ArrowRight, MoveRight } from "lucide-react";
 import { ROUTES } from "@/shared/constants/routes";
 import { buildUnsplashSrcSet } from "@/shared/lib/image";
+import { LazyImage } from "@/shared/ui/LazyImage";
 
 const FINANCE_IMAGE =
   "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=1000&auto=format&fit=crop";
 
 export const FinancialReportSection: React.FC = () => {
   return (
-    <section id="laporan" className="public-section bg-white">
+    <section className="public-section bg-white">
       <div className="public-container grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="relative lg:col-span-5" data-reveal="clip">
           <div className="site-image-frame aspect-4/5 w-full shadow-[0_30px_70px_rgba(10, 10, 10,0.1)]">
-            <img
+            <LazyImage
               src={FINANCE_IMAGE}
               srcSet={buildUnsplashSrcSet(FINANCE_IMAGE, [480, 720, 1000])}
               sizes="(min-width: 1024px) 38vw, 92vw"
@@ -21,7 +22,6 @@ export const FinancialReportSection: React.FC = () => {
               height={1250}
               alt="Manajemen Keuangan Outlet"
               loading="lazy"
-              decoding="async"
               className="site-parallax h-full w-full object-cover"
             />
           </div>

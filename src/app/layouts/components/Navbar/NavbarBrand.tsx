@@ -5,6 +5,7 @@ import {
   IloveTeraturLogoDimensions,
 } from "@/shared/assets";
 import { ROUTES } from "@/shared/constants/routes";
+import { LazyImage } from "@/shared/ui/LazyImage";
 
 interface NavbarBrandProps {
   transparent: boolean;
@@ -21,12 +22,15 @@ export const NavbarBrand: React.FC<NavbarBrandProps> = ({
     className="group inline-flex shrink-0 items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
     aria-label="Teratur.Id Beranda"
   >
-    <img
+    <LazyImage
       src={IloveTeraturLogo}
       alt=""
       width={IloveTeraturLogoDimensions.width}
       height={IloveTeraturLogoDimensions.height}
-      decoding="async"
+      loading="eager"
+      fetchPriority="high"
+      placeholderClassName="bg-current/10"
+      fallbackClassName="bg-current/10"
       className="h-7 w-7 object-contain transition-transform duration-300 group-hover:scale-[1.04] motion-reduce:transition-none"
     />
     <span className="font-display text-[1.2rem] font-semibold leading-none tracking-[-0.045em]">

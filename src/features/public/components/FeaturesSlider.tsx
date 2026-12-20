@@ -25,7 +25,6 @@ export const FeaturesShowcase: React.FC = () => {
 
   return (
     <section
-      id="master"
       aria-labelledby="showcase-title"
       className="public-section bg-white"
     >

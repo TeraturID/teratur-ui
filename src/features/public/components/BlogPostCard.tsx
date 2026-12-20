@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import type { BlogPost } from "@/features/public/data/blogData";
 import { buildUnsplashSrcSet } from "@/shared/lib/image";
+import { LazyImage } from "@/shared/ui/LazyImage";
 import { BlogPostMeta } from "./BlogPostMeta";
 
 interface BlogPostCardProps {
@@ -24,7 +25,7 @@ export const BlogPostCard: React.FC<BlogPostCardProps> = ({
         to={`/blog/${post.id}`}
         className="relative block aspect-[16/10] overflow-hidden bg-[#F6F6F6]"
       >
-        <img
+        <LazyImage
           src={post.image}
           srcSet={buildUnsplashSrcSet(post.image, [420, 640, 960])}
           sizes="(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 92vw"
@@ -32,7 +33,6 @@ export const BlogPostCard: React.FC<BlogPostCardProps> = ({
           height={600}
           alt={post.title}
           loading="lazy"
-          decoding="async"
           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
         <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[0.62rem] font-semibold uppercase tracking-wider text-[#0A0A0A] backdrop-blur-sm">

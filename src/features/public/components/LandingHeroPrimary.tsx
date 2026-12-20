@@ -1,34 +1,67 @@
-import type { CSSProperties } from "react";
+import { useRef, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, PlayCircle } from "lucide-react";
 import { ROUTES } from "@/shared/constants/routes";
-import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
+import { useInView } from "@/shared/hooks/useInView";
+import { usePageVisible } from "@/shared/hooks/usePageVisible";
+import { buildUnsplashSrcSet } from "@/shared/lib/image";
+import { LazyImage } from "@/shared/ui/LazyImage";
+import { useHeroVideo } from "@/features/public/hooks/useHeroVideo";
 
 const HERO_VIDEO = "/Footage.mp4";
 const HERO_POSTER =
   "https://images.unsplash.com/photo-1552566626-52f8b828add9?q=85&w=1600&auto=format&fit=crop";
 
 export const LandingHeroPrimary: React.FC = () => {
-  const prefersReducedMotion = useMediaQuery(
-    "(prefers-reduced-motion: reduce)",
-  );
+  const [heroRef, heroInView] = useInView<HTMLDivElement>({
+    threshold: 0.01,
+  });
+  const pageVisible = usePageVisible();
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const video = useHeroVideo(heroInView, videoRef);
+  const showVideo = video.videoEnabled && video.isReady;
 
   return (
-    <div className="relative flex h-full min-h-svh flex-1 flex-col overflow-hidden bg-[#0A0A0A] text-white">
-      <video
-        className="absolute inset-0 h-full w-full object-cover opacity-65"
-        poster={HERO_POSTER}
-        autoPlay={!prefersReducedMotion}
-        muted
-        loop
-        playsInline
-        preload={prefersReducedMotion ? "none" : "auto"}
-        aria-hidden="true"
-        tabIndex={-1}
-        disablePictureInPicture
-      >
-        <source src={HERO_VIDEO} type="video/mp4" />
-      </video>
+    <div
+      ref={heroRef}
+      data-motion-paused={!heroInView || !pageVisible}
+      className="relative flex h-full min-h-svh flex-1 flex-col overflow-hidden bg-[#0A0A0A] text-white"
+    >
+      <LazyImage
+        src={HERO_POSTER}
+        srcSet={buildUnsplashSrcSet(HERO_POSTER, [640, 960, 1280, 1600])}
+        sizes="100vw"
+        width={1600}
+        height={900}
+        alt="Suasana operasional kafe dengan kasir dan pelanggan"
+        loading="eager"
+        fetchPriority="high"
+        placeholderClassName="bg-[#1A1A1A]"
+        fallbackClassName="bg-[#1A1A1A] text-white/55"
+        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 motion-reduce:transition-none ${
+          showVideo ? "opacity-0" : "opacity-65"
+        }`}
+      />
+      {video.videoEnabled && (
+        <video
+          ref={videoRef}
+          onCanPlay={video.markReady}
+          onPlaying={video.markReady}
+          onError={video.markError}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 motion-reduce:transition-none ${
+            showVideo ? "opacity-65" : "opacity-0"
+          }`}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+          tabIndex={-1}
+          disablePictureInPicture
+        >
+          <source src={HERO_VIDEO} type="video/mp4" />
+        </video>
+      )}
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10, 10, 10,0.78)_0%,rgba(10, 10, 10,0.28)_42%,rgba(10, 10, 10,0.92)_100%)]" />
       <div className="site-dot-grid pointer-events-none absolute inset-0 opacity-25" />
 

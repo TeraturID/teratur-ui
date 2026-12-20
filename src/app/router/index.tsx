@@ -3,9 +3,9 @@ import { lazy } from "react";
 import { createBrowserRouter } from "react-router-dom";
 import { AuthLayout } from "@/app/layouts/AuthLayout";
 import { RootLayout } from "@/app/layouts/RootLayout";
+import LandingPage from "@/pages/landing/LandingPage";
 import { ROUTES } from "@/shared/constants/routes";
 
-const LandingPage = lazy(() => import("@/pages/landing/LandingPage"));
 const TutorialPage = lazy(() => import("@/pages/tutorial/TutorialPage"));
 const HardwarePage = lazy(() => import("@/pages/hardware/HardwarePage"));
 const KontakPage = lazy(() => import("@/pages/kontak/KontakPage"));

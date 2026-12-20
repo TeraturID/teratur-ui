@@ -46,7 +46,7 @@ export const FAQ: React.FC = () => {
   };
 
   return (
-    <section id="faq" className="public-section bg-[#F6F6F6]">
+    <section className="public-section bg-[#F6F6F6]">
       <div className="public-container grid gap-8 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-4" data-reveal="fade-up">
           <h2 className="public-h2 mt-4">Hal yang Sering Ditanyakan</h2>

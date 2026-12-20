@@ -18,26 +18,16 @@ const readDelay = (element: HTMLElement) => {
 export const useScrollReveal = (key?: string) => {
   useLayoutEffect(() => {
     const root = document.documentElement;
-    const elements = Array.from(
-      document.querySelectorAll<HTMLElement>(REVEAL_SELECTOR),
-    );
 
     if (
       prefersReducedMotion() ||
-      typeof IntersectionObserver === "undefined" ||
-      elements.length === 0
+      typeof IntersectionObserver === "undefined"
     ) {
       root.classList.remove("motion-ready");
       return;
     }
 
-    elements.forEach((element) => {
-      element.classList.remove("is-revealed");
-      readDelay(element);
-    });
-
-    root.classList.add("motion-ready");
-
+    const observed = new WeakSet<Element>();
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -49,9 +39,39 @@ export const useScrollReveal = (key?: string) => {
       { threshold: 0.05, rootMargin: "0px 0px -6% 0px" },
     );
 
-    elements.forEach((element) => observer.observe(element));
+    const prepare = (element: HTMLElement) => {
+      if (observed.has(element)) return;
+      observed.add(element);
+      element.classList.remove("is-revealed");
+      readDelay(element);
+      observer.observe(element);
+    };
+
+    const collect = (node: Node) => {
+      if (!(node instanceof HTMLElement)) return;
+      if (node.matches(REVEAL_SELECTOR)) prepare(node);
+      node
+        .querySelectorAll<HTMLElement>(REVEAL_SELECTOR)
+        .forEach(prepare);
+    };
+
+    document
+      .querySelectorAll<HTMLElement>(REVEAL_SELECTOR)
+      .forEach(prepare);
+    root.classList.add("motion-ready");
+
+    const mutationObserver = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        mutation.addedNodes.forEach(collect);
+      });
+    });
+    mutationObserver.observe(document.body, {
+      childList: true,
+      subtree: true,
+    });
 
     return () => {
+      mutationObserver.disconnect();
       observer.disconnect();
       root.classList.remove("motion-ready");
     };

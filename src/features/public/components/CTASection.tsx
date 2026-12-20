@@ -3,10 +3,16 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { ROUTES } from "@/shared/constants/routes";
 
-export const CTASection: React.FC = () => {
+interface CTASectionProps {
+  sectionId?: string | null;
+}
+
+export const CTASection: React.FC<CTASectionProps> = ({
+  sectionId = "demo",
+}) => {
   return (
     <section
-      id="demo"
+      id={sectionId ?? undefined}
       className="relative overflow-hidden bg-[#0066FF] text-white"
     >
       <div className="site-dot-grid pointer-events-none absolute inset-0 opacity-25" />

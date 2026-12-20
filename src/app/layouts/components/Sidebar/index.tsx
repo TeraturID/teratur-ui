@@ -12,6 +12,7 @@ import { SidebarStyles } from "./sidebarStyles";
 import { sidebarMenuItems } from "./menuItems";
 import { ROUTES } from "@/shared/constants/routes";
 import { LogOutIcon } from "lucide-react";
+import { LazyImage } from "@/shared/ui/LazyImage";
 
 interface SidebarProps {
   collapsed: boolean;
@@ -69,11 +70,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed }) => {
           }}
         >
           {collapsed && (
-            <img
+            <LazyImage
               src={IloveTeraturLogo}
               alt="Teratur"
               width={IloveTeraturLogoDimensions.width}
               height={IloveTeraturLogoDimensions.height}
+              loading="eager"
+              fetchPriority="high"
+              fallbackClassName="bg-[#F6F6F6]"
+              fallbackLabel=""
               style={{ height: 32, width: 32, objectFit: "contain" }}
             />
           )}

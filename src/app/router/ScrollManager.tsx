@@ -4,7 +4,23 @@ import { getScrollBehavior } from "@/shared/lib/scroll";
 
 const HASH_SCROLL_DELAY_MS = 100;
 const HASH_SCROLL_RETRY_MS = 50;
-const HASH_SCROLL_MAX_RETRIES = 20;
+const HASH_SCROLL_MAX_RETRIES = 100;
+
+const isTargetReady = (target: HTMLElement) => {
+  const sections = document.querySelectorAll<HTMLElement>(
+    '[data-deferred-section="true"]',
+  );
+  for (const section of sections) {
+    const mustBeReady =
+      (section.compareDocumentPosition(target) &
+        Node.DOCUMENT_POSITION_FOLLOWING) !==
+      0;
+    if (mustBeReady && section.dataset.deferredReady !== "true") {
+      return false;
+    }
+  }
+  return true;
+};
 
 const getHashTargetId = (hash: string): string => {
   const rawId = hash.replace(/^#/, "");
@@ -44,7 +60,7 @@ export const ScrollManager = () => {
     const tryScroll = () => {
       if (cancelled) return;
       const target = document.getElementById(targetId);
-      if (target) {
+      if (target && isTargetReady(target)) {
         target.scrollIntoView({
           behavior: getScrollBehavior(),
           block: "start",

@@ -22,7 +22,7 @@ const steps = [
 
 export const WorkflowSection: React.FC = () => {
   return (
-    <section id="inventory" className="public-section bg-[#F6F6F6]">
+    <section className="public-section bg-[#F6F6F6]">
       <div className="public-container">
         <div
           className="mb-10 grid gap-6 sm:mb-14 lg:grid-cols-12 lg:items-end"

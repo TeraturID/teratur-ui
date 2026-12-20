@@ -12,9 +12,13 @@ export const useScrollProgress = <T extends HTMLElement>(
     const desktopQuery = window.matchMedia("(min-width: 1024px)");
     let frame = 0;
     let active = false;
+    let inView = true;
 
     const shouldRun = () =>
-      desktopQuery.matches && !reduceMotion.matches && !document.hidden;
+      inView &&
+      desktopQuery.matches &&
+      !reduceMotion.matches &&
+      !document.hidden;
 
     const update = () => {
       frame = 0;
@@ -42,18 +46,34 @@ export const useScrollProgress = <T extends HTMLElement>(
           window.cancelAnimationFrame(frame);
           frame = 0;
         }
-        element.style.setProperty(cssVariable, "0");
+        if (reduceMotion.matches || !desktopQuery.matches) {
+          element.style.setProperty(cssVariable, "0");
+        }
         return;
       }
-      schedule();
+      update();
     };
 
     active = shouldRun();
     if (active) {
       update();
-    } else {
+    } else if (reduceMotion.matches || !desktopQuery.matches) {
       element.style.setProperty(cssVariable, "0");
     }
+
+    const viewObserver =
+      typeof IntersectionObserver === "undefined"
+        ? null
+        : new IntersectionObserver(
+            (entries) => {
+              const entry = entries[0];
+              if (!entry) return;
+              inView = entry.isIntersecting;
+              syncActive();
+            },
+            { rootMargin: "120px 0px" },
+          );
+    viewObserver?.observe(element);
 
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", syncActive);
@@ -63,6 +83,7 @@ export const useScrollProgress = <T extends HTMLElement>(
 
     return () => {
       if (frame) window.cancelAnimationFrame(frame);
+      viewObserver?.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", syncActive);
       document.removeEventListener("visibilitychange", syncActive);

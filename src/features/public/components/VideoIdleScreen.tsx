@@ -1,6 +1,7 @@
 import React from "react";
 import { Play } from "lucide-react";
 import { buildUnsplashSrcSet } from "@/shared/lib/image";
+import { LazyImage } from "@/shared/ui/LazyImage";
 
 const VIDEO_POSTER =
   "https://images.unsplash.com/photo-1586880244406-556ebe35f282?q=80&w=1200&auto=format&fit=crop";
@@ -23,7 +24,7 @@ export const VideoIdleScreen: React.FC<VideoIdleScreenProps> = ({
         isActive ? "pointer-events-none hidden" : "flex"
       }`}
     >
-      <img
+      <LazyImage
         src={VIDEO_POSTER}
         srcSet={buildUnsplashSrcSet(VIDEO_POSTER, [480, 900, 1200])}
         sizes="(min-width: 1024px) 900px, 92vw"
@@ -31,7 +32,8 @@ export const VideoIdleScreen: React.FC<VideoIdleScreenProps> = ({
         height={675}
         alt=""
         loading="lazy"
-        decoding="async"
+        placeholderClassName="bg-[#1A1A1A]"
+        fallbackClassName="bg-[#1A1A1A]"
         className="absolute inset-0 h-full w-full object-cover opacity-30 transition-transform duration-700 ease-out group-hover:scale-[1.03]"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/75 to-[#0A0A0A]/35" />

@@ -12,7 +12,7 @@ const chapterForTime = (time: number): number => {
   return 0;
 };
 
-export const useVideoTutorialPlayer = () => {
+export const useVideoTutorialPlayer = (inView = true) => {
   const [isActive, setIsActive] = useState<boolean>(false);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [currentTime, setCurrentTime] = useState<number>(0);
@@ -25,7 +25,7 @@ export const useVideoTutorialPlayer = () => {
   const currentTimeRef = useRef<number>(0);
 
   useEffect(() => {
-    if (!isActive || !isPlaying || !pageVisible) return;
+    if (!isActive || !isPlaying || !pageVisible || !inView) return;
     const timer = window.setInterval(() => {
       const next = Math.min(currentTimeRef.current + 1, TOTAL_DURATION);
       currentTimeRef.current = next;
@@ -34,7 +34,7 @@ export const useVideoTutorialPlayer = () => {
       if (next >= TOTAL_DURATION) setIsPlaying(false);
     }, 1000);
     return () => window.clearInterval(timer);
-  }, [isActive, isPlaying, pageVisible]);
+  }, [isActive, isPlaying, pageVisible, inView]);
 
   const activateVideoPlayer = () => {
     setIsActive(true);

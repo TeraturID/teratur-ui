@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
 import { MobileNavMenu } from "./MobileNavMenu";
@@ -11,6 +11,8 @@ import { useNavbarState } from "./useNavbarState";
 
 const NavbarContent: React.FC<{ pathname: string }> = ({ pathname }) => {
   const headerRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const wasMenuOpenRef = useRef(false);
   const [mobileMenuMounted, setMobileMenuMounted] = useState(false);
   const nav = useNavbarState(pathname, headerRef);
 
@@ -18,6 +20,13 @@ const NavbarContent: React.FC<{ pathname: string }> = ({ pathname }) => {
     if (!nav.mobileMenuOpen) setMobileMenuMounted(true);
     nav.toggleMobileMenu();
   };
+
+  useEffect(() => {
+    if (wasMenuOpenRef.current && !nav.mobileMenuOpen) {
+      toggleRef.current?.focus({ preventScroll: true });
+    }
+    wasMenuOpenRef.current = nav.mobileMenuOpen;
+  }, [nav.mobileMenuOpen]);
 
   return (
     <header
@@ -79,26 +88,20 @@ const NavbarContent: React.FC<{ pathname: string }> = ({ pathname }) => {
             onNavigate={nav.closeAllMenus}
           />
           <button
+            ref={toggleRef}
             type="button"
             onClick={handleMobileToggle}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-opacity duration-200 hover:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current motion-reduce:transition-none lg:hidden"
+            className="navbar-menu-toggle inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-opacity duration-200 hover:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current motion-reduce:transition-none lg:hidden"
             aria-label={
               nav.mobileMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"
             }
             aria-expanded={nav.mobileMenuOpen}
+            aria-haspopup="dialog"
             aria-controls="mobile-navigation"
           >
-            <span aria-hidden="true" className="relative block h-4 w-5">
-              <span
-                className={`absolute left-0 top-[5px] h-[1.5px] w-5 bg-current transition-transform duration-200 motion-reduce:transition-none ${
-                  nav.mobileMenuOpen ? "translate-y-[3px] rotate-45" : ""
-                }`}
-              />
-              <span
-                className={`absolute bottom-[5px] left-0 h-[1.5px] w-5 bg-current transition-transform duration-200 motion-reduce:transition-none ${
-                  nav.mobileMenuOpen ? "-translate-y-[3px] -rotate-45" : ""
-                }`}
-              />
+            <span aria-hidden="true" className="navbar-menu-icon">
+              <span className="navbar-menu-line" />
+              <span className="navbar-menu-line" />
             </span>
           </button>
         </div>

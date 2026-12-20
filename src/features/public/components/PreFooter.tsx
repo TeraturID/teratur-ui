@@ -15,9 +15,15 @@ const reasons = [
   },
 ];
 
-export const PreFooter: React.FC = () => {
+interface PreFooterProps {
+  sectionId?: string | null;
+}
+
+export const PreFooter: React.FC<PreFooterProps> = ({
+  sectionId = "tentang",
+}) => {
   return (
-    <section id="tentang" className="public-section bg-white">
+    <section id={sectionId ?? undefined} className="public-section bg-white">
       <div className="public-container grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5" data-reveal="fade-up">
           <h2 className="public-h2 mt-4 max-w-xl">

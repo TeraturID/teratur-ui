@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { AUDIENCE_ITEMS } from "@/features/public/data/audienceData";
 import { buildUnsplashSrcSet } from "@/shared/lib/image";
+import { LazyImage } from "@/shared/ui/LazyImage";
 
 export const AudienceShowcase: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -51,7 +52,7 @@ export const AudienceShowcase: React.FC = () => {
                 }`}
                 style={{ flexGrow: active ? 2.7 : 1, flexBasis: 0 }}
               >
-                <img
+                <LazyImage
                   src={item.image}
                   srcSet={buildUnsplashSrcSet(item.image, [480, 720, 960])}
                   sizes="(min-width: 1024px) 45vw, 92vw"
@@ -59,7 +60,6 @@ export const AudienceShowcase: React.FC = () => {
                   height={640}
                   alt={item.title}
                   loading="lazy"
-                  decoding="async"
                   className={`audience-image absolute inset-0 h-full w-full object-cover transition-[transform,opacity] duration-500 ease-out motion-reduce:transition-none ${
                     active
                       ? "scale-100 opacity-65"

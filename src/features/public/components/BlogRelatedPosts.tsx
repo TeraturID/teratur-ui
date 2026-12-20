@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Clock } from "lucide-react";
 import type { BlogPost } from "@/features/public/data/blogData";
 import { buildUnsplashSrcSet } from "@/shared/lib/image";
+import { LazyImage } from "@/shared/ui/LazyImage";
 
 interface BlogRelatedPostsProps {
   relatedPosts: BlogPost[];
@@ -24,7 +25,7 @@ export const BlogRelatedPosts: React.FC<BlogRelatedPostsProps> = ({
             className="group flex gap-4 rounded-[1.4rem] border border-[#0A0A0A]/10 bg-white p-4 transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-0.5 hover:border-[#0A0A0A]/20 hover:shadow-[0_20px_50px_rgba(10, 10, 10,0.07)]"
           >
             <div className="h-24 w-24 shrink-0 overflow-hidden rounded-[1rem] bg-[#F6F6F6] sm:h-28 sm:w-28">
-              <img
+              <LazyImage
                 src={rel.image}
                 srcSet={buildUnsplashSrcSet(rel.image, [240, 360, 480])}
                 sizes="112px"
@@ -32,7 +33,6 @@ export const BlogRelatedPosts: React.FC<BlogRelatedPostsProps> = ({
                 height={480}
                 alt={rel.title}
                 loading="lazy"
-                decoding="async"
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
               />
             </div>
