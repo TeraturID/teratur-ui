@@ -11,7 +11,7 @@ interface MarketingCtaBannerProps {
 }
 
 export const MarketingCtaBanner: React.FC<MarketingCtaBannerProps> = ({
-  tag,
+  // tag,
   title,
   description,
   showLoginLink = false,
@@ -27,7 +27,7 @@ export const MarketingCtaBanner: React.FC<MarketingCtaBannerProps> = ({
       >
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <span className="public-eyebrow text-white/70">{tag}</span>
+            {/* <span className="public-eyebrow text-white/70">{tag}</span> */}
             <h2 className="public-h2 mt-4 max-w-3xl text-white">{title}</h2>
             <p className="mt-4 max-w-2xl text-[0.94rem] leading-relaxed text-white/75">
               {description}

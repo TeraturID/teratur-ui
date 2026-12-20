@@ -2,7 +2,7 @@ import React from "react";
 import { PublicLayout } from "@/app/layouts/PublicLayout";
 import { Seo } from "@/shared/ui/Seo";
 import { ROUTES } from "@/shared/constants/routes";
-import { PosHero } from "@/features/public/components/PosHero";
+// import { PosHero } from "@/features/public/components/PosHero";
 import { MarketingFeatureGrid } from "@/features/public/components/MarketingFeatureGrid";
 import { MarketingHowItWorks } from "@/features/public/components/MarketingHowItWorks";
 import { MarketingTestimonials } from "@/features/public/components/MarketingTestimonials";
@@ -21,10 +21,9 @@ export const POSPage: React.FC = () => {
         description="Kasir POS cepat dengan QRIS, multi-payment, shift kasir, cetak struk otomatis, dan rekap penjualan harian untuk bisnis F&B."
         path={ROUTES.POS}
       />
-      <PosHero />
+      {/* <PosHero /> */}
 
       <MarketingFeatureGrid
-        tag="FITUR UNGGULAN POS"
         title="Semua yang Anda Butuhkan untuk Kasir Modern"
         description="Dirancang khusus untuk bisnis F&B dan Retail Indonesia — lengkap, cepat, dan bisa langsung dipakai."
         features={FEATURES}

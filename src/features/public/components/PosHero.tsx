@@ -16,9 +16,6 @@ export const PosHero: React.FC = () => {
 
       <div className="public-container relative grid gap-10 pb-16 pt-[8.5rem] sm:pb-20 sm:pt-[9.5rem] lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-24">
         <div className="lg:col-span-7">
-          <span className="motion-hero motion-hero-1 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 public-eyebrow text-[#48C92B]">
-            Point of Sale — Kasir Pintar
-          </span>
           <h1 className="motion-hero motion-hero-2 public-h1-page mt-5 max-w-3xl text-white">
             Kasir Secepat Kilat,{" "}
             <span className="block text-[#48C92B]">Tanpa Error Manual</span>
@@ -44,7 +41,6 @@ export const PosHero: React.FC = () => {
               Minta Demo Langsung
             </Link>
           </div>
-
         </div>
 
         <div className="motion-hero-visual relative lg:col-span-5">

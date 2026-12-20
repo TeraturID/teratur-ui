@@ -18,8 +18,9 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({ searchTerm }) => {
   return (
     <div data-reveal="fade-up">
       <div className="mb-6">
-        <span className="public-eyebrow text-[#0066FF]">FAQ</span>
-        <h2 className="public-h3 mt-3">Pertanyaan Populer</h2>
+        <h2 className="public-h3 underline mt-3 text-[#0066FF]">
+          Pertanyaan Populer
+        </h2>
       </div>
 
       <div className="overflow-hidden rounded-[1.6rem] border border-[#0A0A0A]/10 bg-white">

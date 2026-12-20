@@ -24,7 +24,8 @@ export type NavEntry =
 
 const PRODUK_GROUP: NavGroup = {
   label: "Produk",
-  summary: "Satu sistem untuk transaksi, stok bahan, dan perangkat kasir bisnis Anda.",
+  summary:
+    "Satu sistem untuk transaksi, stok bahan, dan perangkat kasir bisnis Anda.",
   categories: [
     {
       label: "Operasional",
@@ -41,22 +42,13 @@ const PRODUK_GROUP: NavGroup = {
         },
       ],
     },
-    {
-      label: "Perangkat",
-      items: [
-        {
-          label: "Hardware POS",
-          to: ROUTES.HARDWARE,
-          description: "Perangkat kasir yang siap pakai.",
-        },
-      ],
-    },
   ],
 };
 
 const FITUR_GROUP: NavGroup = {
   label: "Fitur",
-  summary: "Otomatisasi resep, stok, dan laporan agar keputusan bisnis lebih cepat.",
+  summary:
+    "Otomatisasi resep, stok, dan laporan agar keputusan bisnis lebih cepat.",
   categories: [
     {
       label: "Manajemen & Stok",
@@ -73,37 +65,37 @@ const FITUR_GROUP: NavGroup = {
         },
       ],
     },
-    {
-      label: "Laporan & Simulasi",
-      items: [
-        {
-          label: "Laporan Keuangan",
-          to: "/#laporan",
-          description: "Laba rugi dan arus kas real-time.",
-        },
-        {
-          label: "Simulasi Kasir",
-          to: "/#simulasi",
-          description: "Coba langsung tanpa daftar.",
-          live: true,
-        },
-      ],
-    },
+    // {
+    //   label: "Laporan & Simulasi",
+    //   items: [
+    //     {
+    //       label: "Laporan Keuangan",
+    //       to: "/#laporan",
+    //       description: "Laba rugi dan arus kas real-time.",
+    //     },
+    //     {
+    //       label: "Simulasi Kasir",
+    //       to: "/#simulasi",
+    //       description: "Coba langsung tanpa daftar.",
+    //       live: true,
+    //     },
+    //   ],
+    // },
   ],
 };
 
 const SUMBER_DAYA_GROUP: NavGroup = {
-  label: "Sumber Daya",
+  label: "Bantuan",
   summary: "Panduan operasional, wawasan bisnis, dan tim siap membantu Anda.",
   categories: [
     {
       label: "Belajar & Wawasan",
       items: [
-        {
-          label: "Tutorial",
-          to: ROUTES.TUTORIAL,
-          description: "Panduan video cara pakai.",
-        },
+        // {
+        //   label: "Tutorial",
+        //   to: ROUTES.TUTORIAL,
+        //   description: "Panduan video cara pakai.",
+        // },
         {
           label: "Blog",
           to: ROUTES.BLOG,

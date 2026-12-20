@@ -34,7 +34,7 @@ export const KontakPage: React.FC = () => {
             <ChevronRight className="h-3.5 w-3.5 text-white/25" />
             <span className="text-white/85">Kontak &amp; Konsultasi</span>
           </nav>
-
+          {/* 
           <div
             className="mt-8 max-w-3xl"
             data-reveal="fade-up"
@@ -52,14 +52,14 @@ export const KontakPage: React.FC = () => {
               Tim support &amp; konsultan bisnis kami siap merespons pertanyaan
               Anda dalam hitungan menit.
             </p>
-          </div>
+          </div> */}
         </div>
       </section>
 
       <section className="bg-white pb-[clamp(4rem,7vw,7rem)]">
         <div className="public-container relative -mt-[clamp(5.5rem,11vw,8.5rem)]">
           <div
-            className="grid grid-cols-1 gap-3 rounded-[2rem] border border-[#0A0A0A]/10 bg-[#F6F6F6] p-3 shadow-[0_30px_80px_rgba(10, 10, 10,0.12)] lg:grid-cols-12 lg:p-4"
+            className="grid grid-cols-1 gap-3 border border-[#0A0A0A]/10 bg-[#F6F6F6] p-3 shadow-[0_30px_80px_rgba(10, 10, 10,0.12)] lg:grid-cols-12 lg:p-4"
             data-reveal="fade-up"
           >
             <ContactInfoPanel />

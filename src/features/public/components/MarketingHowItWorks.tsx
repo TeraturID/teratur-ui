@@ -22,7 +22,7 @@ export const MarketingHowItWorks: React.FC<MarketingHowItWorksProps> = ({
     <section className="public-section bg-[#F6F6F6]">
       <div className="public-container">
         <div className="mb-10 max-w-3xl sm:mb-14" data-reveal="fade-up">
-          <span className="public-eyebrow text-[#0066FF]">CARA KERJA</span>
+          {/* <span className="public-eyebrow text-[#0066FF]">CARA KERJA</span> */}
           <h2 className="public-h2 mt-4">{title}</h2>
         </div>
 
@@ -42,7 +42,9 @@ export const MarketingHowItWorks: React.FC<MarketingHowItWorksProps> = ({
                   <ArrowRight className="hidden h-4 w-4 text-[#0A0A0A]/25 md:block" />
                 )}
               </div>
-              <h3 className="public-h4 mt-5 text-[1.35rem]">{step.title}</h3>
+              <h3 className="public-h4 mt-5 text-[1.35rem] underline">
+                {step.title}
+              </h3>
               <p className="mt-2.5 max-w-sm text-[0.86rem] leading-relaxed text-[#525252]">
                 {step.desc}
               </p>

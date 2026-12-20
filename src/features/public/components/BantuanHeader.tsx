@@ -12,14 +12,9 @@ export const BantuanHeader: React.FC<BantuanHeaderProps> = ({
 }) => {
   return (
     <div className="pt-10 text-center sm:pt-14" data-reveal="fade-up">
-      <span className="public-eyebrow text-[#0066FF]">
-        Pusat Bantuan &amp; FAQ
-      </span>
       <h1 className="public-h1-page mx-auto mt-5 max-w-4xl">
         Bagaimana Kami Bisa{" "}
-        <span className="block text-[#0066FF] sm:inline">
-          Membantu Anda?
-        </span>
+        <span className="block text-[#0066FF] sm:inline">Membantu Anda?</span>
       </h1>
       <p className="public-lead mx-auto mt-5 max-w-xl">
         Cari panduan penggunaan, solusi kendala, atau pertanyaan umum tentang

@@ -21,10 +21,9 @@ export const InventarisPage: React.FC = () => {
         description="Kelola stok bahan baku, resep HPP, re-order point, stock opname, waste control, dan multi-supplier dengan Teratur.Id."
         path={ROUTES.INVENTARIS}
       />
-      <InventarisHero />
+      {/* <InventarisHero /> */}
 
       <MarketingFeatureGrid
-        tag="FITUR MANAJEMEN STOK"
         title="Kendali Penuh atas Setiap Gram Bahan Baku"
         description="Dari level bahan mentah hingga laporan waste — semua termonitor dalam satu sistem yang terhubung dengan kasir."
         features={FEATURES}

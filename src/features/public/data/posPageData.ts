@@ -1,5 +1,5 @@
 import {
-  Zap,
+  // Zap,
   Smartphone,
   ShieldCheck,
   CreditCard,
@@ -9,7 +9,7 @@ import {
 
 export const FEATURES = [
   {
-    icon: Zap,
+    // icon: Zap,
     title: "Transaksi < 10 Detik",
     desc: "Proses order dan pembayaran lebih cepat dari sistem manual manapun.",
     iconBg: "bg-amber-50",
