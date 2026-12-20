@@ -47,10 +47,10 @@ export const FloatingContactWidget: React.FC = () => {
       <button
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label={isOpen ? "Tutup widget kontak" : "Hubungi kami"}
-        className={`motion-pop-in flex items-center gap-2.5 rounded-[0.9rem] border px-4 py-3.5 shadow-[0_14px_36px_rgba(0,106,255,0.32)] transition-[background-color,border-color,transform] duration-300 focus:outline-none sm:px-5 ${
+        className={`motion-pop-in flex items-center gap-2.5 rounded-[0.9rem] border px-4 py-3.5 shadow-[0_14px_36px_rgba(0, 102, 255,0.32)] transition-[background-color,border-color,transform] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] focus-visible:ring-offset-2 sm:px-5 ${
           isOpen
-            ? "border-white/15 bg-[#030303] text-white hover:bg-[#1a1a1a]"
-            : "border-transparent bg-[#006aff] text-white hover:-translate-y-0.5 hover:bg-[#0055cc]"
+            ? "border-white/15 bg-[#0A0A0A] text-white hover:bg-[#141414]"
+            : "border-transparent bg-[#0066FF] text-white hover:-translate-y-0.5 hover:bg-[#0052CC]"
         }`}
       >
         {isOpen ? (

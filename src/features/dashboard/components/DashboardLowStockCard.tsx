@@ -15,18 +15,18 @@ export const DashboardLowStockCard: React.FC<DashboardLowStockCardProps> = ({
   const navigate = useNavigate();
 
   return (
-    <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-      <div className="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <div className="lg:col-span-2 bg-white rounded-2xl border border-[#E2E2E2]/80 shadow-sm overflow-hidden">
+      <div className="p-4 sm:p-5 border-b border-[#E2E2E2] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <div className="flex items-center gap-2">
             <span className="p-1.5 bg-rose-50 text-rose-600 rounded-lg">
               <AlertTriangle className="w-4 h-4" />
             </span>
-            <h2 className="text-base font-bold text-slate-900">
+            <h2 className="text-base font-bold text-[#0A0A0A]">
               Peringatan Bahan Baku Menipis (Just-In-Time)
             </h2>
           </div>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-[#525252] mt-0.5">
             Stok berkurang otomatis dari transaksi kasir. Lakukan
             pemesanan sebelum kehabisan.
           </p>
@@ -34,17 +34,17 @@ export const DashboardLowStockCard: React.FC<DashboardLowStockCardProps> = ({
 
         <button
           onClick={() => navigate(ROUTES.DASHBOARD.PERSEDIAAN)}
-          className="text-xs font-bold text-[#337DBC] flex items-center gap-0.5 hover:underline cursor-pointer self-start sm:self-auto"
+          className="text-xs font-bold text-[#0066FF] flex items-center gap-0.5 hover:underline cursor-pointer self-start sm:self-auto"
         >
           Buka Master Inventory <ChevronRight className="w-3.5 h-3.5" />
         </button>
       </div>
 
-      <div className="divide-y divide-slate-100">
+      <div className="divide-y divide-[#E2E2E2]">
         {lowStockItems.map((item) => (
           <div
             key={item.id}
-            className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/70 transition-colors duration-200"
+            className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#F6F6F6]/70 transition-colors duration-200"
           >
             <div className="flex items-start gap-3">
               <div className="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
@@ -52,16 +52,16 @@ export const DashboardLowStockCard: React.FC<DashboardLowStockCardProps> = ({
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h4 className="text-xs sm:text-sm font-bold text-slate-900">
+                  <h4 className="text-xs sm:text-sm font-bold text-[#0A0A0A]">
                     {item.name}
                   </h4>
                   <span className="text-[10px] font-extrabold px-2 py-0.5 rounded bg-rose-100 text-rose-700">
                     {item.status}
                   </span>
                 </div>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-[#525252] mt-0.5">
                   Supplier:{" "}
-                  <span className="font-medium text-slate-700">
+                  <span className="font-medium text-[#525252]">
                     {item.supplier}
                   </span>{" "}
                   • Laju Pakai: {item.burnRate}
@@ -74,7 +74,7 @@ export const DashboardLowStockCard: React.FC<DashboardLowStockCardProps> = ({
                 <div className="text-xs font-black text-rose-600">
                   Sisa: {item.currentStock}
                 </div>
-                <div className="text-[10px] text-slate-400">
+                <div className="text-[10px] text-[#525252]">
                   Min. Aman: {item.minStock}
                 </div>
               </div>
@@ -85,7 +85,7 @@ export const DashboardLowStockCard: React.FC<DashboardLowStockCardProps> = ({
                     `Purchase Order untuk ${item.name} disiapkan ke ${item.supplier}`,
                   );
                 }}
-                className="px-3 py-1.5 bg-[#337DBC] hover:bg-[#28669b] text-white rounded-lg text-xs font-bold transition-[translate,background-color,scale] duration-200 shadow-sm hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+                className="px-3 py-1.5 bg-[#0066FF] hover:bg-[#0052CC] text-white rounded-lg text-xs font-bold transition-[translate,background-color,scale] duration-200 shadow-sm hover:-translate-y-0.5 active:scale-95 cursor-pointer"
               >
                 {item.action}
               </button>

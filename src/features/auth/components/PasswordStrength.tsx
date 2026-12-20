@@ -24,15 +24,15 @@ const getStrength = (password: string) => {
   if (score <= 4) {
     return {
       label: "Sedang",
-      color: "text-[#9a6700]",
-      barColor: "bg-[#b76e00]",
+      color: "text-[#92400E]",
+      barColor: "bg-[#D97706]",
       segments: 2,
     };
   }
   return {
     label: "Kuat",
-    color: "text-[#4f7f35]",
-    barColor: "bg-[#5f9c42]",
+    color: "text-[#1D7F0E]",
+    barColor: "bg-[#1D7F0E]",
     segments: 3,
   };
 };
@@ -56,7 +56,7 @@ export const PasswordStrength: React.FC<PasswordStrengthProps> = ({
             className={`h-[3px] rounded-full transition-colors duration-300 motion-reduce:transition-none ${
               segment <= strength.segments
                 ? strength.barColor
-                : "bg-[#e3e3e3]"
+                : "bg-[#E2E2E2]"
             }`}
           />
         ))}

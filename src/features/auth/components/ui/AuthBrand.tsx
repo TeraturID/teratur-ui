@@ -30,11 +30,11 @@ export const AuthBrand: React.FC<AuthBrandProps> = ({
     />
     <span
       className={`font-display text-[1.08rem] font-semibold leading-none tracking-[-0.04em] ${
-        inverted ? "text-white" : "text-[#030303]"
+        inverted ? "text-white" : "text-[#0A0A0A]"
       }`}
     >
       Teratur
-      <span className={inverted ? "text-[#84c163]" : "text-[#5f9c42]"}>
+      <span className={inverted ? "text-[#48C92B]" : "text-[#1D7F0E]"}>
         .Id
       </span>
     </span>

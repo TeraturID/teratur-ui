@@ -31,7 +31,7 @@ export const NavbarBrand: React.FC<NavbarBrandProps> = ({
     />
     <span className="font-display text-[1.2rem] font-semibold leading-none tracking-[-0.045em]">
       Teratur
-      <span className={transparent ? "text-[#84c163]" : "text-[#5f9c42]"}>
+      <span className={transparent ? "text-[#48C92B]" : "text-[#1D7F0E]"}>
         .Id
       </span>
     </span>

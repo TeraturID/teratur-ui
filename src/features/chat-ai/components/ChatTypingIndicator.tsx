@@ -10,9 +10,9 @@ export const ChatTypingIndicator: React.FC = () => (
         className="w-full h-full object-contain"
       />
     </div>
-    <div className="p-2 sm:p-2.5 bg-slate-50 rounded-xl rounded-tl-xs border border-slate-200/70 flex items-center gap-1.5">
-      <span className="w-1.5 h-1.5 rounded-full bg-[#84C163] animate-ping" />
-      <span className="text-[11px] text-slate-500 font-medium">
+    <div className="p-2 sm:p-2.5 bg-[#F6F6F6] rounded-xl rounded-tl-xs border border-[#E2E2E2]/70 flex items-center gap-1.5">
+      <span className="w-1.5 h-1.5 rounded-full bg-[#48C92B] animate-ping" />
+      <span className="text-[11px] text-[#525252] font-medium">
         Menganalisis data toko...
       </span>
     </div>

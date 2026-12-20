@@ -25,10 +25,10 @@ export const PromoCarouselStyles: React.FC = () => (
           height: 3px !important;
           border-radius: 2px !important;
           transition: all 0.3s ease !important;
-          box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+          box-shadow: 0 1px 4px rgba(10, 10, 10, 0.3);
         }
         .teratur-carousel .ant-carousel .slick-dots li.slick-active button {
-          background: #337DBC !important;
+          background: #0066FF !important;
           opacity: 1;
           width: 22px !important;
         }

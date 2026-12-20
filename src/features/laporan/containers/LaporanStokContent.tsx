@@ -42,7 +42,7 @@ export const LaporanStokContent: React.FC = () => {
   const exportMenuItems: MenuProps["items"] = [
     {
       key: "csv",
-      icon: <FileSpreadsheet className="w-4 h-4 text-[#2E7D32]" />,
+      icon: <FileSpreadsheet className="w-4 h-4 text-[#1D7F0E]" />,
       label: "Export Excel / CSV (.xlsx)",
       onClick: () => {
         setExportFormat("xlsx");
@@ -77,7 +77,7 @@ export const LaporanStokContent: React.FC = () => {
       <StokAiInsightBanner onViewReorder={() => setActiveTab("reorder")} />
 
       {/* Filter and Tab Options */}
-      <div className="bg-white p-5 rounded-2xl border border-[#E9EDF3] shadow-sm space-y-4">
+      <div className="bg-white p-5 rounded-2xl border border-[#E2E2E2] shadow-sm space-y-4">
         <StokFilterPanel
           activeTab={activeTab}
           onTabChange={setActiveTab}
@@ -98,7 +98,7 @@ export const LaporanStokContent: React.FC = () => {
           columns={stockColumns}
           rowKey="id"
           pagination={{ pageSize: 10, showSizeChanger: true }}
-          className="border border-[#E9EDF3] rounded-xl overflow-hidden"
+          className="border border-[#E2E2E2] rounded-xl overflow-hidden"
           scroll={{ x: 800 }}
         />
       </div>

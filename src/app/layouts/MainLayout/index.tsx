@@ -31,7 +31,7 @@ const MainLayoutContent: React.FC<MainLayoutProps> = ({
   };
 
   return (
-    <Layout style={{ minHeight: "100vh", background: "#F8FAFC" }}>
+    <Layout style={{ minHeight: "100vh", background: "#F6F6F6" }}>
       {!isMobile && <Sidebar collapsed={collapsed} />}
 
       <Layout style={{ background: "transparent", minHeight: "100vh" }}>
@@ -55,7 +55,7 @@ const MainLayoutContent: React.FC<MainLayoutProps> = ({
             <Content
               style={{
                 borderRadius: borderRadiusLG,
-                boxShadow: "0 4px 20px rgba(51, 125, 188, 0.03)",
+                boxShadow: "0 4px 20px rgba(0, 102, 255, 0.03)",
                 transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
                 flexGrow: 1,
               }}

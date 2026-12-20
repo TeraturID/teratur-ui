@@ -49,7 +49,7 @@ export const ManajemenPersediaanPage: React.FC = () => {
           onOpenWaste={() => wasteActions.setIsWasteModalOpen(true)}
         />
 
-        <div className="bg-white p-5 rounded-2xl border border-[#E9EDF3] shadow-sm space-y-4">
+        <div className="bg-white p-5 rounded-2xl border border-[#E2E2E2] shadow-sm space-y-4">
           <PersediaanTabs
             activeTab={data.activeTab}
             onChange={data.setActiveTab}
@@ -60,11 +60,11 @@ export const ManajemenPersediaanPage: React.FC = () => {
 
           <div className="max-w-md">
             <Input
-              prefix={<Search className="w-4 h-4 text-[#94A3B8]" />}
+              prefix={<Search className="w-4 h-4 text-[#525252]" />}
               placeholder="Cari kata kunci data persediaan..."
               value={data.search}
               onChange={(e) => data.setSearch(e.target.value)}
-              className="rounded-xl border-[#E9EDF3]"
+              className="rounded-xl border-[#E2E2E2]"
               allowClear
             />
           </div>

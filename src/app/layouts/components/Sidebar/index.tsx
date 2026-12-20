@@ -43,7 +43,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed }) => {
         className="custom-sider-scrollbar"
         style={{
           background: "#FFFFFF",
-          boxShadow: "1px 0 0 rgba(0, 0, 0, 0.05)",
+          boxShadow: "1px 0 0 rgba(10, 10, 10, 0.05)",
           transition: "all 0.2s",
           height: "100vh",
           position: "sticky",
@@ -96,7 +96,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed }) => {
               {
                 key: "menu-2",
                 label: "Logout",
-                icon: <LogOutIcon style={{ color: "red" }} size={18} />,
+                icon: <LogOutIcon style={{ color: "#DC2626" }} size={18} />,
                 onClick: () => {
                   navigate("/");
                 },
@@ -111,15 +111,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed }) => {
               margin: "32px 16px 20px",
               padding: "12px",
               borderRadius: 12,
-              background: "#F8FAFC",
-              border: "1px solid #E2E8F0",
+              background: "#F6F6F6",
+              border: "1px solid #E2E2E2",
               textAlign: "center",
               fontSize: "11px",
-              color: "#475569",
+              color: "#525252",
             }}
           >
             <div className="mb-2">
-              <span style={{ fontWeight: 500, color: "#337DBC" }}>
+              <span style={{ fontWeight: 500, color: "#0066FF" }}>
                 Teratur Pro
               </span>
               <br />

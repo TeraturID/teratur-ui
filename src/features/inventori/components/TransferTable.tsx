@@ -28,11 +28,11 @@ export const TransferTable: React.FC<TransferTableProps> = ({
       key: "noTransfer",
       render: (no: string, record: TransferItem) => (
         <div>
-          <span className="font-mono font-bold text-xs text-[#337DBC]">
+          <span className="font-mono font-bold text-xs text-[#0066FF]">
             {no}
           </span>
-          <div className="text-[10px] text-[#94A3B8] flex items-center gap-1 mt-0.5">
-            <Clock className="w-3 h-3 text-[#94A3B8]" /> {record.waktu}
+          <div className="text-[10px] text-[#525252] flex items-center gap-1 mt-0.5">
+            <Clock className="w-3 h-3 text-[#525252]" /> {record.waktu}
           </div>
         </div>
       ),
@@ -42,11 +42,11 @@ export const TransferTable: React.FC<TransferTableProps> = ({
       key: "rute",
       render: (_: unknown, record: TransferItem) => (
         <div className="text-xs">
-          <div className="flex items-center gap-1.5 text-[#1E293B] font-semibold">
-            <Building2 className="w-3.5 h-3.5 text-[#94A3B8]" />{" "}
+          <div className="flex items-center gap-1.5 text-[#0A0A0A] font-semibold">
+            <Building2 className="w-3.5 h-3.5 text-[#525252]" />{" "}
             {record.gudangAsal}
-            <ArrowRight className="w-3.5 h-3.5 text-[#337DBC]" />
-            <span className="text-[#337DBC]">{record.gudangTujuan}</span>
+            <ArrowRight className="w-3.5 h-3.5 text-[#0066FF]" />
+            <span className="text-[#0066FF]">{record.gudangTujuan}</span>
           </div>
         </div>
       ),
@@ -56,8 +56,8 @@ export const TransferTable: React.FC<TransferTableProps> = ({
       key: "barang",
       render: (_: unknown, record: TransferItem) => (
         <div className="text-xs">
-          <div className="font-bold text-[#1E293B]">{record.namaBarang}</div>
-          <div className="text-[#2E7D32] font-semibold">
+          <div className="font-bold text-[#0A0A0A]">{record.namaBarang}</div>
+          <div className="text-[#1D7F0E] font-semibold">
             {record.jumlah} {record.satuan}
           </div>
         </div>
@@ -68,7 +68,7 @@ export const TransferTable: React.FC<TransferTableProps> = ({
       dataIndex: "petugas",
       key: "petugas",
       render: (p: string) => (
-        <span className="text-xs text-[#64748B]">{p}</span>
+        <span className="text-xs text-[#525252]">{p}</span>
       ),
     },
     {
@@ -98,7 +98,7 @@ export const TransferTable: React.FC<TransferTableProps> = ({
             <>
               <button
                 onClick={() => onReceive(record)}
-                className="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs rounded-lg flex items-center gap-1 transition cursor-pointer"
+                className="px-2.5 py-1 bg-[#ECFAE9] hover:bg-[#ECFAE9] text-[#1D7F0E] font-bold text-xs rounded-lg flex items-center gap-1 transition cursor-pointer"
                 title="Terima dan Selesaikan"
               >
                 <Check className="w-3.5 h-3.5" /> Terima
@@ -112,7 +112,7 @@ export const TransferTable: React.FC<TransferTableProps> = ({
               </button>
             </>
           ) : (
-            <span className="text-xs text-slate-400 italic">
+            <span className="text-xs text-[#525252] italic">
               Selesai diproses
             </span>
           )}

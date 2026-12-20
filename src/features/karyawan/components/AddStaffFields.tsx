@@ -16,7 +16,7 @@ export const AddStaffFields: React.FC<AddStaffFieldsProps> = ({
 }) => (
   <>
     <div>
-      <label className="block font-bold text-slate-700 mb-1">
+      <label className="block font-bold text-[#525252] mb-1">
         Nama Lengkap Karyawan *
       </label>
       <input
@@ -25,13 +25,13 @@ export const AddStaffFields: React.FC<AddStaffFieldsProps> = ({
         placeholder="e.g. Fajar Hidayat"
         value={newStaff.name}
         onChange={(e) => setNewStaff({ ...newStaff, name: e.target.value })}
-        className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-[#337DBC] focus:outline-none"
+        className="w-full px-3.5 py-2 rounded-xl border border-[#E2E2E2] bg-[#F6F6F6] focus:bg-white focus:border-[#0066FF] focus:outline-none"
       />
     </div>
 
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <div>
-        <label className="block font-bold text-slate-700 mb-1">
+        <label className="block font-bold text-[#525252] mb-1">
           Posisi / Jabatan *
         </label>
         <select
@@ -42,7 +42,7 @@ export const AddStaffFields: React.FC<AddStaffFieldsProps> = ({
               role: e.target.value as StaffRole,
             })
           }
-          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-[#337DBC] focus:outline-none"
+          className="w-full px-3.5 py-2 rounded-xl border border-[#E2E2E2] bg-[#F6F6F6] focus:bg-white focus:border-[#0066FF] focus:outline-none"
         >
           <option value="Barista">Barista</option>
           <option value="Head Barista">Head Barista</option>
@@ -54,7 +54,7 @@ export const AddStaffFields: React.FC<AddStaffFieldsProps> = ({
       </div>
 
       <div>
-        <label className="block font-bold text-slate-700 mb-1">
+        <label className="block font-bold text-[#525252] mb-1">
           Status Kepegawaian
         </label>
         <select
@@ -65,7 +65,7 @@ export const AddStaffFields: React.FC<AddStaffFieldsProps> = ({
               status: e.target.value as StaffStatus,
             })
           }
-          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-[#337DBC] focus:outline-none"
+          className="w-full px-3.5 py-2 rounded-xl border border-[#E2E2E2] bg-[#F6F6F6] focus:bg-white focus:border-[#0066FF] focus:outline-none"
         >
           <option value="Full-Time">Full-Time</option>
           <option value="Part-Time">Part-Time</option>
@@ -76,7 +76,7 @@ export const AddStaffFields: React.FC<AddStaffFieldsProps> = ({
 
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <div>
-        <label className="block font-bold text-slate-700 mb-1">
+        <label className="block font-bold text-[#525252] mb-1">
           Nomor WhatsApp *
         </label>
         <input
@@ -85,25 +85,25 @@ export const AddStaffFields: React.FC<AddStaffFieldsProps> = ({
           placeholder="e.g. 081234567890"
           value={newStaff.phone}
           onChange={(e) => setNewStaff({ ...newStaff, phone: e.target.value })}
-          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-[#337DBC] focus:outline-none"
+          className="w-full px-3.5 py-2 rounded-xl border border-[#E2E2E2] bg-[#F6F6F6] focus:bg-white focus:border-[#0066FF] focus:outline-none"
         />
       </div>
 
       <div>
-        <label className="block font-bold text-slate-700 mb-1">Email</label>
+        <label className="block font-bold text-[#525252] mb-1">Email</label>
         <input
           type="email"
           placeholder="e.g. fajar@gmail.com"
           value={newStaff.email}
           onChange={(e) => setNewStaff({ ...newStaff, email: e.target.value })}
-          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-[#337DBC] focus:outline-none"
+          className="w-full px-3.5 py-2 rounded-xl border border-[#E2E2E2] bg-[#F6F6F6] focus:bg-white focus:border-[#0066FF] focus:outline-none"
         />
       </div>
     </div>
 
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <div>
-        <label className="block font-bold text-slate-700 mb-1">
+        <label className="block font-bold text-[#525252] mb-1">
           Gaji Pokok (Rp)
         </label>
         <input
@@ -115,12 +115,12 @@ export const AddStaffFields: React.FC<AddStaffFieldsProps> = ({
               baseSalary: Number(e.target.value),
             })
           }
-          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-[#337DBC] focus:outline-none"
+          className="w-full px-3.5 py-2 rounded-xl border border-[#E2E2E2] bg-[#F6F6F6] focus:bg-white focus:border-[#0066FF] focus:outline-none"
         />
       </div>
 
       <div>
-        <label className="block font-bold text-slate-700 mb-1">
+        <label className="block font-bold text-[#525252] mb-1">
           Tunjangan (Rp)
         </label>
         <input
@@ -132,7 +132,7 @@ export const AddStaffFields: React.FC<AddStaffFieldsProps> = ({
               allowance: Number(e.target.value),
             })
           }
-          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-[#337DBC] focus:outline-none"
+          className="w-full px-3.5 py-2 rounded-xl border border-[#E2E2E2] bg-[#F6F6F6] focus:bg-white focus:border-[#0066FF] focus:outline-none"
         />
       </div>
     </div>

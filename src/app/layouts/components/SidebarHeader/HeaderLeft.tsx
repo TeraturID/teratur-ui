@@ -25,7 +25,7 @@ export const HeaderLeft: React.FC<HeaderLeftProps> = ({
                 fontSize: "16px",
                 width: 36,
                 height: 36,
-                color: "#64748B",
+                color: "#525252",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -40,7 +40,7 @@ export const HeaderLeft: React.FC<HeaderLeftProps> = ({
           style={{
             fontWeight: 700,
             fontSize: isMobile ? 16 : 18,
-            color: "#000000",
+            color: "#0A0A0A",
             letterSpacing: "-0.5px",
             whiteSpace: "nowrap",
             overflow: "hidden",

@@ -46,10 +46,9 @@ export const FAQ: React.FC = () => {
   };
 
   return (
-    <section id="faq" className="public-section bg-[#f7f6f5]">
+    <section id="faq" className="public-section bg-[#F6F6F6]">
       <div className="public-container grid gap-8 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-4" data-reveal="fade-up">
-          <span className="public-eyebrow text-[#006aff]">FAQ</span>
           <h2 className="public-h2 mt-4">Hal yang Sering Ditanyakan</h2>
           <p className="public-body mt-5 max-w-sm">
             Masih punya pertanyaan lain? Lihat pusat bantuan atau hubungi tim
@@ -67,7 +66,7 @@ export const FAQ: React.FC = () => {
           </div>
         </div>
 
-        <div className="border-t border-black/10 lg:col-span-8">
+        <div className="border-t border-[#0A0A0A]/10 lg:col-span-8">
           {faqData.map((item, index) => {
             const isOpen = openIndexes.includes(index);
             return (
@@ -75,7 +74,7 @@ export const FAQ: React.FC = () => {
                 key={item.question}
                 data-reveal="fade-up"
                 data-reveal-delay={String(index * 45)}
-                className="border-b border-black/10"
+                className="border-b border-[#0A0A0A]/10"
               >
                 <button
                   type="button"
@@ -84,27 +83,30 @@ export const FAQ: React.FC = () => {
                   className="flex w-full items-start justify-between gap-5 py-5 text-left sm:py-6"
                 >
                   <span className="flex items-start gap-4">
-                    <span className="mt-1 font-mono text-[0.66rem] text-black/35">
+                    <span className="mt-1 font-mono text-[0.66rem] text-[#0A0A0A]/35">
                       0{index + 1}
                     </span>
-                    <span className="text-[0.94rem] font-semibold leading-snug text-[#030303] sm:text-[1.04rem]">
+                    <span className="text-[0.94rem] font-semibold leading-snug text-[#0A0A0A] sm:text-[1.04rem]">
                       {item.question}
                     </span>
                   </span>
                   <span
                     className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-[transform,background-color,border-color,color] duration-300 ${
                       isOpen
-                        ? "rotate-45 border-[#006aff] bg-[#006aff] text-white"
-                        : "border-black/15 text-[#030303]"
+                        ? "rotate-45 border-[#0066FF] bg-[#0066FF] text-white"
+                        : "border-[#0A0A0A]/15 text-[#0A0A0A]"
                     }`}
                   >
                     <Plus className="h-3.5 w-3.5" />
                   </span>
                 </button>
 
-                <div className="grid grid-rows-[0fr] opacity-0 transition-[opacity] duration-300 ease-out data-[open=true]:grid-rows-[1fr] data-[open=true]:opacity-100 motion-reduce:transition-none" data-open={isOpen}>
+                <div
+                  className="grid grid-rows-[0fr] opacity-0 transition-[opacity] duration-300 ease-out data-[open=true]:grid-rows-[1fr] data-[open=true]:opacity-100 motion-reduce:transition-none"
+                  data-open={isOpen}
+                >
                   <div className="overflow-hidden">
-                    <p className="max-w-2xl pb-6 text-[0.86rem] leading-relaxed text-[#5f5f5f] sm:pl-9">
+                    <p className="max-w-2xl pb-6 text-[0.86rem] leading-relaxed text-[#525252] sm:pl-9">
                       {item.answer}
                     </p>
                   </div>

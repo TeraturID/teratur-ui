@@ -22,18 +22,18 @@ export const ProdukRecipeCard: React.FC<ProdukRecipeCardProps> = ({
   onRemoveRow,
 }) => {
   return (
-    <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm shadow-slate-200/50 overflow-hidden">
-      <div className="p-5 pb-2 border-b border-slate-100">
-        <p className="font-semibold text-base text-slate-800">
+    <div className="bg-white border border-[#E2E2E2]/80 rounded-2xl shadow-sm shadow-[#E2E2E2]/50 overflow-hidden">
+      <div className="p-5 pb-2 border-b border-[#E2E2E2]">
+        <p className="font-semibold text-base text-[#0A0A0A]">
           Kartu Resep per 1 Menu
         </p>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-[#525252]">
           Pilih bahan dari Master Bahan Baku — biaya per unit terisi otomatis dari database.
         </p>
       </div>
       <div className="px-5 py-3">
         {rows.length === 0 ? (
-          <div className="py-6 text-center text-sm text-slate-400">
+          <div className="py-6 text-center text-sm text-[#525252]">
             Belum ada bahan. Klik "Tambah Bahan/Kemasan" untuk mulai
             menyusun resep.
           </div>
@@ -55,7 +55,7 @@ export const ProdukRecipeCard: React.FC<ProdukRecipeCardProps> = ({
         <button
           type="button"
           onClick={onAddRow}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 border border-dashed border-[#84C163] bg-[#F0F9EC] text-[#337DBC] rounded-xl font-bold text-xs hover:bg-[#E2F2DB] transition cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-4 py-2.5 border border-dashed border-[#48C92B] bg-[#ECFAE9] text-[#0066FF] rounded-xl font-bold text-xs hover:bg-[#ECFAE9] transition cursor-pointer"
         >
           <svg
             width="13"

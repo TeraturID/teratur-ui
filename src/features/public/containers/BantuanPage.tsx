@@ -19,21 +19,21 @@ export const BantuanPage: React.FC = () => {
         path={ROUTES.BANTUAN}
       />
 
-      <section className="relative overflow-hidden bg-[#f7f6f5] pb-12 pt-[7.5rem] sm:pb-16 sm:pt-[8.5rem]">
+      <section className="relative overflow-hidden bg-[#F6F6F6] pb-12 pt-[7.5rem] sm:pb-16 sm:pt-[8.5rem]">
         <div className="site-dot-grid pointer-events-none absolute inset-0 opacity-40" />
         <div className="public-container relative">
           <nav
-            className="flex items-center gap-2 text-[0.72rem] font-medium text-[#737373]"
+            className="flex items-center gap-2 text-[0.72rem] font-medium text-[#525252]"
             aria-label="Breadcrumb"
           >
             <Link
               to={ROUTES.LANDING}
-              className="transition-colors hover:text-[#006aff]"
+              className="transition-colors hover:text-[#0066FF]"
             >
               Beranda
             </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-black/25" />
-            <span className="text-[#030303]">Pusat Bantuan &amp; FAQ</span>
+            <ChevronRight className="h-3.5 w-3.5 text-[#0A0A0A]/25" />
+            <span className="text-[#0A0A0A]">Pusat Bantuan &amp; FAQ</span>
           </nav>
 
           <BantuanHeader
@@ -53,13 +53,13 @@ export const BantuanPage: React.FC = () => {
             </div>
 
             <div
-              className="relative mt-10 overflow-hidden rounded-[2rem] bg-[#030303] p-8 text-center text-white sm:mt-14 sm:p-12"
+              className="relative mt-10 overflow-hidden rounded-[2rem] bg-[#0A0A0A] p-8 text-center text-white sm:mt-14 sm:p-12"
               data-reveal="fade-up"
             >
               <div className="site-dot-grid pointer-events-none absolute inset-0 opacity-15" />
-              <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#006aff]/30 blur-[90px]" />
+              <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#0066FF]/30 blur-[90px]" />
               <div className="relative">
-                <span className="public-eyebrow text-[#84c163]">
+                <span className="public-eyebrow text-[#48C92B]">
                   Tim Customer Support
                 </span>
                 <h2 className="public-h3 mt-3 text-white">

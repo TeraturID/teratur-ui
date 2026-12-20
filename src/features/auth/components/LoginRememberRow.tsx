@@ -24,7 +24,7 @@ export const LoginRememberRow: React.FC<LoginRememberRowProps> = ({
     </AuthCheckbox>
     <NavLink
       to={ROUTES.AUTH.FORGOT_PASSWORD}
-      className="shrink-0 rounded-sm text-[12px] font-medium text-[#030303] underline decoration-[#030303] underline-offset-[3px] transition-opacity duration-200 hover:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#030303] motion-reduce:transition-none"
+      className="shrink-0 rounded-sm text-[12px] font-medium text-[#0A0A0A] underline decoration-[#0A0A0A] underline-offset-[3px] transition-opacity duration-200 hover:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] motion-reduce:transition-none"
     >
       Lupa password?
     </NavLink>

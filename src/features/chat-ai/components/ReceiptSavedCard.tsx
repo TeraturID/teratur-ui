@@ -10,13 +10,13 @@ interface ReceiptSavedCardProps {
 export const ReceiptSavedCard: React.FC<ReceiptSavedCardProps> = ({
   receiptData: r,
 }) => (
-  <div className="mt-3 border border-emerald-200 bg-emerald-50 rounded-2xl p-3 sm:p-3.5 flex items-center gap-3">
-    <BadgeCheck className="w-6 h-6 sm:w-7 sm:h-7 text-emerald-600 shrink-0" />
+  <div className="mt-3 border border-[#48C92B]/30 bg-[#ECFAE9] rounded-2xl p-3 sm:p-3.5 flex items-center gap-3">
+    <BadgeCheck className="w-6 h-6 sm:w-7 sm:h-7 text-[#1D7F0E] shrink-0" />
     <div>
-      <p className="text-xs font-extrabold text-emerald-800">
+      <p className="text-xs font-extrabold text-[#1D7F0E]">
         Pengeluaran Tersimpan ke Buku Kas ✅
       </p>
-      <p className="text-[10px] sm:text-[11px] text-emerald-600 mt-0.5">
+      <p className="text-[10px] sm:text-[11px] text-[#1D7F0E] mt-0.5">
         {rupiah(r.total)} · {r.merchant} · Terverifikasi Kasir
       </p>
     </div>

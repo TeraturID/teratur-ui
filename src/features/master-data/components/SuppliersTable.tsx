@@ -16,10 +16,10 @@ export const SuppliersTable: React.FC<SuppliersTableProps> = ({
   onDelete,
 }) => {
   return (
-    <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+    <div className="bg-white rounded-2xl border border-[#E2E2E2]/80 shadow-xs overflow-hidden">
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-sm text-slate-700">
-          <thead className="bg-slate-50 border-b border-slate-200/80 text-xs font-bold text-slate-500 uppercase tracking-wider">
+        <table className="w-full text-left text-sm text-[#525252]">
+          <thead className="bg-[#F6F6F6] border-b border-[#E2E2E2]/80 text-xs font-bold text-[#525252] uppercase tracking-wider">
             <tr>
               <th className="px-5 py-3.5">Nama Vendor / Supplier</th>
               <th className="px-5 py-3.5">PIC & Kontak</th>
@@ -30,10 +30,10 @@ export const SuppliersTable: React.FC<SuppliersTableProps> = ({
               <th className="px-5 py-3.5 text-center">Aksi</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-[#E2E2E2]">
             {isLoadingSuppliers ? (
               <tr>
-                <td colSpan={7} className="px-5 py-8 text-center text-slate-400">
+                <td colSpan={7} className="px-5 py-8 text-center text-[#525252]">
                   Memuat daftar supplier dari server...
                 </td>
               </tr>
@@ -48,7 +48,7 @@ export const SuppliersTable: React.FC<SuppliersTableProps> = ({
               ))
             ) : (
               <tr>
-                <td colSpan={7} className="px-5 py-12 text-center text-slate-400">
+                <td colSpan={7} className="px-5 py-12 text-center text-[#525252]">
                   Tidak ada mitra supplier yang sesuai kriteria.
                 </td>
               </tr>

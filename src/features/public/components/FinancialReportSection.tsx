@@ -11,11 +11,8 @@ export const FinancialReportSection: React.FC = () => {
   return (
     <section id="laporan" className="public-section bg-white">
       <div className="public-container grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-        <div
-          className="relative lg:col-span-5"
-          data-reveal="clip"
-        >
-          <div className="site-image-frame aspect-[4/5] w-full shadow-[0_30px_70px_rgba(0,0,0,0.1)]">
+        <div className="relative lg:col-span-5" data-reveal="clip">
+          <div className="site-image-frame aspect-4/5 w-full shadow-[0_30px_70px_rgba(10, 10, 10,0.1)]">
             <img
               src={FINANCE_IMAGE}
               srcSet={buildUnsplashSrcSet(FINANCE_IMAGE, [480, 720, 1000])}
@@ -28,10 +25,6 @@ export const FinancialReportSection: React.FC = () => {
               className="site-parallax h-full w-full object-cover"
             />
           </div>
-          <div className="absolute bottom-5 left-5 right-5 flex items-center gap-3 rounded-2xl bg-white/95 px-4 py-3 text-[0.72rem] font-semibold text-[#030303] shadow-lg backdrop-blur sm:right-auto">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-[#84c163]" />
-            Kelola usaha Anda dengan Teratur.Id
-          </div>
         </div>
 
         <div
@@ -39,12 +32,9 @@ export const FinancialReportSection: React.FC = () => {
           data-reveal="fade-up"
           data-reveal-delay="120"
         >
-          <span className="public-eyebrow text-[#006aff]">
-            TERATUR POINT OF SALE
-          </span>
-          <h2 className="public-h2 mt-4 max-w-3xl">
+          <h2 className="public-h2 max-w-3xl">
             Kelola Operasional Bisnis Dengan{" "}
-            <span className="text-[#5f9c42]">Teratur!</span>
+            <span className="text-[#1D7F0E]">Teratur!</span>
           </h2>
           <p className="public-lead mt-5 max-w-2xl">
             Integrasi penuh dari pembukuan kasir per-shift, diferensiasi
@@ -61,10 +51,7 @@ export const FinancialReportSection: React.FC = () => {
               <span>Mulai Pakai Teratur.Id</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link
-              to={ROUTES.KONTAK}
-              className="btn-site btn-site-outline-dark"
-            >
+            <Link to={ROUTES.KONTAK} className="btn-site btn-site-outline-dark">
               <MoveRight className="h-4 w-4" />
               <span>Pelajari Lebih Lanjut</span>
             </Link>

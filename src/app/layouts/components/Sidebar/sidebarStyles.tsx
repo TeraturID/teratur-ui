@@ -7,7 +7,7 @@ export const SidebarStyles: React.FC = () => (
       font-size: 11px !important;
       font-weight: 600 !important;
       letter-spacing: 0.8px;
-      color: #64748b !important;
+      color: #525252 !important;
       padding: 12px 16px 6px 20px !important;
       margin-top: 8px;
       text-transform: uppercase;
@@ -21,7 +21,7 @@ export const SidebarStyles: React.FC = () => (
     .ant-menu-submenu-title {
       font-size: 13px !important;
       font-weight: 450;
-      color: #334155 !important;
+      color: #0A0A0A !important;
       margin: 2px 12px !important;
       width: calc(100% - 24px) !important;
       border-radius: 8px !important;
@@ -33,28 +33,28 @@ export const SidebarStyles: React.FC = () => (
     .ant-menu-item .anticon,
     .ant-menu-item .lucide {
       font-size: 16px;
-      color: #94a3b8 !important;
+      color: #525252 !important;
       transition: color 0.2s ease;
     }
     .ant-menu-item:hover {
-      background-color: rgba(132, 193, 99, 0.06) !important;
-      color: #000000 !important;
+      background-color: #EBF3FF !important;
+      color: #0A0A0A !important;
     }
     .ant-menu-item:hover .anticon,
-    .ant-menu-item:hover .lucide { color: #337DBC !important; }
+    .ant-menu-item:hover .lucide { color: #0066FF !important; }
     .ant-menu-item-selected {
-      background: #F1F5F9 !important;
-      color: #1e293b !important;
+      background: #EBF3FF !important;
+      color: #0066FF !important;
       font-weight: 500;
-      border-left: 2px solid #63B7B0 !important;
+      border-left: 2px solid #0066FF !important;
       border-radius: 8px !important;
     }
     .ant-menu-item-selected .anticon,
-    .ant-menu-item-selected .lucide { color: #337DBC !important; }
-    .ant-menu-item:active { background-color: #f8fafc !important; }
+    .ant-menu-item-selected .lucide { color: #0066FF !important; }
+    .ant-menu-item:active { background-color: #EBF3FF !important; }
     .custom-sider-scrollbar::-webkit-scrollbar { width: 4px; }
-    .custom-sider-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
-    .custom-sider-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 20px; }
-    .custom-sider-scrollbar:hover::-webkit-scrollbar-thumb { background: #63b7b0; }
+    .custom-sider-scrollbar::-webkit-scrollbar-track { background: #F6F6F6; }
+    .custom-sider-scrollbar::-webkit-scrollbar-thumb { background: #E2E2E2; border-radius: 20px; }
+    .custom-sider-scrollbar:hover::-webkit-scrollbar-thumb { background: #A3A3A3; }
   `}</style>
 );

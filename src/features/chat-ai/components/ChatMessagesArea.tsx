@@ -33,7 +33,7 @@ export const ChatMessagesArea: React.FC<ChatMessagesAreaProps> = ({
   onDemoScan,
   messagesEndRef,
 }) => (
-  <div className="flex-1 overflow-y-auto p-2.5 sm:p-4 bg-white rounded-xl sm:rounded-2xl border border-slate-200/80 shadow-xs space-y-3 sm:space-y-4 my-1 sm:my-1.5">
+  <div className="flex-1 overflow-y-auto p-2.5 sm:p-4 bg-white rounded-xl sm:rounded-2xl border border-[#E2E2E2]/80 shadow-xs space-y-3 sm:space-y-4 my-1 sm:my-1.5">
     {messages.map((msg) => (
       <ChatMessageBubble
         key={msg.id}

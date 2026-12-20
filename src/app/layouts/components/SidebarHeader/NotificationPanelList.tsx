@@ -35,7 +35,7 @@ NOTIFICATION_GROUPS.map((group, idx) => {
                       letterSpacing: "0.06em",
                       background: group.bg,
                       borderBottom: `1px solid ${group.border}`,
-                      borderTop: idx === 0 ? "none" : "1px solid #F1F5F9",
+                      borderTop: idx === 0 ? "none" : "1px solid #F6F6F6",
                       display: "flex",
                       alignItems: "center",
                       gap: 6,
@@ -54,13 +54,13 @@ NOTIFICATION_GROUPS.map((group, idx) => {
                     >
                       {getNotifIcon(n.type)}
                       <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontWeight: n.read ? 500 : 700, fontSize: 13, color: "#1E293B", marginBottom: 3 }}>
+                        <div style={{ fontWeight: n.read ? 500 : 700, fontSize: 13, color: "#0A0A0A", marginBottom: 3 }}>
                           {n.title}
                         </div>
-                        <div style={{ fontSize: 12, color: "#64748B", lineHeight: 1.5, marginBottom: 4 }}>
+                        <div style={{ fontSize: 12, color: "#525252", lineHeight: 1.5, marginBottom: 4 }}>
                           {n.message}
                         </div>
-                        <div style={{ fontSize: 11, color: "#94A3B8" }}>{n.time}</div>
+                        <div style={{ fontSize: 11, color: "#525252" }}>{n.time}</div>
                       </div>
                       {!n.read && <div className="notif-dot" style={{ background: group.dot }} />}
                     </div>

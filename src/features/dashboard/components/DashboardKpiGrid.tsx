@@ -13,10 +13,10 @@ export const DashboardKpiGrid: React.FC<DashboardKpiGridProps> = ({
     {kpiStats.map((kpi) => (
       <div
         key={kpi.id}
-        className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/70 shadow-sm flex flex-col justify-between transition-[translate,box-shadow,border-color] duration-300 ease-out hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md"
+        className="bg-white p-4 sm:p-5 rounded-2xl border border-[#E2E2E2]/70 shadow-sm flex flex-col justify-between transition-[translate,box-shadow,border-color] duration-300 ease-out hover:-translate-y-0.5 hover:border-[#E2E2E2] hover:shadow-md"
       >
         <div className="flex items-center justify-between">
-          <span className="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+          <span className="text-[10px] sm:text-[11px] font-bold text-[#525252] uppercase tracking-wider">
             {kpi.title}
           </span>
           <div
@@ -27,19 +27,19 @@ export const DashboardKpiGrid: React.FC<DashboardKpiGridProps> = ({
         </div>
 
         <div className="mt-2.5">
-          <h3 className="text-lg sm:text-2xl font-black text-slate-900 tracking-tight">
+          <h3 className="text-lg sm:text-2xl font-black text-[#0A0A0A] tracking-tight">
             {kpi.value}
           </h3>
-          <p className="text-[11px] text-slate-500 mt-0.5 font-medium truncate">
+          <p className="text-[11px] text-[#525252] mt-0.5 font-medium truncate">
             {kpi.subtext}
           </p>
         </div>
 
-        <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[10px] sm:text-[11px]">
+        <div className="mt-3 pt-2.5 border-t border-[#E2E2E2] flex items-center justify-between text-[10px] sm:text-[11px]">
           <span
             className={`inline-flex items-center gap-0.5 font-bold px-1.5 py-0.5 rounded-md ${
               kpi.isPositive
-                ? "text-emerald-700 bg-emerald-50"
+                ? "text-[#1D7F0E] bg-[#ECFAE9]"
                 : "text-rose-700 bg-rose-50"
             }`}
           >
@@ -50,7 +50,7 @@ export const DashboardKpiGrid: React.FC<DashboardKpiGridProps> = ({
             )}
             {kpi.trend}
           </span>
-          <span className="text-slate-400 font-semibold truncate">
+          <span className="text-[#525252] font-semibold truncate">
             {kpi.category}
           </span>
         </div>

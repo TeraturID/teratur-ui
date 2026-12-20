@@ -35,37 +35,52 @@
 }
 
 @theme {
-  /* Primary Colors */
-  --color-primary: #00b4d8;
-  --color-secondary: #80c05e;
-
-  /* Background */
-  --color-softbg: #f8fafc;
-  --color-herobg: #9ab1c2;
+  /* 60% — Background */
   --color-surface: #ffffff;
+  --color-softbg: #f6f6f6;
+  --color-paper: #f6f6f6;
+  --color-herobg: #f6f6f6;
 
-  /* Text */
-  --color-textdark: #334155;
-  --color-textlight: #64748b;
-  --color-menutext: #71717a;
+  /* 30% — Structure and text */
+  --color-textdark: #0a0a0a;
+  --color-textlight: #525252;
+  --color-menutext: #525252;
+  --color-border: #e2e2e2;
+  --color-dark-surface: #141414;
+  --color-dark-border: #262626;
+  --color-dark-muted: #a3a3a3;
 
-  /* Existing Brand Colors */
-  --color-brand: #1a7a4a;
-  --color-brand-dark: #145c37;
-  --color-brand-light: #d6f0e3;
-  --color-brand-muted: #f0faf5;
+  /* 10% — Brand accents */
+  --color-primary: #0066ff;
+  --color-primary-hover: #0052cc;
+  --color-primary-tint: #ebf3ff;
+  --color-secondary: #48c92b;
+  --color-secondary-dark: #1d7f0e;
+  --color-secondary-tint: #ecfae9;
 
-  --color-trust: #1a5fa8;
-  --color-trust-light: #e8f1fb;
+  /* Semantic aliases */
+  --color-brand: #0066ff;
+  --color-brand-dark: #0052cc;
+  --color-brand-light: #ebf3ff;
+  --color-brand-muted: #f6f6f6;
+  --color-trust: #0066ff;
+  --color-trust-light: #ebf3ff;
+  --color-success: #1d7f0e;
+  --color-success-strong: #48c92b;
+  --color-success-tint: #ecfae9;
+  --color-danger: #dc2626;
+  --color-danger-tint: #fee2e2;
+  --color-warning: #d97706;
+  --color-warning-tint: #fef3c7;
 
-  /* Gray Scale */
-  --color-gray-50: #f8f9fa;
-  --color-gray-100: #f1f3f5;
-  --color-gray-200: #e9ecef;
-  --color-gray-300: #dee2e6;
-  --color-gray-500: #6c757d;
-  --color-gray-700: #495057;
-  --color-gray-900: #1a1d23;
+  /* Neutral scale */
+  --color-gray-50: #f6f6f6;
+  --color-gray-100: #f6f6f6;
+  --color-gray-200: #e2e2e2;
+  --color-gray-300: #e2e2e2;
+  --color-gray-500: #525252;
+  --color-gray-700: #262626;
+  --color-gray-900: #0a0a0a;
 
   /* Typography */
   --font-display: "Inter Tight", "Plus Jakarta Sans", sans-serif;

@@ -42,7 +42,7 @@ export const LaporanTransaksiContent: React.FC = () => {
   const exportMenuItems: MenuProps["items"] = [
     {
       key: "excel",
-      icon: <FileSpreadsheet className="w-4 h-4 text-[#2E7D32]" />,
+      icon: <FileSpreadsheet className="w-4 h-4 text-[#1D7F0E]" />,
       label: "Export Laporan Excel (.xlsx)",
       onClick: () => {
         setExportFormat("xlsx");
@@ -76,7 +76,7 @@ export const LaporanTransaksiContent: React.FC = () => {
       />
 
       {/* Main Table Container */}
-      <div className="bg-white p-5 rounded-2xl border border-[#E9EDF3] shadow-sm space-y-4">
+      <div className="bg-white p-5 rounded-2xl border border-[#E2E2E2] shadow-sm space-y-4">
         {/* Filters */}
         <TransaksiFilters
           search={search}
@@ -93,7 +93,7 @@ export const LaporanTransaksiContent: React.FC = () => {
           columns={columns}
           rowKey="id"
           pagination={{ pageSize: 10, showSizeChanger: true }}
-          className="border border-[#E9EDF3] rounded-xl overflow-hidden"
+          className="border border-[#E2E2E2] rounded-xl overflow-hidden"
           scroll={{ x: 750 }}
         />
       </div>

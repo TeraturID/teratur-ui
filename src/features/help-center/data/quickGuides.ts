@@ -6,14 +6,14 @@ export const GUIDES: QuickGuide[] = [
     title: "Panduan Memulai Kasir POS",
     description: "Cara buka kasir harian, proses transaksi, dan cetak struk",
     duration: "3 Menit Read",
-    iconColor: "bg-[#EFF6FF] text-[#337DBC]",
+    iconColor: "bg-[#EBF3FF] text-[#0066FF]",
   },
   {
     id: "g-2",
     title: "Manajemen Stock Opname",
     description: "Langkah mudah rekonsiliasi selisih stok fisik vs sistem",
     duration: "4 Menit Read",
-    iconColor: "bg-[#E8F5E9] text-[#2E7D32]",
+    iconColor: "bg-[#ECFAE9] text-[#1D7F0E]",
   },
   {
     id: "g-3",
@@ -27,6 +27,6 @@ export const GUIDES: QuickGuide[] = [
     title: "Optimasi Bisnis dengan AI Assistant",
     description: "Manfaatkan kecerdasan AI TERATUR untuk analisis omset",
     duration: "2 Menit Read",
-    iconColor: "bg-[#F3E8FF] text-[#9333EA]",
+    iconColor: "bg-[#EBF3FF] text-[#0066FF]",
   },
 ];

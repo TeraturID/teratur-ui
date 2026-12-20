@@ -29,7 +29,7 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
     {/* Avatar */}
     <div
       className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl flex items-center justify-center shrink-0 text-white font-bold text-xs shadow-xs ${
-        msg.sender === "user" ? "bg-[#337DBC]" : ""
+        msg.sender === "user" ? "bg-[#0066FF]" : ""
       }`}
     >
       {msg.sender === "user" ? (
@@ -52,8 +52,8 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
       <div
         className={`motion-enter p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl text-xs sm:text-[13px] leading-relaxed shadow-2xs whitespace-pre-line text-left ${
           msg.sender === "user"
-            ? "bg-[#337DBC] text-white rounded-tr-xs font-medium"
-            : "bg-slate-50 text-slate-800 border border-slate-200/70 rounded-tl-xs"
+            ? "bg-[#0066FF] text-white rounded-tr-xs font-medium"
+            : "bg-[#F6F6F6] text-[#0A0A0A] border border-[#E2E2E2]/70 rounded-tl-xs"
         }`}
       >
         {msg.text}
@@ -70,7 +70,7 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
                     className="max-h-36 sm:max-h-48 rounded-xl border border-white/30 object-contain bg-white/10 mt-1"
                   />
                   {att.isScanning && (
-                    <div className="absolute inset-0 bg-slate-900/60 rounded-xl flex flex-col items-center justify-center gap-2">
+                    <div className="absolute inset-0 bg-[#0A0A0A]/60 rounded-xl flex flex-col items-center justify-center gap-2">
                       <Loader2 className="w-6 h-6 text-white animate-spin" />
                       <p className="text-white text-[11px] font-bold">
                         AI Memindai Struk...
@@ -108,7 +108,7 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
 
       {/* Timestamp & Copy Button */}
       <div
-        className={`flex items-center gap-2 text-[10px] text-slate-400 px-1 ${
+        className={`flex items-center gap-2 text-[10px] text-[#525252] px-1 ${
           msg.sender === "user" ? "justify-end" : "justify-start"
         }`}
       >
@@ -116,10 +116,10 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
         {msg.sender === "ai" && (
           <button
             onClick={() => onCopy(msg.id, msg.text)}
-            className="hover:text-[#337DBC] transition flex items-center gap-0.5 cursor-pointer"
+            className="hover:text-[#0066FF] transition flex items-center gap-0.5 cursor-pointer"
           >
             {copiedId === msg.id ? (
-              <Check className="w-3 h-3 text-emerald-600" />
+              <Check className="w-3 h-3 text-[#1D7F0E]" />
             ) : (
               <Copy className="w-3 h-3" />
             )}
@@ -137,7 +137,7 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
             <button
               key={i}
               onClick={() => onSend(sug)}
-              className="text-[10px] sm:text-[11px] font-bold bg-blue-50 hover:bg-[#337DBC] text-[#337DBC] hover:text-white px-2 py-1 sm:px-2.5 sm:py-1 rounded-lg border border-blue-200/60 transition-[color,background-color,border-color,translate,scale] duration-200 active:scale-95 hover:-translate-y-px cursor-pointer text-left"
+              className="text-[10px] sm:text-[11px] font-bold bg-[#EBF3FF] hover:bg-[#0066FF] text-[#0066FF] hover:text-white px-2 py-1 sm:px-2.5 sm:py-1 rounded-lg border border-[#0066FF]/20 transition-[color,background-color,border-color,translate,scale] duration-200 active:scale-95 hover:-translate-y-px cursor-pointer text-left"
             >
               💡 {sug}
             </button>

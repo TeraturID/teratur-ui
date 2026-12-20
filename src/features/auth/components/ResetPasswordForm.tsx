@@ -41,10 +41,10 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
   onSubmit,
 }) => (
   <div>
-    <h1 className="font-display text-[2.05rem] font-semibold leading-[1.05] tracking-[-0.045em] text-[#030303]">
+    <h1 className="font-display text-[2.05rem] font-semibold leading-[1.05] tracking-[-0.045em] text-[#0A0A0A]">
       Buat password baru
     </h1>
-    <p className="mt-3 text-[14px] leading-[1.5] text-[#5f5f5f]">
+    <p className="mt-3 text-[14px] leading-[1.5] text-[#525252]">
       Masukkan password baru untuk akun Teratur.Id Anda. Gunakan minimal 8
       karakter.
     </p>
@@ -53,7 +53,7 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
       {formError ? (
         <p
           role="alert"
-          className="rounded-[8px] border border-[#f0c2bc] bg-[#fdf3f2] px-4 py-3 text-[13px] leading-[1.5] text-[#b42318]"
+          className="rounded-[8px] border border-[#FCA5A5] bg-[#FFF5F5] px-4 py-3 text-[13px] leading-[1.5] text-[#B42318]"
         >
           {formError}
         </p>
@@ -117,7 +117,7 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
       </AuthButton>
     </form>
 
-    <p className="mt-5 text-[13px] leading-[1.5] text-[#5f5f5f]">
+    <p className="mt-5 text-[13px] leading-[1.5] text-[#525252]">
       Ingat password Anda?{" "}
       <Link to={ROUTES.AUTH.LOGIN} className={AUTH_TEXT_LINK_CLASS}>
         Masuk

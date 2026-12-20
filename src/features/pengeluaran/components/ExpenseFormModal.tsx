@@ -17,10 +17,10 @@ export const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
   return (
     <Modal
       title={
-        <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+        <div className="flex items-center justify-between pb-3 border-b border-[#E2E2E2]">
           <div className="flex items-center gap-2">
             {activeTab === "ai_scan" ? (
-              <div className="p-1.5 bg-[#EEF2FF] text-[#4F46E5] rounded-lg">
+              <div className="p-1.5 bg-[#EBF3FF] text-[#0066FF] rounded-lg">
                 <Sparkles className="w-5 h-5" />
               </div>
             ) : (
@@ -29,12 +29,12 @@ export const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
               </div>
             )}
             <div>
-              <span className="font-black text-[#1E293B] text-base">
+              <span className="font-black text-[#0A0A0A] text-base">
                 {activeTab === "ai_scan"
                   ? "Scan Struk AI — Human-in-the-Loop"
                   : "Catat Pengeluaran Baru (Manual)"}
               </span>
-              <p className="text-[11px] text-[#64748B] font-normal">
+              <p className="text-[11px] text-[#525252] font-normal">
                 {activeTab === "ai_scan"
                   ? "Foto struk diunggah → AI ekstrak data sementara → Verifikasi kasir sebelum disimpan."
                   : "Formulir manual pencatatan kas keluar harian."}
@@ -49,14 +49,14 @@ export const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
       destroyOnClose
       width={activeTab === "ai_scan" && scanStep === "verify" ? 880 : 640}
     >
-      <div className="flex bg-[#F1F5F9] p-1 rounded-xl mt-3 mb-4">
+      <div className="flex bg-[#F6F6F6] p-1 rounded-xl mt-3 mb-4">
         <button
           type="button"
           onClick={() => modal.setActiveTab("manual")}
           className={`flex-1 flex items-center justify-center gap-2 py-2 text-xs font-bold rounded-lg transition ${
             activeTab === "manual"
               ? "bg-white text-[#DC2626] shadow-sm"
-              : "text-[#64748B] hover:text-[#1E293B]"
+              : "text-[#525252] hover:text-[#0A0A0A]"
           }`}
         >
           <FileText className="w-3.5 h-3.5" />
@@ -67,8 +67,8 @@ export const ExpenseFormModal: React.FC<ExpenseFormModalProps> = ({
           onClick={() => modal.setActiveTab("ai_scan")}
           className={`flex-1 flex items-center justify-center gap-2 py-2 text-xs font-bold rounded-lg transition ${
             activeTab === "ai_scan"
-              ? "bg-[#4F46E5] text-white shadow-sm"
-              : "text-[#64748B] hover:text-[#4F46E5]"
+              ? "bg-[#0066FF] text-white shadow-sm"
+              : "text-[#525252] hover:text-[#0066FF]"
           }`}
         >
           <Sparkles className="w-3.5 h-3.5" />

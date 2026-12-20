@@ -19,7 +19,7 @@ export const EditBusinessModal: React.FC<EditBusinessModalProps> = ({
   <Modal
     title={
       <div className="flex items-center gap-2">
-        <Building2 className="w-4 h-4 text-[#84C163]" /> Edit Informasi Usaha
+        <Building2 className="w-4 h-4 text-[#1D7F0E]" /> Edit Informasi Usaha
       </div>
     }
     open={open}
@@ -35,7 +35,7 @@ export const EditBusinessModal: React.FC<EditBusinessModalProps> = ({
           label="Nama Outlet"
           rules={[{ required: true, message: "Wajib diisi" }]}
         >
-          <Input prefix={<Store className="w-4 h-4 text-[#94A3B8]" />} />
+          <Input prefix={<Store className="w-4 h-4 text-[#525252]" />} />
         </Form.Item>
         <Form.Item
           name="jenisUsaha"
@@ -62,7 +62,7 @@ export const EditBusinessModal: React.FC<EditBusinessModalProps> = ({
         rules={[{ required: true, message: "Wajib diisi" }]}
       >
         <Input
-          prefix={<MapPin className="w-4 h-4 text-[#94A3B8]" />}
+          prefix={<MapPin className="w-4 h-4 text-[#525252]" />}
           placeholder="Jl. Sudirman No. 45, Blok B"
         />
       </Form.Item>
@@ -75,7 +75,7 @@ export const EditBusinessModal: React.FC<EditBusinessModalProps> = ({
           <Input placeholder="Jakarta Pusat" />
         </Form.Item>
         <Form.Item name="noTeleponOutlet" label="No. Telepon Outlet">
-          <Input prefix={<Phone className="w-4 h-4 text-[#94A3B8]" />} />
+          <Input prefix={<Phone className="w-4 h-4 text-[#525252]" />} />
         </Form.Item>
       </div>
       <div className="flex justify-end gap-2 mt-4">
@@ -84,7 +84,8 @@ export const EditBusinessModal: React.FC<EditBusinessModalProps> = ({
           type="primary"
           htmlType="submit"
           icon={<Save className="w-4 h-4" />}
-          style={{ backgroundColor: "#84C163", borderColor: "#84C163" }}
+          style={{ backgroundColor: "#48C92B", borderColor: "#48C92B" }}
+          className="!text-[#0A0A0A] hover:!bg-[#1D7F0E] hover:!border-[#1D7F0E] hover:!text-white"
         >
           Simpan Perubahan
         </Button>

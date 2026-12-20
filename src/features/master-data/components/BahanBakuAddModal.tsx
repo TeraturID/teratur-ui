@@ -101,7 +101,8 @@ export const BahanBakuAddModal: React.FC<BahanBakuAddModalProps> = ({
             type="primary"
             htmlType="submit"
             loading={isCreating}
-            style={{ backgroundColor: "#84C163", borderColor: "#84C163" }}
+            style={{ backgroundColor: "#48C92B", borderColor: "#48C92B" }}
+            className="!text-[#0A0A0A] hover:!bg-[#1D7F0E] hover:!border-[#1D7F0E] hover:!text-white"
           >
             Simpan Bahan Baku
           </Button>

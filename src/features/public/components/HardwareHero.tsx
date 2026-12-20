@@ -6,18 +6,18 @@ import { HARDWARE_ITEMS } from "@/features/public/data/hardwareItems";
 
 export const HardwareHero: React.FC = () => {
   return (
-    <section className="relative overflow-hidden bg-[#030303] text-white">
+    <section className="relative overflow-hidden bg-[#0A0A0A] text-white">
       <div className="site-dot-grid pointer-events-none absolute inset-0 opacity-15" />
-      <div className="pointer-events-none absolute -right-20 top-0 h-[28rem] w-[28rem] rounded-full bg-[#006aff]/25 blur-[130px]" />
+      <div className="pointer-events-none absolute -right-20 top-0 h-[28rem] w-[28rem] rounded-full bg-[#0066FF]/25 blur-[130px]" />
 
       <div className="public-container relative grid gap-10 pb-16 pt-[8.5rem] sm:pb-20 sm:pt-[9.5rem] lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-24">
         <div className="lg:col-span-7">
-          <span className="motion-hero motion-hero-1 inline-flex items-center rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 public-eyebrow text-[#84c163]">
+          <span className="motion-hero motion-hero-1 inline-flex items-center rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 public-eyebrow text-[#48C92B]">
             Perangkat Kasir Resmi
           </span>
           <h1 className="motion-hero motion-hero-2 public-h1-page mt-5 max-w-3xl text-white">
             Hardware Pilihan untuk{" "}
-            <span className="block text-[#84c163]">
+            <span className="block text-[#48C92B]">
               Performa Kasir Maksimal
             </span>
           </h1>
@@ -43,7 +43,7 @@ export const HardwareHero: React.FC = () => {
                     key={item.name}
                     className="flex flex-col justify-between rounded-[1.3rem] border border-white/10 bg-white/[0.05] p-4 sm:p-5"
                   >
-                    <IconComp className="h-6 w-6 text-[#84c163]" />
+                    <IconComp className="h-6 w-6 text-[#48C92B]" />
                     <div className="mt-8">
                       <p className="text-[0.62rem] uppercase tracking-[0.14em] text-white/40">
                         {item.category}

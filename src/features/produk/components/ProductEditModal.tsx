@@ -45,13 +45,13 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
           <button
             type="button"
             onClick={onCancel}
-            className="px-4 py-2 text-xs font-bold text-slate-500 hover:bg-slate-100 rounded-xl transition"
+            className="px-4 py-2 text-xs font-bold text-[#525252] hover:bg-[#F6F6F6] rounded-xl transition"
           >
             Batal
           </button>
           <button
             type="submit"
-            className="px-5 py-2 text-xs font-bold text-white bg-[#84C163] hover:bg-[#72ab53] rounded-xl shadow-sm transition"
+            className="px-5 py-2 text-xs font-bold text-[#0A0A0A] hover:text-white bg-[#48C92B] hover:bg-[#1D7F0E] rounded-xl shadow-sm transition"
           >
             Simpan Perubahan
           </button>

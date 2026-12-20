@@ -8,7 +8,7 @@ export const AudienceShowcase: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <section className="public-section bg-[#f7f6f5]">
+    <section className="public-section bg-[#F6F6F6]">
       <div className="public-container">
         <div
           className="grid gap-6 lg:grid-cols-12 lg:items-end"
@@ -44,7 +44,7 @@ export const AudienceShowcase: React.FC = () => {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setActiveIndex(index)}
-                className={`audience-panel group relative overflow-hidden rounded-[1.75rem] bg-[#030303] text-left text-white transition-[transform,flex-grow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                className={`audience-panel group relative overflow-hidden rounded-[1.75rem] bg-[#0A0A0A] text-left text-white transition-[transform,flex-grow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
                   active
                     ? "min-h-[25rem] lg:min-h-0"
                     : "min-h-[5.5rem] lg:min-h-0"
@@ -69,8 +69,8 @@ export const AudienceShowcase: React.FC = () => {
                 <span
                   className={`absolute inset-0 bg-linear-to-t transition-opacity duration-500 motion-reduce:transition-none ${
                     active
-                      ? "from-[#030303] via-[#030303]/45 to-transparent"
-                      : "from-[#030303]/90 via-[#030303]/30 to-transparent"
+                      ? "from-[#0A0A0A] via-[#0A0A0A]/45 to-transparent"
+                      : "from-[#0A0A0A]/90 via-[#0A0A0A]/30 to-transparent"
                   }`}
                 />
 

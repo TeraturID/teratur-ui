@@ -19,7 +19,7 @@ export const VideoIdleScreen: React.FC<VideoIdleScreenProps> = ({
       id="idle-play-trigger"
       onClick={onActivate}
       aria-label="Putar Video Tutorial"
-      className={`group absolute inset-0 z-20 flex h-full w-full cursor-pointer flex-col items-center justify-center overflow-hidden bg-[#030303] p-4 transition-all focus:outline-none sm:p-8 ${
+      className={`group absolute inset-0 z-20 flex h-full w-full cursor-pointer flex-col items-center justify-center overflow-hidden bg-[#0A0A0A] p-4 transition-all focus:outline-none sm:p-8 ${
         isActive ? "pointer-events-none hidden" : "flex"
       }`}
     >
@@ -34,11 +34,11 @@ export const VideoIdleScreen: React.FC<VideoIdleScreenProps> = ({
         decoding="async"
         className="absolute inset-0 h-full w-full object-cover opacity-30 transition-transform duration-700 ease-out group-hover:scale-[1.03]"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#030303] via-[#030303]/75 to-[#030303]/35" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/75 to-[#0A0A0A]/35" />
       <div
         className="absolute inset-0 opacity-10 pointer-events-none"
         style={{
-          backgroundImage: "radial-gradient(#84C163 1px, transparent 1px)",
+          backgroundImage: "radial-gradient(#48C92B 1px, transparent 1px)",
           backgroundSize: "28px 28px",
         }}
       />
@@ -47,13 +47,13 @@ export const VideoIdleScreen: React.FC<VideoIdleScreenProps> = ({
         id="idle-play-triangle"
         className="relative mb-4 flex items-center justify-center transition-transform duration-300 group-hover:scale-110 sm:mb-6"
       >
-        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#030303] shadow-xl shadow-black/30 transition-all group-hover:bg-[#84c163] sm:h-20 sm:w-20 md:h-24 md:w-24">
+        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#0A0A0A] shadow-xl shadow-[#0A0A0A]/30 transition-all group-hover:bg-[#48C92B] sm:h-20 sm:w-20 md:h-24 md:w-24">
           <Play className="ml-1 h-7 w-7 fill-current sm:h-9 sm:w-9 md:h-11 md:w-11" />
         </div>
-        <span className="pointer-events-none absolute -inset-2 animate-pulse rounded-full border border-white/25 group-hover:border-[#84c163]/60" />
+        <span className="pointer-events-none absolute -inset-2 animate-pulse rounded-full border border-white/25 group-hover:border-[#48C92B]/60" />
       </div>
 
-      <span className="relative rounded-full border border-white/15 bg-black/35 px-4 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-white/80 backdrop-blur-sm">
+      <span className="relative rounded-full border border-white/15 bg-[#0A0A0A]/35 px-4 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-white/80 backdrop-blur-sm">
         Video Tutorial Interaktif
       </span>
     </button>

@@ -32,14 +32,14 @@ export const StokFilterPanel: React.FC<StokFilterPanelProps> = ({
 }) => (
   <>
     {/* Navigation Tabs */}
-    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E2E2] pb-4">
       <div className="flex items-center gap-2">
         <button
           onClick={() => onTabChange("semua")}
           className={`px-4 py-2 text-xs font-bold rounded-xl transition ${
             activeTab === "semua"
-              ? "bg-[#337DBC] text-white shadow-sm"
-              : "bg-slate-100 text-[#64748B] hover:bg-slate-200"
+              ? "bg-[#0066FF] text-white shadow-sm"
+              : "bg-[#F6F6F6] text-[#525252] hover:bg-[#E2E2E2]"
           }`}
         >
           Semua Persediaan ({itemsLength})
@@ -58,9 +58,9 @@ export const StokFilterPanel: React.FC<StokFilterPanelProps> = ({
         </button>
       </div>
 
-      <div className="text-xs text-[#94A3B8] font-medium">
+      <div className="text-xs text-[#525252] font-medium">
         Menampilkan{" "}
-        <span className="font-bold text-[#1E293B]">
+        <span className="font-bold text-[#0A0A0A]">
           {filteredLength}
         </span>{" "}
         dari {itemsLength} item
@@ -70,11 +70,11 @@ export const StokFilterPanel: React.FC<StokFilterPanelProps> = ({
     {/* Filters Controls */}
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
       <Input
-        prefix={<Search className="w-4 h-4 text-[#94A3B8]" />}
+        prefix={<Search className="w-4 h-4 text-[#525252]" />}
         placeholder="Cari nama barang, kode SKU, atau supplier..."
         value={search}
         onChange={(e) => onSearchChange(e.target.value)}
-        className="rounded-xl border-[#E9EDF3]"
+        className="rounded-xl border-[#E2E2E2]"
         allowClear
       />
 

@@ -12,7 +12,7 @@ export const NotificationPanelHeader: React.FC<NotificationPanelHeaderProps> = (
         <div
           style={{
             padding: "20px 20px 16px",
-            borderBottom: "1px solid #E2E8F0",
+            borderBottom: "1px solid #E2E2E2",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
@@ -25,7 +25,7 @@ export const NotificationPanelHeader: React.FC<NotificationPanelHeaderProps> = (
                 width: 36,
                 height: 36,
                 borderRadius: 10,
-                background: "linear-gradient(135deg, #337DBC, #63B7B0)",
+                background: "linear-gradient(135deg, #0066FF, #0052CC)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -46,11 +46,11 @@ export const NotificationPanelHeader: React.FC<NotificationPanelHeaderProps> = (
               </svg>
             </div>
             <div>
-              <div style={{ fontWeight: 700, fontSize: 15, color: "#0F172A", lineHeight: 1.2 }}>
+              <div style={{ fontWeight: 700, fontSize: 15, color: "#0A0A0A", lineHeight: 1.2 }}>
                 Notifikasi
               </div>
               {unreadCount > 0 && (
-                <div style={{ fontSize: 12, color: "#64748B" }}>
+                <div style={{ fontSize: 12, color: "#525252" }}>
                   {unreadCount} belum dibaca
                 </div>
               )}
@@ -63,16 +63,16 @@ export const NotificationPanelHeader: React.FC<NotificationPanelHeaderProps> = (
               height: 32,
               borderRadius: "50%",
               border: "none",
-              background: "#F1F5F9",
+              background: "#F6F6F6",
               cursor: "pointer",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              color: "#64748B",
+              color: "#525252",
               transition: "background 0.2s",
             }}
-            onMouseEnter={(e) => (e.currentTarget.style.background = "#E2E8F0")}
-            onMouseLeave={(e) => (e.currentTarget.style.background = "#F1F5F9")}
+            onMouseEnter={(e) => (e.currentTarget.style.background = "#E2E2E2")}
+            onMouseLeave={(e) => (e.currentTarget.style.background = "#F6F6F6")}
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <line x1="18" y1="6" x2="6" y2="18" />

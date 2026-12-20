@@ -87,7 +87,7 @@ export const StockAdjustmentModal: React.FC<StockAdjustmentModalProps> = ({
             type="primary"
             htmlType="submit"
             loading={isCreatingAdjustment}
-            style={{ backgroundColor: "#337DBC", borderColor: "#337DBC" }}
+            style={{ backgroundColor: "#0066FF", borderColor: "#0066FF" }}
           >
             Simpan Adjustment
           </Button>

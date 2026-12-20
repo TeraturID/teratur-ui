@@ -19,21 +19,21 @@ export const BlogPage: React.FC = () => {
         path={ROUTES.BLOG}
       />
 
-      <section className="relative overflow-hidden bg-[#f7f6f5] pb-12 pt-[7.5rem] sm:pb-16 sm:pt-[8.5rem]">
+      <section className="relative overflow-hidden bg-[#F6F6F6] pb-12 pt-[7.5rem] sm:pb-16 sm:pt-[8.5rem]">
         <div className="site-dot-grid pointer-events-none absolute inset-0 opacity-[0.35]" />
         <div className="public-container relative">
           <nav
-            className="flex items-center gap-2 text-[0.72rem] font-medium text-[#737373]"
+            className="flex items-center gap-2 text-[0.72rem] font-medium text-[#525252]"
             aria-label="Breadcrumb"
           >
             <Link
               to={ROUTES.LANDING}
-              className="transition-colors hover:text-[#006aff]"
+              className="transition-colors hover:text-[#0066FF]"
             >
               Beranda
             </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-black/25" />
-            <span className="text-[#030303]">Blog &amp; Insight</span>
+            <ChevronRight className="h-3.5 w-3.5 text-[#0A0A0A]/25" />
+            <span className="text-[#0A0A0A]">Blog &amp; Insight</span>
           </nav>
 
           <div
@@ -41,12 +41,12 @@ export const BlogPage: React.FC = () => {
             data-reveal="fade-up"
           >
             <div className="lg:col-span-8">
-              <span className="public-eyebrow text-[#006aff]">
+              <span className="public-eyebrow text-[#0066FF]">
                 Blog &amp; Insight Bisnis TERATUR
               </span>
               <h1 className="public-h1-page mt-4 max-w-4xl">
                 Edukasi &amp; Tips Kelola Bisnis{" "}
-                <span className="text-[#006aff]">F&amp;B Modern</span>
+                <span className="text-[#0066FF]">F&amp;B Modern</span>
               </h1>
             </div>
             <p className="public-lead lg:col-span-4">

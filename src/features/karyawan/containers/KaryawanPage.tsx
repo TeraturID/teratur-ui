@@ -25,7 +25,7 @@ export const KaryawanPage: React.FC = () => {
 
   return (
     <MainLayout>
-      <div className="bg-[#F8FAFC] min-h-screen  text-slate-800 selection:bg-[#337DBC]/10">
+      <div className="bg-[#F6F6F6] min-h-screen  text-[#0A0A0A] selection:bg-[#0066FF]/10">
         <div className="mx-auto space-y-4 sm:space-y-6">
           <KaryawanHeader
             onOpenShiftHandover={() => p.setIsShiftHandoverOpen(true)}

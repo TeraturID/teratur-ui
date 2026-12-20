@@ -31,15 +31,15 @@ export const masterDataMenuItems: MasterDataMenuItem[] = [
     link: ROUTES.DASHBOARD.MASTER_DATA.BAHAN_BAKU,
     Icon: Database,
     description: "Kelola data bahan mentah, harga beli satuan, dan batas stok minimal.",
-    primary: "#337DBC",
-    light: "#4A9AD9",
+    primary: "#0066FF",
+    light: "#0052CC",
     styles: {
-      iconBg: "bg-gradient-to-br from-[#337DBC] to-[#4A9AD9]",
+      iconBg: "bg-gradient-to-br from-[#0066FF] to-[#0052CC]",
       badge:
-        "bg-[#337DBC]/10 text-[#337DBC] group-hover:bg-[#337DBC] group-hover:text-white",
-      border: "border-[#337DBC]/20 group-hover:border-[#337DBC]",
+        "bg-[#0066FF]/10 text-[#0066FF] group-hover:bg-[#0066FF] group-hover:text-white",
+      border: "border-[#0066FF]/20 group-hover:border-[#0066FF]",
       shadow:
-        "shadow-md shadow-[#337DBC]/5 group-hover:shadow-xl group-hover:shadow-[#337DBC]/15",
+        "shadow-md shadow-[#0066FF]/5 group-hover:shadow-xl group-hover:shadow-[#0066FF]/15",
     },
   },
   {
@@ -48,15 +48,15 @@ export const masterDataMenuItems: MasterDataMenuItem[] = [
     link: ROUTES.DASHBOARD.MASTER_DATA.PRODUK,
     Icon: Package,
     description: "Kelola resep menu, penetapan harga jual, kalkulasi HPP & margin laba.",
-    primary: "#84C163",
-    light: "#97D06F",
+    primary: "#48C92B",
+    light: "#1D7F0E",
     styles: {
-      iconBg: "bg-gradient-to-br from-[#84C163] to-[#97D06F]",
+      iconBg: "bg-gradient-to-br from-[#48C92B] to-[#1D7F0E]",
       badge:
-        "bg-[#84C163]/10 text-[#84C163] group-hover:bg-[#84C163] group-hover:text-white",
-      border: "border-[#84C163]/20 group-hover:border-[#84C163]",
+        "bg-[#48C92B]/10 text-[#1D7F0E] group-hover:bg-[#48C92B] group-hover:text-[#0A0A0A]",
+      border: "border-[#48C92B]/20 group-hover:border-[#48C92B]",
       shadow:
-        "shadow-md shadow-[#84C163]/5 group-hover:shadow-xl group-hover:shadow-[#84C163]/15",
+        "shadow-md shadow-[#48C92B]/5 group-hover:shadow-xl group-hover:shadow-[#48C92B]/15",
     },
   },
   {
@@ -66,15 +66,15 @@ export const masterDataMenuItems: MasterDataMenuItem[] = [
     Icon: Boxes,
     description:
       "Pantau stok fisik on-hand, posisi persediaan, dan riwayat mutasi barang.",
-    primary: "#63B7B0",
-    light: "#78C6C0",
+    primary: "#0052CC",
+    light: "#0066FF",
     styles: {
-      iconBg: "bg-gradient-to-br from-[#63B7B0] to-[#78C6C0]",
+      iconBg: "bg-gradient-to-br from-[#0052CC] to-[#0066FF]",
       badge:
-        "bg-[#63B7B0]/10 text-[#63B7B0] group-hover:bg-[#63B7B0] group-hover:text-white",
-      border: "border-[#63B7B0]/20 group-hover:border-[#63B7B0]",
+        "bg-[#0052CC]/10 text-[#0052CC] group-hover:bg-[#0052CC] group-hover:text-white",
+      border: "border-[#0052CC]/20 group-hover:border-[#0052CC]",
       shadow:
-        "shadow-md shadow-[#63B7B0]/5 group-hover:shadow-xl group-hover:shadow-[#63B7B0]/15",
+        "shadow-md shadow-[#0052CC]/5 group-hover:shadow-xl group-hover:shadow-[#0052CC]/15",
     },
   },
   {
@@ -89,7 +89,7 @@ export const masterDataMenuItems: MasterDataMenuItem[] = [
     styles: {
       iconBg: "bg-gradient-to-br from-[#F59E0B] to-[#FBBF24]",
       badge:
-        "bg-[#F59E0B]/10 text-[#F59E0B] group-hover:bg-[#F59E0B] group-hover:text-white",
+        "bg-[#F59E0B]/10 text-[#92400E] group-hover:bg-[#F59E0B] group-hover:text-[#0A0A0A]",
       border: "border-[#F59E0B]/20 group-hover:border-[#F59E0B]",
       shadow:
         "shadow-md shadow-[#F59E0B]/5 group-hover:shadow-xl group-hover:shadow-[#F59E0B]/15",
@@ -102,15 +102,15 @@ export const masterDataMenuItems: MasterDataMenuItem[] = [
     Icon: Warehouse,
     description:
       "Kelola titik lokasi penyimpanan, monitor suhu chiller, dan kapasitas simpan.",
-    primary: "#8B5CF6",
-    light: "#A78BFA",
+    primary: "#1D7F0E",
+    light: "#48C92B",
     styles: {
-      iconBg: "bg-gradient-to-br from-[#8B5CF6] to-[#A78BFA]",
+      iconBg: "bg-gradient-to-br from-[#1D7F0E] to-[#48C92B]",
       badge:
-        "bg-[#84C163]/10 text-[#8B5CF6] group-hover:bg-[#8B5CF6] group-hover:text-white",
-      border: "border-[#8B5CF6]/20 group-hover:border-[#8B5CF6]",
+        "bg-[#1D7F0E]/10 text-[#1D7F0E] group-hover:bg-[#1D7F0E] group-hover:text-white",
+      border: "border-[#1D7F0E]/20 group-hover:border-[#1D7F0E]",
       shadow:
-        "shadow-md shadow-[#8B5CF6]/5 group-hover:shadow-xl group-hover:shadow-[#8B5CF6]/15",
+        "shadow-md shadow-[#1D7F0E]/5 group-hover:shadow-xl group-hover:shadow-[#1D7F0E]/15",
     },
   },
 ];

@@ -9,18 +9,18 @@ const INVENTORY_HERO_IMAGE =
 
 export const InventarisHero: React.FC = () => {
   return (
-    <section className="relative overflow-hidden bg-[#030303] text-white">
+    <section className="relative overflow-hidden bg-[#0A0A0A] text-white">
       <div className="site-dot-grid pointer-events-none absolute inset-0 opacity-15" />
-      <div className="pointer-events-none absolute -left-24 top-10 h-[30rem] w-[30rem] rounded-full bg-[#84c163]/15 blur-[130px]" />
+      <div className="pointer-events-none absolute -left-24 top-10 h-[30rem] w-[30rem] rounded-full bg-[#48C92B]/15 blur-[130px]" />
 
       <div className="public-container relative grid gap-10 pb-16 pt-[8.5rem] sm:pb-20 sm:pt-[9.5rem] lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-24">
         <div className="lg:col-span-7">
-          <span className="motion-hero motion-hero-1 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 public-eyebrow text-[#84c163]">
+          <span className="motion-hero motion-hero-1 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 public-eyebrow text-[#48C92B]">
             Manajemen Inventaris — Smart Stock
           </span>
           <h1 className="motion-hero motion-hero-2 public-h1-page mt-5 max-w-3xl text-white">
             Stok Selalu Akurat,{" "}
-            <span className="block text-[#84c163]">Tanpa Selisih Lagi</span>
+            <span className="block text-[#48C92B]">Tanpa Selisih Lagi</span>
           </h1>
           <p className="motion-hero motion-hero-3 mt-5 max-w-xl text-[0.94rem] leading-relaxed text-white/65 sm:text-[1rem]">
             Kelola bahan baku dari input resep HPP, Auto Stock Deduction per
@@ -59,7 +59,7 @@ export const InventarisHero: React.FC = () => {
         </div>
 
         <div className="motion-hero-visual relative lg:col-span-5">
-          <div className="site-image-frame border border-white/10 shadow-[0_30px_70px_rgba(0,0,0,0.4)]">
+          <div className="site-image-frame border border-white/10 shadow-[0_30px_70px_rgba(10, 10, 10,0.4)]">
             <img
               src={INVENTORY_HERO_IMAGE}
               srcSet={buildUnsplashSrcSet(INVENTORY_HERO_IMAGE, [480, 720, 1000])}
@@ -72,15 +72,15 @@ export const InventarisHero: React.FC = () => {
               className="aspect-[4/5] w-full object-cover"
             />
           </div>
-          <div className="absolute -bottom-5 right-4 flex items-center gap-3 rounded-2xl border border-black/5 bg-white p-4 text-[#030303] shadow-[0_20px_50px_rgba(0,0,0,0.25)] sm:right-6">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#eaf3ff] text-[#006aff]">
+          <div className="absolute -bottom-5 right-4 flex items-center gap-3 rounded-2xl border border-[#0A0A0A]/5 bg-white p-4 text-[#0A0A0A] shadow-[0_20px_50px_rgba(10, 10, 10,0.25)] sm:right-6">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EBF3FF] text-[#0066FF]">
               <CheckCircle2 className="h-5 w-5" />
             </span>
             <span>
               <span className="block text-[0.78rem] font-semibold leading-tight">
                 Stok Sinkronisasi
               </span>
-              <span className="mt-0.5 block text-[0.68rem] text-[#737373]">
+              <span className="mt-0.5 block text-[0.68rem] text-[#525252]">
                 Real-time cloud sync
               </span>
             </span>

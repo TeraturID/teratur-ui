@@ -7,7 +7,7 @@ import { AuthLegalNote } from "./ui/AuthLegalNote";
 import { LoginBrandingPanel } from "./LoginBrandingPanel";
 
 const BACK_LINK_CLASS =
-  "rounded-sm text-[13px] font-medium text-[#5f5f5f] underline-offset-4 transition-colors duration-200 hover:text-[#030303] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#030303] motion-reduce:transition-none";
+  "rounded-sm text-[13px] font-medium text-[#525252] underline-offset-4 transition-colors duration-200 hover:text-[#0A0A0A] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] motion-reduce:transition-none";
 
 interface PasswordRecoveryLayoutProps {
   children: React.ReactNode;

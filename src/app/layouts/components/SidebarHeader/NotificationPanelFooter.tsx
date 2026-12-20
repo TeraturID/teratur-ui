@@ -10,19 +10,19 @@ export const NotificationPanelFooter: React.FC<NotificationPanelFooterProps> = (
         <div
           style={{
             padding: "14px 20px",
-            borderTop: "1px solid #E2E8F0",
+            borderTop: "1px solid #E2E2E2",
             flexShrink: 0,
-            background: "#FAFAFA",
+            background: "#F6F6F6",
           }}
         >
           <button
             style={{
               width: "100%",
               padding: "10px",
-              background: "linear-gradient(135deg, #337DBC, #63B7B0)",
+              background: "linear-gradient(135deg, #0066FF, #0052CC)",
               border: "none",
               borderRadius: 8,
-              color: "#fff",
+              color: "#FFFFFF",
               fontWeight: 600,
               fontSize: 13,
               cursor: "pointer",

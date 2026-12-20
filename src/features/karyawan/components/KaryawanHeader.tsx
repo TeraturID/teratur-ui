@@ -10,17 +10,17 @@ export const KaryawanHeader: React.FC<KaryawanHeaderProps> = ({
   onOpenShiftHandover,
   onOpenAddStaff,
 }) => (
-  <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+  <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#E2E2E2]/80 shadow-xs flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
     <div className="space-y-1">
       <div className="flex items-center gap-2">
-        <span className="p-2 bg-[#337DBC]/10 text-[#337DBC] rounded-xl flex items-center justify-center">
+        <span className="p-2 bg-[#0066FF]/10 text-[#0066FF] rounded-xl flex items-center justify-center">
           <Users className="w-5 h-5" />
         </span>
-        <h1 className="text-lg sm:text-2xl font-bold text-slate-900 tracking-tight">
+        <h1 className="text-lg sm:text-2xl font-bold text-[#0A0A0A] tracking-tight">
           Manajemen Karyawan & Shift
         </h1>
       </div>
-      <p className="text-xs sm:text-sm text-slate-500">
+      <p className="text-xs sm:text-sm text-[#525252]">
         Kelola data staf, serah terima shift kasir, jadwal kerja mingguan,
         performa tim, dan payroll gaji.
       </p>
@@ -37,7 +37,7 @@ export const KaryawanHeader: React.FC<KaryawanHeaderProps> = ({
 
       <button
         onClick={onOpenAddStaff}
-        className="px-4 py-2 bg-[#337DBC] hover:bg-[#28669b] text-white rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs shadow-[#337DBC]/30 active:scale-95 cursor-pointer"
+        className="px-4 py-2 bg-[#0066FF] hover:bg-[#0052CC] text-white rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs shadow-[#0066FF]/30 active:scale-95 cursor-pointer"
       >
         <UserPlus className="w-3.5 h-3.5" />+ Tambah Staf Baru
       </button>

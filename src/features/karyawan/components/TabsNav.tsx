@@ -32,15 +32,15 @@ const TABS: { id: KaryawanTab; label: string; icon: React.ReactNode }[] = [
 ];
 
 export const TabsNav: React.FC<TabsNavProps> = ({ activeTab, onChange }) => (
-  <div className="flex items-center gap-1.5 sm:gap-2 border-b border-slate-200 pb-2 overflow-x-auto scrollbar-none">
+  <div className="flex items-center gap-1.5 sm:gap-2 border-b border-[#E2E2E2] pb-2 overflow-x-auto scrollbar-none">
     {TABS.map((tab) => (
       <button
         key={tab.id}
         onClick={() => onChange(tab.id)}
         className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-[color,background-color,box-shadow,translate,scale] duration-200 ease-out flex items-center gap-2 whitespace-nowrap cursor-pointer active:scale-95 ${
           activeTab === tab.id
-            ? "bg-[#337DBC] text-white shadow-xs shadow-[#337DBC]/30"
-            : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200/60"
+            ? "bg-[#0066FF] text-white shadow-xs shadow-[#0066FF]/30"
+            : "bg-white text-[#525252] hover:bg-[#F6F6F6] border border-[#E2E2E2]/60"
         }`}
       >
         {tab.icon}

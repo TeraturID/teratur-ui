@@ -70,7 +70,7 @@ export const ExportReportModal: React.FC<ExportReportModalProps> = ({
     <Modal
       title={
         <div className="flex items-center gap-2">
-          <Download className="w-5 h-5 text-[#337DBC]" />
+          <Download className="w-5 h-5 text-[#0066FF]" />
           <span>Ekspor Dokumen: {reportTitle}</span>
         </div>
       }
@@ -82,7 +82,7 @@ export const ExportReportModal: React.FC<ExportReportModalProps> = ({
       <div className="space-y-4 pt-2">
         {/* Format Selection */}
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+          <label className="block text-xs font-bold uppercase tracking-wider text-[#525252] mb-2">
             Pilih Format File
           </label>
           <div className="grid grid-cols-3 gap-3">
@@ -91,11 +91,11 @@ export const ExportReportModal: React.FC<ExportReportModalProps> = ({
               onClick={() => setFormat("xlsx")}
               className={`p-3 rounded-xl border text-center transition cursor-pointer flex flex-col items-center gap-1 ${
                 format === "xlsx"
-                  ? "border-[#2E7D32] bg-emerald-50/50 text-[#2E7D32] font-bold shadow-xs"
-                  : "border-slate-200 text-slate-600 hover:bg-slate-50"
+                  ? "border-[#1D7F0E] bg-[#ECFAE9]/50 text-[#1D7F0E] font-bold shadow-xs"
+                  : "border-[#E2E2E2] text-[#525252] hover:bg-[#F6F6F6]"
               }`}
             >
-              <FileSpreadsheet className="w-5 h-5 text-[#2E7D32]" />
+              <FileSpreadsheet className="w-5 h-5 text-[#1D7F0E]" />
               <span className="text-xs">Excel (.xlsx)</span>
             </button>
 
@@ -104,11 +104,11 @@ export const ExportReportModal: React.FC<ExportReportModalProps> = ({
               onClick={() => setFormat("csv")}
               className={`p-3 rounded-xl border text-center transition cursor-pointer flex flex-col items-center gap-1 ${
                 format === "csv"
-                  ? "border-[#337DBC] bg-blue-50/50 text-[#337DBC] font-bold shadow-xs"
-                  : "border-slate-200 text-slate-600 hover:bg-slate-50"
+                  ? "border-[#0066FF] bg-[#EBF3FF]/50 text-[#0066FF] font-bold shadow-xs"
+                  : "border-[#E2E2E2] text-[#525252] hover:bg-[#F6F6F6]"
               }`}
             >
-              <FileSpreadsheet className="w-5 h-5 text-[#337DBC]" />
+              <FileSpreadsheet className="w-5 h-5 text-[#0066FF]" />
               <span className="text-xs">CSV (.csv)</span>
             </button>
 
@@ -118,7 +118,7 @@ export const ExportReportModal: React.FC<ExportReportModalProps> = ({
               className={`p-3 rounded-xl border text-center transition cursor-pointer flex flex-col items-center gap-1 ${
                 format === "pdf"
                   ? "border-[#DC2626] bg-rose-50/50 text-[#DC2626] font-bold shadow-xs"
-                  : "border-slate-200 text-slate-600 hover:bg-slate-50"
+                  : "border-[#E2E2E2] text-[#525252] hover:bg-[#F6F6F6]"
               }`}
             >
               <FileText className="w-5 h-5 text-[#DC2626]" />
@@ -129,7 +129,7 @@ export const ExportReportModal: React.FC<ExportReportModalProps> = ({
 
         {/* Rentang Waktu */}
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+          <label className="block text-xs font-bold uppercase tracking-wider text-[#525252] mb-2">
             Rentang Periode Laporan
           </label>
           <Radio.Group
@@ -145,16 +145,16 @@ export const ExportReportModal: React.FC<ExportReportModalProps> = ({
         </div>
 
         {/* Options */}
-        <div className="bg-slate-50 p-3 rounded-xl border border-slate-200/80 space-y-2">
+        <div className="bg-[#F6F6F6] p-3 rounded-xl border border-[#E2E2E2]/80 space-y-2">
           <Checkbox
             checked={includeDetails}
             onChange={(e) => setIncludeDetails(e.target.checked)}
           >
-            <span className="text-xs text-slate-700 font-medium">
+            <span className="text-xs text-[#525252] font-medium">
               Sertakan rincian item transaksi & rekapitulasi pembayaran
             </span>
           </Checkbox>
-          <div className="text-[11px] text-slate-400 pl-6">
+          <div className="text-[11px] text-[#525252] pl-6">
             Estimasi data yang akan diekspor: ~{totalRows} baris transaksi.
           </div>
         </div>
@@ -162,16 +162,16 @@ export const ExportReportModal: React.FC<ExportReportModalProps> = ({
         {/* Export Progress Bar */}
         {isExporting && (
           <div className="space-y-1.5 py-2">
-            <div className="flex justify-between text-xs text-slate-600 font-medium">
+            <div className="flex justify-between text-xs text-[#525252] font-medium">
               <span>Menyiapkan file...</span>
               <span>{progress}%</span>
             </div>
-            <Progress percent={progress} showInfo={false} strokeColor="#337DBC" />
+            <Progress percent={progress} showInfo={false} strokeColor="#0066FF" />
           </div>
         )}
 
         {/* Footer Actions */}
-        <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
+        <div className="flex justify-end gap-2 pt-3 border-t border-[#E2E2E2]">
           <Button onClick={onClose} disabled={isExporting}>
             Batal
           </Button>
@@ -180,7 +180,7 @@ export const ExportReportModal: React.FC<ExportReportModalProps> = ({
             onClick={handleStartExport}
             loading={isExporting}
             icon={<Download className="w-4 h-4" />}
-            style={{ backgroundColor: "#337DBC", borderColor: "#337DBC" }}
+            style={{ backgroundColor: "#0066FF", borderColor: "#0066FF" }}
           >
             Download Laporan ({format.toUpperCase()})
           </Button>

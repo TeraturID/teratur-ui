@@ -7,7 +7,7 @@ interface FlattextProps {
 
 export const Flattext: React.FC<FlattextProps> = ({
   text,
-  cls = "text-[#84C163]",
+  cls = "text-[#48C92B]",
 }) => {
   return (
     <span

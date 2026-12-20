@@ -16,13 +16,13 @@ export const DashboardFinancialChartCard: React.FC<
   const navigate = useNavigate();
 
   return (
-    <div className="lg:col-span-2 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+    <div className="lg:col-span-2 bg-white p-5 sm:p-6 rounded-2xl border border-[#E2E2E2]/80 shadow-sm flex flex-col justify-between">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
         <div>
-          <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-400">
+          <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#525252]">
             Laporan Performa Keuangan
           </h2>
-          <p className="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">
+          <p className="text-base sm:text-lg font-extrabold text-[#0A0A0A] mt-0.5">
             Tren Omset, COGS (HPP), dan Laba Bersih
           </p>
         </div>
@@ -30,32 +30,32 @@ export const DashboardFinancialChartCard: React.FC<
         {/* Legend */}
         <div className="flex items-center gap-3 text-xs font-semibold">
           <div className="flex items-center gap-1.5">
-            <div className="w-3 h-3 rounded bg-[#337DBC]" />
-            <span className="text-slate-600">Omset</span>
+            <div className="w-3 h-3 rounded bg-[#0066FF]" />
+            <span className="text-[#525252]">Omset</span>
           </div>
           <div className="flex items-center gap-1.5">
             <div className="w-3 h-3 rounded bg-amber-400" />
-            <span className="text-slate-600">HPP</span>
+            <span className="text-[#525252]">HPP</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <div className="w-3 h-3 rounded bg-[#84C163]" />
-            <span className="text-slate-600">Nett Profit</span>
+            <div className="w-3 h-3 rounded bg-[#48C92B]" />
+            <span className="text-[#525252]">Nett Profit</span>
           </div>
         </div>
       </div>
 
       {/* Container Bar Chart */}
-      <div className="w-full h-52 sm:h-64 flex items-end justify-between pt-6 px-3 sm:px-6 bg-slate-50/60 rounded-xl border border-slate-100 relative">
+      <div className="w-full h-52 sm:h-64 flex items-end justify-between pt-6 px-3 sm:px-6 bg-[#F6F6F6]/60 rounded-xl border border-[#E2E2E2] relative">
         {/* Grid Lines */}
         <div className="absolute inset-x-0 top-0 bottom-8 flex flex-col justify-between pointer-events-none px-4 opacity-40">
-          <div className="border-b border-slate-300 w-full" />
-          <div className="border-b border-slate-300 w-full" />
-          <div className="border-b border-slate-300 w-full" />
+          <div className="border-b border-[#E2E2E2] w-full" />
+          <div className="border-b border-[#E2E2E2] w-full" />
+          <div className="border-b border-[#E2E2E2] w-full" />
         </div>
 
         {/* Data Bars */}
         {financialChart.length === 0 ? (
-          <p className="w-full my-auto text-center text-xs font-semibold text-slate-400">
+          <p className="w-full my-auto text-center text-xs font-semibold text-[#525252]">
             Belum ada data transaksi pada periode ini.
           </p>
         ) : (
@@ -64,7 +64,7 @@ export const DashboardFinancialChartCard: React.FC<
               key={idx}
               className="flex flex-col items-center h-full justify-end w-[13%] group z-10"
             >
-              <span className="text-[9px] sm:text-[10px] font-black text-slate-700 opacity-90 mb-1.5 group-hover:scale-105 transition-transform">
+              <span className="text-[9px] sm:text-[10px] font-black text-[#525252] opacity-90 mb-1.5 group-hover:scale-105 transition-transform">
                 {item.revenue}
               </span>
 
@@ -72,7 +72,7 @@ export const DashboardFinancialChartCard: React.FC<
               <div className="w-full flex items-end justify-center gap-0.5 sm:gap-1 h-full">
                 {/* Revenue Bar */}
                 <div
-                  className="w-1/3 rounded-t-sm transition-all duration-300 bg-[#337DBC]"
+                  className="w-1/3 rounded-t-sm transition-all duration-300 bg-[#0066FF]"
                   style={{ height: `${item.heightRev}%` }}
                   title={`Omset: ${item.revenue}`}
                 />
@@ -84,13 +84,13 @@ export const DashboardFinancialChartCard: React.FC<
                 />
                 {/* Profit Bar */}
                 <div
-                  className="w-1/3 rounded-t-sm transition-all duration-300 bg-[#84C163]"
+                  className="w-1/3 rounded-t-sm transition-all duration-300 bg-[#48C92B]"
                   style={{ height: `${item.heightProfit}%` }}
                   title={`Nett Profit: ${item.profit}`}
                 />
               </div>
 
-              <span className="text-[10px] sm:text-xs font-bold text-slate-500 mt-2">
+              <span className="text-[10px] sm:text-xs font-bold text-[#525252] mt-2">
                 {item.label}
               </span>
             </div>
@@ -99,9 +99,9 @@ export const DashboardFinancialChartCard: React.FC<
       </div>
 
       {/* Quick Insight */}
-      <div className="mt-4 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-500 gap-2">
+      <div className="mt-4 pt-3 border-t border-[#E2E2E2] flex flex-col sm:flex-row sm:items-center justify-between text-xs text-[#525252] gap-2">
         <span className="flex items-center gap-1.5">
-          <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+          <CheckCircle2 className="w-4 h-4 text-[#1D7F0E]" />
           <span>
             {kpi ? (
               <>
@@ -120,7 +120,7 @@ export const DashboardFinancialChartCard: React.FC<
         </span>
         <button
           onClick={() => navigate(ROUTES.DASHBOARD.LAPORAN_TRANSAKSI)}
-          className="text-[#337DBC] font-bold hover:underline self-start sm:self-auto cursor-pointer"
+          className="text-[#0066FF] font-bold hover:underline self-start sm:self-auto cursor-pointer"
         >
           Lihat Laporan Lengkap &rarr;
         </button>

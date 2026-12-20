@@ -50,7 +50,7 @@ export const WarehouseAddModal: React.FC<WarehouseAddModalProps> = ({
         </Form.Item>
         <div className="flex justify-end gap-2 pt-2">
           <Button onClick={onCancel}>Batal</Button>
-          <Button type="primary" htmlType="submit" style={{ backgroundColor: "#337DBC", borderColor: "#337DBC" }}>
+          <Button type="primary" htmlType="submit" style={{ backgroundColor: "#0066FF", borderColor: "#0066FF" }}>
             Simpan Gudang
           </Button>
         </div>

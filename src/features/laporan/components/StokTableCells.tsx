@@ -13,11 +13,11 @@ import type { StockItem } from "../types";
 
 export const BarangCell: React.FC<{ record: StockItem }> = ({ record }) => (
   <div>
-    <div className="font-bold text-[#1E293B] hover:text-[#337DBC] cursor-pointer transition">
+    <div className="font-bold text-[#0A0A0A] hover:text-[#0066FF] cursor-pointer transition">
       {record.namaBarang}
     </div>
-    <div className="flex items-center gap-2 text-xs text-[#94A3B8] mt-0.5">
-      <span className="font-mono bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">
+    <div className="flex items-center gap-2 text-xs text-[#525252] mt-0.5">
+      <span className="font-mono bg-[#F6F6F6] px-1.5 py-0.5 rounded border border-[#E2E2E2]">
         {record.kodeBarang}
       </span>
       <span>• {record.kategori}</span>
@@ -27,13 +27,13 @@ export const BarangCell: React.FC<{ record: StockItem }> = ({ record }) => (
 
 export const MutasiCell: React.FC<{ record: StockItem }> = ({ record }) => (
   <div className="text-xs space-y-0.5">
-    <div className="flex items-center justify-between gap-3 text-[#64748B]">
+    <div className="flex items-center justify-between gap-3 text-[#525252]">
       <span>Awal:</span>
       <span className="font-semibold">
         {record.stokAwal} {record.satuan}
       </span>
     </div>
-    <div className="flex items-center justify-between gap-3 text-[#2E7D32]">
+    <div className="flex items-center justify-between gap-3 text-[#1D7F0E]">
       <span className="flex items-center gap-0.5">
         <ArrowDownLeft className="w-3 h-3" /> Masuk:
       </span>
@@ -61,20 +61,20 @@ export const StokAkhirCell: React.FC<StokAkhirCellProps> = ({
     Math.round((stokAkhir / (record.reorderPoint * 2)) * 100),
     100,
   );
-  let strokeColor = "#84C163";
+  let strokeColor = "#48C92B";
   if (record.statusStok === "Kritis") strokeColor = "#EF4444";
   if (record.statusStok === "Menipis") strokeColor = "#F59E0B";
 
   return (
     <div className="w-36">
       <div className="flex justify-between items-center mb-1">
-        <span className="font-extrabold text-sm text-[#1E293B]">
+        <span className="font-extrabold text-sm text-[#0A0A0A]">
           {stokAkhir}{" "}
-          <span className="text-xs font-normal text-[#64748B]">
+          <span className="text-xs font-normal text-[#525252]">
             {record.satuan}
           </span>
         </span>
-        <span className="text-[10px] text-[#94A3B8]">
+        <span className="text-[10px] text-[#525252]">
           Min: {record.stokMin}
         </span>
       </div>
@@ -84,10 +84,10 @@ export const StokAkhirCell: React.FC<StokAkhirCellProps> = ({
         strokeColor={strokeColor}
         size="small"
       />
-      <div className="text-[10px] text-[#64748B] mt-0.5 flex items-center justify-between">
+      <div className="text-[10px] text-[#525252] mt-0.5 flex items-center justify-between">
         <span>Est. habis:</span>
         <span
-          className={`font-bold ${record.estimasiHabisHari <= 2 ? "text-[#DC2626]" : "text-[#334155]"}`}
+          className={`font-bold ${record.estimasiHabisHari <= 2 ? "text-[#DC2626]" : "text-[#0A0A0A]"}`}
         >
           ~{record.estimasiHabisHari} Hari
         </span>
@@ -140,9 +140,9 @@ export const ReorderCell: React.FC<{ record: StockItem }> = ({ record }) => {
   const isNeedReorder = record.stokAkhir <= record.reorderPoint;
   return (
     <div className="text-xs">
-      <div className="flex items-center justify-between text-[#64748B] mb-0.5">
+      <div className="flex items-center justify-between text-[#525252] mb-0.5">
         <span>Batas ROP:</span>
-        <span className="font-semibold text-[#1E293B]">
+        <span className="font-semibold text-[#0A0A0A]">
           {record.reorderPoint} {record.satuan}
         </span>
       </div>
@@ -152,12 +152,12 @@ export const ReorderCell: React.FC<{ record: StockItem }> = ({ record }) => {
             <ShoppingCart className="w-3 h-3" /> Saran Pesan: +
             {record.reorderRekomendasi} {record.satuan}
           </div>
-          <div className="text-[#94A3B8] text-[10px] mt-0.5">
+          <div className="text-[#525252] text-[10px] mt-0.5">
             Supplier: {record.supplier}
           </div>
         </div>
       ) : (
-        <div className="text-[#2E7D32] text-[11px] font-medium flex items-center gap-1 mt-1">
+        <div className="text-[#1D7F0E] text-[11px] font-medium flex items-center gap-1 mt-1">
           <CheckCircle2 className="w-3 h-3" /> Belum perlu order
         </div>
       )}
@@ -172,10 +172,10 @@ interface NilaiStokCellProps {
 
 export const NilaiStokCell: React.FC<NilaiStokCellProps> = ({ val, record }) => (
   <div>
-    <div className="font-bold text-sm text-[#1E293B]">
+    <div className="font-bold text-sm text-[#0A0A0A]">
       Rp {val.toLocaleString("id-ID")}
     </div>
-    <div className="text-[10px] text-[#94A3B8]">
+    <div className="text-[10px] text-[#525252]">
       @ Rp {record.biayaPerSatuan.toLocaleString("id-ID")}/{record.satuan}
     </div>
   </div>

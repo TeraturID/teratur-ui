@@ -63,8 +63,8 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
         alignItems: "center",
         justifyContent: "space-between",
         height: isMobile ? 56 : 64,
-        borderBottom: "1px solid #E2E8F0",
-        boxShadow: "0 1px 2px 0 rgba(0, 0, 0, 0.02)",
+        borderBottom: "1px solid #E2E2E2",
+        boxShadow: "0 1px 2px 0 rgba(10, 10, 10, 0.02)",
         transition: "all 0.3s ease",
       }}
     >

@@ -94,7 +94,7 @@ export const ChatAIPage: React.FC = () => {
 
   return (
     <MainLayout>
-      <div className="pt-5 flex flex-col h-[calc(100dvh-130px)] sm:h-[calc(100dvh-140px)] lg:h-[calc(100vh-100px)] min-h-[500px] text-slate-800 selection:bg-[#337DBC]/10 relative">
+      <div className="pt-5 flex flex-col h-[calc(100dvh-130px)] sm:h-[calc(100dvh-140px)] lg:h-[calc(100vh-100px)] min-h-[500px] text-[#0A0A0A] selection:bg-[#0066FF]/10 relative">
         {/* ===== HEADER BAR ===== */}
         <ChatHeader
           sessionsCount={sessions.length}

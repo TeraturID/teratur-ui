@@ -47,7 +47,7 @@ export const ReceiptVerifyCard: React.FC<ReceiptCardProps> = ({
             </p>
           </div>
         </div>
-        <span className="text-[9px] sm:text-[10px] font-bold bg-emerald-100 text-emerald-700 border border-emerald-200 px-1.5 py-0.5 rounded-full shrink-0">
+        <span className="text-[9px] sm:text-[10px] font-bold bg-[#ECFAE9] text-[#1D7F0E] border border-[#48C92B]/30 px-1.5 py-0.5 rounded-full shrink-0">
           {r.confidence}% akurasi
         </span>
       </div>
@@ -59,14 +59,14 @@ export const ReceiptVerifyCard: React.FC<ReceiptCardProps> = ({
             <img
               src={previewImg}
               alt="Struk"
-              className="w-full max-h-40 sm:max-h-48 md:max-h-52 rounded-xl border border-slate-200 shadow-xs object-contain bg-white"
+              className="w-full max-h-40 sm:max-h-48 md:max-h-52 rounded-xl border border-[#E2E2E2] shadow-xs object-contain bg-white"
             />
           ) : (
-            <div className="w-full h-32 md:h-40 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-300">
+            <div className="w-full h-32 md:h-40 rounded-xl bg-white border border-[#E2E2E2] flex items-center justify-center text-[#A3A3A3]">
               <Receipt className="w-8 h-8" />
             </div>
           )}
-          <p className="text-[10px] text-slate-500 text-center mt-1.5 font-medium truncate w-full">
+          <p className="text-[10px] text-[#525252] text-center mt-1.5 font-medium truncate w-full">
             No. {r.receiptNumber}
           </p>
         </div>

@@ -30,8 +30,8 @@ export const buildKpiStats = (
     subtext: kpi
       ? `${kpi.trxCount.toLocaleString("id-ID")} Transaksi Selesai`
       : "Memuat...",
-    icon: <DollarSign className="w-5 h-5 text-[#337DBC]" />,
-    iconBg: "bg-[#337DBC]/10",
+    icon: <DollarSign className="w-5 h-5 text-[#0066FF]" />,
+    iconBg: "bg-[#0066FF]/10",
     trend: kpi ? formatTrend(kpi.trends.omsetPct) : "—",
     isPositive: (kpi?.trends.omsetPct ?? 0) >= 0,
     category: "Gross Revenue",
@@ -56,8 +56,8 @@ export const buildKpiStats = (
     subtext: kpi
       ? `Margin Bersih ${kpi.nettMarginPct}% (Setelah Beban)`
       : "Memuat...",
-    icon: <TrendingUp className="w-5 h-5 text-[#84C163]" />,
-    iconBg: "bg-[#84C163]/10",
+    icon: <TrendingUp className="w-5 h-5 text-[#1D7F0E]" />,
+    iconBg: "bg-[#48C92B]/10",
     trend: kpi ? formatTrend(kpi.trends.profitPct) : "—",
     isPositive: (kpi?.trends.profitPct ?? 0) >= 0,
     category: "Omset - COGS - Ops",

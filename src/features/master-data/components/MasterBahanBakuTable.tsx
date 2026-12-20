@@ -18,9 +18,9 @@ export const MasterBahanBakuTable: React.FC<MasterBahanBakuTableProps> = ({
   onDelete,
 }) => {
   return (
-    <div className="overflow-x-auto bg-white rounded-xl border border-[#E9EDF3] shadow-sm">
-      <table className="w-full text-left text-sm text-[#334155]">
-        <thead className="bg-[#F8FAFC] border-b border-[#E9EDF3] text-xs font-semibold text-[#64748B] uppercase">
+    <div className="overflow-x-auto bg-white rounded-xl border border-[#E2E2E2] shadow-sm">
+      <table className="w-full text-left text-sm text-[#0A0A0A]">
+        <thead className="bg-[#F6F6F6] border-b border-[#E2E2E2] text-xs font-semibold text-[#525252] uppercase">
           <tr>
             <th className="px-5 py-3.5">SKU / Kode</th>
             <th className="px-5 py-3.5">Nama Bahan</th>
@@ -32,37 +32,37 @@ export const MasterBahanBakuTable: React.FC<MasterBahanBakuTableProps> = ({
             <th className="px-5 py-3.5 text-center">Aksi</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-[#E9EDF3]">
+        <tbody className="divide-y divide-[#E2E2E2]">
           {isLoading ? (
             <tr>
-              <td colSpan={8} className="px-5 py-8 text-center text-[#94A3B8]">
+              <td colSpan={8} className="px-5 py-8 text-center text-[#525252]">
                 Memuat data bahan baku dari server...
               </td>
             </tr>
           ) : filteredData.length > 0 ? (
             filteredData.map((item) => (
-              <tr key={item.id} className="hover:bg-[#F8FAFC]/80 transition">
-                <td className="px-5 py-4 font-mono font-medium text-[#337DBC]">
+              <tr key={item.id} className="hover:bg-[#F6F6F6]/80 transition">
+                <td className="px-5 py-4 font-mono font-medium text-[#0066FF]">
                   {item.sku}
                 </td>
-                <td className="px-5 py-4 font-semibold text-[#1E293B]">
+                <td className="px-5 py-4 font-semibold text-[#0A0A0A]">
                   {item.nama}
                 </td>
                 <td className="px-5 py-4">
-                  <span className="inline-flex items-center gap-1 bg-[#F1F5F9] text-[#475569] text-xs font-medium px-2.5 py-1 rounded-md">
-                    <Tag className="w-3 h-3 text-[#64748B]" /> {item.kategori}
+                  <span className="inline-flex items-center gap-1 bg-[#F6F6F6] text-[#525252] text-xs font-medium px-2.5 py-1 rounded-md">
+                    <Tag className="w-3 h-3 text-[#525252]" /> {item.kategori}
                   </span>
                 </td>
-                <td className="px-5 py-4 font-medium text-[#64748B]">
+                <td className="px-5 py-4 font-medium text-[#525252]">
                   {item.satuan}
                 </td>
-                <td className="px-5 py-4 font-semibold text-[#2E7D32]">
+                <td className="px-5 py-4 font-semibold text-[#1D7F0E]">
                   {rupiah(item.hargaBeli)}
                 </td>
-                <td className="px-5 py-4 text-[#64748B]">{item.pemasok}</td>
+                <td className="px-5 py-4 text-[#525252]">{item.pemasok}</td>
                 <td className="px-5 py-4 text-center">
                   {item.status === "Aktif" && (
-                    <span className="bg-[#E8F5E9] text-[#2E7D32] text-xs font-bold px-2.5 py-1 rounded-full">
+                    <span className="bg-[#ECFAE9] text-[#1D7F0E] text-xs font-bold px-2.5 py-1 rounded-full">
                       Aktif
                     </span>
                   )}
@@ -81,7 +81,7 @@ export const MasterBahanBakuTable: React.FC<MasterBahanBakuTableProps> = ({
                   <div className="flex items-center justify-center gap-2">
                     <button
                       onClick={() => onEdit(item)}
-                      className="p-1.5 hover:bg-[#F1F5F9] text-[#337DBC] rounded-lg transition cursor-pointer"
+                      className="p-1.5 hover:bg-[#F6F6F6] text-[#0066FF] rounded-lg transition cursor-pointer"
                       title="Edit Bahan Baku"
                     >
                       <Edit className="w-4 h-4" />
@@ -101,7 +101,7 @@ export const MasterBahanBakuTable: React.FC<MasterBahanBakuTableProps> = ({
             <tr>
               <td
                 colSpan={8}
-                className="px-5 py-8 text-center text-[#94A3B8]"
+                className="px-5 py-8 text-center text-[#525252]"
               >
                 Tidak ada data bahan baku yang ditemukan.
               </td>

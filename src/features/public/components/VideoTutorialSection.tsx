@@ -32,7 +32,7 @@ export const VideoTutorialSection: React.FC<VideoTutorialSectionProps> = ({
       >
         {showSectionHeader && (
           <div className="mx-auto mb-9 max-w-3xl text-center" data-reveal="fade-up">
-            <span className="public-eyebrow text-[#006aff]">
+            <span className="public-eyebrow text-[#0066FF]">
               Video Tutorial
             </span>
             <h2 className="public-h2 mt-4">
@@ -47,14 +47,14 @@ export const VideoTutorialSection: React.FC<VideoTutorialSectionProps> = ({
         <VideoTutorialPlayer />
 
         {!standalone && (
-          <div className="mt-5 flex flex-col items-center justify-between gap-3 pt-1 text-[0.76rem] font-medium text-[#737373] sm:flex-row">
+          <div className="mt-5 flex flex-col items-center justify-between gap-3 pt-1 text-[0.76rem] font-medium text-[#525252] sm:flex-row">
             <p className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-[#84c163]" />
+              <span className="h-2 w-2 rounded-full bg-[#48C92B]" />
               Tutorial diperbarui untuk Teratur versi 2.4 F&amp;B Edition
             </p>
             <Link
               to={ROUTES.TUTORIAL}
-              className="site-link text-[#006aff] hover:text-[#0055cc]"
+              className="site-link text-[#0066FF] hover:text-[#0052CC]"
             >
               <span>Buka Halaman Panduan Lengkap</span>
               <ExternalLink className="h-3.5 w-3.5" />

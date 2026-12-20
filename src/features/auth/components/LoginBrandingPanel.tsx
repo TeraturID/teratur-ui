@@ -13,7 +13,7 @@ const HIGHLIGHTS = [
 ];
 
 export const LoginBrandingPanel: React.FC = () => (
-  <aside className="flex min-h-dvh flex-col justify-center border-l border-black/10 bg-white px-10 py-10 xl:px-16 xl:py-12">
+  <aside className="flex min-h-dvh flex-col justify-center border-l border-[#0A0A0A]/10 bg-white px-10 py-10 xl:px-16 xl:py-12">
     <div className="mx-auto w-full max-w-[596px]">
       <div className="relative h-[min(58vh,596px)] w-full overflow-hidden bg-[#0a0a0a]">
         <img
@@ -27,7 +27,7 @@ export const LoginBrandingPanel: React.FC = () => (
           decoding="async"
           className="absolute inset-0 h-full w-full object-cover opacity-25 grayscale"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-black via-black/85 to-black/55" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0A0A0A] via-[#0A0A0A]/85 to-[#0A0A0A]/55" />
         <div className="relative flex h-full items-center px-8 xl:px-10">
           <ul className="space-y-1 font-display text-[1.55rem] leading-[1.25] tracking-[-0.03em]">
             {HIGHLIGHTS.map((line, index) => (
@@ -43,14 +43,14 @@ export const LoginBrandingPanel: React.FC = () => (
       </div>
 
       <div className="mt-8">
-        <h2 className="font-display text-[1.9rem] font-normal leading-[1.1] tracking-[-0.035em] text-[#030303]">
+        <h2 className="font-display text-[1.9rem] font-normal leading-[1.1] tracking-[-0.035em] text-[#0A0A0A]">
           Lihat yang bisa dilakukan dengan Teratur.Id
         </h2>
-        <p className="mt-3 max-w-lg text-[15px] leading-[1.55] text-[#5f5f5f]">
+        <p className="mt-3 max-w-lg text-[15px] leading-[1.55] text-[#525252]">
           Kasir, stok bahan, HPP, dan laporan keuangan dalam satu sistem yang
           dirancang untuk bisnis kuliner dan ritel Indonesia.
         </p>
-        <p className="mt-5 text-[12px] leading-[1.5] text-[#767676]">
+        <p className="mt-5 text-[12px] leading-[1.5] text-[#525252]">
           Data bisnis Anda dienkripsi dan tersimpan aman.
         </p>
       </div>

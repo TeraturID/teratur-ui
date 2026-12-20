@@ -7,7 +7,7 @@ import { FinancialReportSection } from "@/features/public/components/FinancialRe
 import { AudienceShowcase } from "@/features/public/components/AudienceShowcase";
 import { FeaturesShowcase } from "@/features/public/components/FeaturesSlider";
 import { WorkflowSection } from "@/features/public/components/WorkflowSection";
-import { PosSimulation } from "@/features/public/components/PosSimulation";
+// import { PosSimulation } from "@/features/public/components/PosSimulation";
 import { PricingSection } from "@/features/public/components/PricingSection";
 import { FAQ } from "@/features/public/components/FAQ";
 import { PreFooter } from "@/features/public/components/PreFooter";
@@ -23,14 +23,14 @@ export const LandingPage: React.FC = () => {
         path="/"
       />
       <LandingHero />
-      <div className="overflow-hidden border-y border-white/10 bg-[#030303] py-4 text-white">
+      <div className="overflow-hidden border-y border-white/10 bg-[#0A0A0A] py-4 text-white">
         <SiteMarquee />
       </div>
       <FinancialReportSection />
       <AudienceShowcase />
       <FeaturesShowcase />
       <WorkflowSection />
-      <PosSimulation />
+      {/* <PosSimulation /> */}
       <PricingSection />
       <FAQ />
       <PreFooter />

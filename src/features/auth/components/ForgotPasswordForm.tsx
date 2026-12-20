@@ -21,10 +21,10 @@ export const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
   onSubmit,
 }) => (
   <div>
-    <h1 className="font-display text-[2.05rem] font-semibold leading-[1.05] tracking-[-0.045em] text-[#030303]">
+    <h1 className="font-display text-[2.05rem] font-semibold leading-[1.05] tracking-[-0.045em] text-[#0A0A0A]">
       Lupa password?
     </h1>
-    <p className="mt-3 text-[14px] leading-[1.5] text-[#5f5f5f]">
+    <p className="mt-3 text-[14px] leading-[1.5] text-[#525252]">
       Masukkan alamat email yang terdaftar. Kami akan mengirimkan tautan untuk
       membuat password baru.
     </p>
@@ -50,7 +50,7 @@ export const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
       </AuthButton>
     </form>
 
-    <p className="mt-5 text-[13px] leading-[1.5] text-[#5f5f5f]">
+    <p className="mt-5 text-[13px] leading-[1.5] text-[#525252]">
       Ingat password Anda?{" "}
       <Link to={ROUTES.AUTH.LOGIN} className={AUTH_TEXT_LINK_CLASS}>
         Masuk

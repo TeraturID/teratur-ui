@@ -10,7 +10,7 @@ export const NotificationPanelEmpty: React.FC = () => (
                 height: "100%",
                 gap: 12,
                 padding: 40,
-                color: "#94A3B8",
+                color: "#525252",
               }}
             >
               <svg
@@ -18,7 +18,7 @@ export const NotificationPanelEmpty: React.FC = () => (
                 height="52"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="#CBD5E1"
+                stroke="#E2E2E2"
                 strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -27,7 +27,7 @@ export const NotificationPanelEmpty: React.FC = () => (
                 <path d="M13.73 21a2 2 0 0 1-3.46 0" />
               </svg>
               <div style={{ textAlign: "center" }}>
-                <div style={{ fontWeight: 600, color: "#475569", marginBottom: 4 }}>
+                <div style={{ fontWeight: 600, color: "#525252", marginBottom: 4 }}>
                   Tidak ada notifikasi
                 </div>
                 <div style={{ fontSize: 13 }}>Semua notifikasi sudah bersih</div>

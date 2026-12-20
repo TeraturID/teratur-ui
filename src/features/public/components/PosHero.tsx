@@ -9,18 +9,18 @@ const POS_HERO_IMAGE =
 
 export const PosHero: React.FC = () => {
   return (
-    <section className="relative overflow-hidden bg-[#030303] text-white">
+    <section className="relative overflow-hidden bg-[#0A0A0A] text-white">
       <div className="site-dot-grid pointer-events-none absolute inset-0 opacity-15" />
-      <div className="pointer-events-none absolute -right-24 top-0 h-[30rem] w-[30rem] rounded-full bg-[#006aff]/25 blur-[130px]" />
+      <div className="pointer-events-none absolute -right-24 top-0 h-[30rem] w-[30rem] rounded-full bg-[#0066FF]/25 blur-[130px]" />
 
       <div className="public-container relative grid gap-10 pb-16 pt-[8.5rem] sm:pb-20 sm:pt-[9.5rem] lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-24">
         <div className="lg:col-span-7">
-          <span className="motion-hero motion-hero-1 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 public-eyebrow text-[#84c163]">
+          <span className="motion-hero motion-hero-1 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 public-eyebrow text-[#48C92B]">
             Point of Sale — Kasir Pintar
           </span>
           <h1 className="motion-hero motion-hero-2 public-h1-page mt-5 max-w-3xl text-white">
             Kasir Secepat Kilat,{" "}
-            <span className="block text-[#84c163]">Tanpa Error Manual</span>
+            <span className="block text-[#48C92B]">Tanpa Error Manual</span>
           </h1>
           <p className="motion-hero motion-hero-3 mt-5 max-w-xl text-[0.94rem] leading-relaxed text-white/65 sm:text-[1rem]">
             Sistem POS TERATUR dirancang untuk kecepatan dan akurasi. Dari
@@ -47,7 +47,7 @@ export const PosHero: React.FC = () => {
         </div>
 
         <div className="motion-hero-visual relative lg:col-span-5">
-          <div className="site-image-frame border border-white/10 shadow-[0_30px_70px_rgba(0,0,0,0.4)]">
+          <div className="site-image-frame border border-white/10 shadow-[0_30px_70px_rgba(10, 10, 10,0.4)]">
             <img
               src={POS_HERO_IMAGE}
               srcSet={buildUnsplashSrcSet(POS_HERO_IMAGE, [480, 720, 1000])}
@@ -60,15 +60,15 @@ export const PosHero: React.FC = () => {
               className="aspect-[4/5] w-full object-cover"
             />
           </div>
-          <div className="absolute -bottom-5 left-4 flex items-center gap-3 rounded-2xl border border-black/5 bg-white p-4 text-[#030303] shadow-[0_20px_50px_rgba(0,0,0,0.25)] sm:left-6">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#eef7e8] text-[#5f9c42]">
+          <div className="absolute -bottom-5 left-4 flex items-center gap-3 rounded-2xl border border-[#0A0A0A]/5 bg-white p-4 text-[#0A0A0A] shadow-[0_20px_50px_rgba(10, 10, 10,0.25)] sm:left-6">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#ECFAE9] text-[#1D7F0E]">
               <CheckCircle2 className="h-5 w-5" />
             </span>
             <span>
               <span className="block text-[0.78rem] font-semibold leading-tight">
                 Transaksi Berhasil
               </span>
-              <span className="mt-0.5 block text-[0.68rem] text-[#737373]">
+              <span className="mt-0.5 block text-[0.68rem] text-[#525252]">
                 Stok otomatis terpotong
               </span>
             </span>

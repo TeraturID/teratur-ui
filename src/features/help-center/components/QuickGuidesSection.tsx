@@ -4,10 +4,10 @@ import { GUIDES } from "@/features/help-center/data/quickGuides";
 
 export const QuickGuidesSection: React.FC = () => {
   return (
-    <div className="bg-white p-6 rounded-2xl border border-[#E9EDF3] shadow-sm space-y-4">
+    <div className="bg-white p-6 rounded-2xl border border-[#E2E2E2] shadow-sm space-y-4">
       <div className="flex items-center gap-2">
-        <BookOpen className="w-5 h-5 text-[#337DBC]" />
-        <h2 className="text-base font-extrabold text-[#1E293B]">
+        <BookOpen className="w-5 h-5 text-[#0066FF]" />
+        <h2 className="text-base font-extrabold text-[#0A0A0A]">
           Panduan Memulai Cepat
         </h2>
       </div>
@@ -16,20 +16,20 @@ export const QuickGuidesSection: React.FC = () => {
         {GUIDES.map((g) => (
           <div
             key={g.id}
-            className="p-4 rounded-xl border border-[#E9EDF3] bg-[#F8FAFC] hover:bg-white hover:shadow-sm hover:border-[#337DBC]/30 hover:-translate-y-0.5 transition-[translate,background-color,border-color,box-shadow] duration-200 ease-out space-y-2 cursor-pointer group"
+            className="p-4 rounded-xl border border-[#E2E2E2] bg-[#F6F6F6] hover:bg-white hover:shadow-sm hover:border-[#0066FF]/30 hover:-translate-y-0.5 transition-[translate,background-color,border-color,box-shadow] duration-200 ease-out space-y-2 cursor-pointer group"
           >
             <div className="flex items-center justify-between">
               <div className={`p-2 rounded-xl text-xs font-bold ${g.iconColor}`}>
                 <FileText className="w-4 h-4" />
               </div>
-              <span className="text-[10px] text-[#94A3B8] font-medium">
+              <span className="text-[10px] text-[#525252] font-medium">
                 {g.duration}
               </span>
             </div>
-            <h4 className="text-xs font-extrabold text-[#1E293B] group-hover:text-[#337DBC] transition-colors duration-200">
+            <h4 className="text-xs font-extrabold text-[#0A0A0A] group-hover:text-[#0066FF] transition-colors duration-200">
               {g.title}
             </h4>
-            <p className="text-[11px] text-[#64748B] leading-relaxed">
+            <p className="text-[11px] text-[#525252] leading-relaxed">
               {g.description}
             </p>
           </div>

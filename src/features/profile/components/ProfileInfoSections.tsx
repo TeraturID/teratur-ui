@@ -21,7 +21,7 @@ interface EditButtonProps {
 const EditButton: React.FC<EditButtonProps> = ({ onClick }) => (
   <button
     onClick={onClick}
-    className="flex items-center gap-1.5 text-xs font-bold text-[#337DBC] hover:bg-[#EFF6FF] px-3 py-1.5 rounded-lg transition"
+    className="flex items-center gap-1.5 text-xs font-bold text-[#0066FF] hover:bg-[#EBF3FF] px-3 py-1.5 rounded-lg transition"
   >
     <Edit3 className="w-3.5 h-3.5" /> Edit
   </button>

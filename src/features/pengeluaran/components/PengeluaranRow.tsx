@@ -26,23 +26,23 @@ export const PengeluaranRow: React.FC<PengeluaranRowProps> = ({
   onDelete,
 }) => {
   const katColor = KATEGORI_COLORS[item.kategori] || {
-    bg: "bg-gray-100",
-    text: "text-gray-700",
+    bg: "bg-[#F6F6F6]",
+    text: "text-[#262626]",
   };
   const isAi = item.inputMethod === "AI_RECEIPT";
 
   return (
-    <tr className="hover:bg-[#F8FAFC] transition">
-      <td className="px-4 py-3.5 text-xs text-[#64748B] whitespace-nowrap">
+    <tr className="hover:bg-[#F6F6F6] transition">
+      <td className="px-4 py-3.5 text-xs text-[#525252] whitespace-nowrap">
         {item.tanggal}
       </td>
-      <td className="px-4 py-3.5 font-bold text-[#1E293B]">
+      <td className="px-4 py-3.5 font-bold text-[#0A0A0A]">
         <div className="flex items-center gap-1.5">
           <span>{item.namaBarang}</span>
           {isAi && (
             <span
               title={`Hasil Scan AI Vision (Akurasi ${item.receiptConfidence || 95}%)`}
-              className="inline-flex items-center gap-1 bg-[#EEF2FF] text-[#4F46E5] text-[10px] font-bold px-1.5 py-0.5 rounded border border-[#C7D2FE] cursor-help shrink-0"
+              className="inline-flex items-center gap-1 bg-[#EBF3FF] text-[#0066FF] text-[10px] font-bold px-1.5 py-0.5 rounded border border-[#EBF3FF] cursor-help shrink-0"
             >
               <Sparkles className="w-2.5 h-2.5" />
               AI Struk
@@ -50,7 +50,7 @@ export const PengeluaranRow: React.FC<PengeluaranRowProps> = ({
           )}
         </div>
         {item.catatan && (
-          <p className="text-[10px] text-[#94A3B8] font-normal truncate max-w-xs">
+          <p className="text-[10px] text-[#525252] font-normal truncate max-w-xs">
             {item.catatan}
           </p>
         )}
@@ -64,36 +64,36 @@ export const PengeluaranRow: React.FC<PengeluaranRowProps> = ({
       </td>
       <td className="px-4 py-3.5 text-center whitespace-nowrap">
         {isAi ? (
-          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#4F46E5] bg-[#EEF2FF] px-2 py-0.5 rounded-md">
-            <Sparkles className="w-3 h-3 text-[#4F46E5]" /> AI OCR
+          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0066FF] bg-[#EBF3FF] px-2 py-0.5 rounded-md">
+            <Sparkles className="w-3 h-3 text-[#0066FF]" /> AI OCR
           </span>
         ) : (
-          <span className="text-[11px] font-semibold text-[#64748B] bg-[#F1F5F9] px-2 py-0.5 rounded-md">
+          <span className="text-[11px] font-semibold text-[#525252] bg-[#F6F6F6] px-2 py-0.5 rounded-md">
             Manual
           </span>
         )}
       </td>
-      <td className="px-4 py-3.5 text-right font-medium text-[#1E293B] whitespace-nowrap">
+      <td className="px-4 py-3.5 text-right font-medium text-[#0A0A0A] whitespace-nowrap">
         {item.jumlah}{" "}
-        <span className="text-xs text-[#94A3B8]">{item.satuan}</span>
+        <span className="text-xs text-[#525252]">{item.satuan}</span>
       </td>
-      <td className="px-4 py-3.5 text-right text-xs text-[#64748B] whitespace-nowrap">
+      <td className="px-4 py-3.5 text-right text-xs text-[#525252] whitespace-nowrap">
         {rupiah(item.hargaSatuan)}
       </td>
-      <td className="px-4 py-3.5 text-right font-black text-[#1E293B] whitespace-nowrap">
+      <td className="px-4 py-3.5 text-right font-black text-[#0A0A0A] whitespace-nowrap">
         {rupiah(item.totalHarga)}
       </td>
-      <td className="px-4 py-3.5 text-xs text-[#64748B] max-w-[130px] truncate">
+      <td className="px-4 py-3.5 text-xs text-[#525252] max-w-[130px] truncate">
         {item.pemasok}
       </td>
       <td className="px-4 py-3.5 text-center whitespace-nowrap">
-        <span className="text-[10px] font-semibold text-[#475569] bg-[#F1F5F9] px-2 py-1 rounded-md">
+        <span className="text-[10px] font-semibold text-[#525252] bg-[#F6F6F6] px-2 py-1 rounded-md">
           {item.metodeBayar}
         </span>
       </td>
       <td className="px-4 py-3.5 text-center whitespace-nowrap">
         {item.statusBayar === "Lunas" && (
-          <span className="inline-flex items-center gap-1 bg-[#E8F5E9] text-[#2E7D32] text-[10px] font-bold px-2 py-1 rounded-full">
+          <span className="inline-flex items-center gap-1 bg-[#ECFAE9] text-[#1D7F0E] text-[10px] font-bold px-2 py-1 rounded-full">
             <BadgeCheck className="w-3 h-3" /> Lunas
           </span>
         )}
@@ -103,7 +103,7 @@ export const PengeluaranRow: React.FC<PengeluaranRowProps> = ({
           </span>
         )}
         {item.statusBayar === "Kredit" && (
-          <span className="inline-flex items-center gap-1 bg-[#EDE9FE] text-[#6D28D9] text-[10px] font-bold px-2 py-1 rounded-full">
+          <span className="inline-flex items-center gap-1 bg-[#EBF3FF] text-[#0052CC] text-[10px] font-bold px-2 py-1 rounded-full">
             <Receipt className="w-3 h-3" /> Kredit
           </span>
         )}
@@ -113,14 +113,14 @@ export const PengeluaranRow: React.FC<PengeluaranRowProps> = ({
           {isAi && item.receiptImageUrl && (
             <button
               onClick={() => onPreview(item)}
-              className="p-1.5 hover:bg-[#EEF2FF] text-[#4F46E5] rounded-lg transition"
+              className="p-1.5 hover:bg-[#EBF3FF] text-[#0066FF] rounded-lg transition"
               title="Lihat Bukti Foto Struk"
             >
               <Eye className="w-4 h-4" />
             </button>
           )}
           <button
-            className="p-1.5 hover:bg-[#F1F5F9] text-[#337DBC] rounded-lg transition"
+            className="p-1.5 hover:bg-[#F6F6F6] text-[#0066FF] rounded-lg transition"
             title="Edit"
           >
             <Edit className="w-4 h-4" />

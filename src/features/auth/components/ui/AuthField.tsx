@@ -55,7 +55,7 @@ export const AuthTextField: React.FC<AuthTextFieldProps> = ({
         htmlFor={id}
         className={
           floatingLabel
-            ? "pointer-events-none absolute left-4 top-[10px] z-10 text-[11px] font-medium leading-none tracking-[0.01em] text-[#767676]"
+            ? "pointer-events-none absolute left-4 top-[10px] z-10 text-[11px] font-medium leading-none tracking-[0.01em] text-[#525252]"
             : "sr-only"
         }
       >
@@ -99,7 +99,7 @@ export const AuthTextField: React.FC<AuthTextFieldProps> = ({
         <p
           id={`${id}-helper`}
           className={`mt-2 text-[12px] leading-[1.45] ${
-            helperTone === "success" ? "text-[#4f7f35]" : "text-[#767676]"
+            helperTone === "success" ? "text-[#1D7F0E]" : "text-[#525252]"
           }`}
         >
           {helper}
@@ -136,7 +136,7 @@ export const AuthSelectField: React.FC<AuthSelectFieldProps> = ({
       <div className="relative">
         <label
           htmlFor={id}
-          className="pointer-events-none absolute left-4 top-[10px] z-10 text-[11px] font-medium leading-none tracking-[0.01em] text-[#767676]"
+          className="pointer-events-none absolute left-4 top-[10px] z-10 text-[11px] font-medium leading-none tracking-[0.01em] text-[#525252]"
         >
           {label}
         </label>
@@ -153,7 +153,7 @@ export const AuthSelectField: React.FC<AuthSelectFieldProps> = ({
         </select>
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute right-4 top-1/2 h-[7px] w-[7px] -translate-y-1/2 rotate-45 border-b-[1.5px] border-r-[1.5px] border-[#030303]"
+          className="pointer-events-none absolute right-4 top-1/2 h-[7px] w-[7px] -translate-y-1/2 rotate-45 border-b-[1.5px] border-r-[1.5px] border-[#0A0A0A]"
         />
       </div>
       {error ? (
@@ -166,7 +166,7 @@ export const AuthSelectField: React.FC<AuthSelectFieldProps> = ({
       ) : helper ? (
         <p
           id={`${id}-helper`}
-          className="mt-2 text-[12px] leading-[1.45] text-[#767676]"
+          className="mt-2 text-[12px] leading-[1.45] text-[#525252]"
         >
           {helper}
         </p>

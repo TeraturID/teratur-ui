@@ -3,7 +3,7 @@ import { Carousel } from "antd";
 import { PROMO_BANNERS } from "../data/promoBanners";
 
 export const PromoSingleBannerCarousel: React.FC = () => (
-        <div className="mx-auto w-full max-w-4xl overflow-hidden rounded-2xl shadow-sm border border-slate-200/80 bg-white">
+        <div className="mx-auto w-full max-w-4xl overflow-hidden rounded-2xl shadow-sm border border-[#E2E2E2]/80 bg-white">
           <Carousel
             autoplay
             effect="fade"
@@ -12,7 +12,7 @@ export const PromoSingleBannerCarousel: React.FC = () => (
           >
             {PROMO_BANNERS.map((banner) => (
               <div key={banner.id} className="relative outline-none">
-                <div className="w-full aspect-[4/1] relative overflow-hidden rounded-2xl bg-slate-50 flex items-center justify-center">
+                <div className="w-full aspect-[4/1] relative overflow-hidden rounded-2xl bg-[#F6F6F6] flex items-center justify-center">
                   <img
                     src={banner.image}
                     alt={banner.alt}

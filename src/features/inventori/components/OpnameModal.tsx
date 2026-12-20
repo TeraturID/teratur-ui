@@ -20,7 +20,7 @@ export const OpnameModal: React.FC<OpnameModalProps> = ({
     <Modal
       title={
         <div className="flex items-center gap-2">
-          <ClipboardCheck className="w-4 h-4 text-[#84C163]" /> Input Result
+          <ClipboardCheck className="w-4 h-4 text-[#1D7F0E]" /> Input Result
           Stock Opname
         </div>
       }
@@ -85,7 +85,8 @@ export const OpnameModal: React.FC<OpnameModalProps> = ({
           <Button
             type="primary"
             htmlType="submit"
-            style={{ backgroundColor: "#84C163", borderColor: "#84C163" }}
+            style={{ backgroundColor: "#48C92B", borderColor: "#48C92B" }}
+            className="!text-[#0A0A0A] hover:!bg-[#1D7F0E] hover:!border-[#1D7F0E] hover:!text-white"
           >
             Simpan Opname
           </Button>

@@ -28,35 +28,35 @@ export const ProdukMenuInfoCard: React.FC<ProdukMenuInfoCardProps> = ({
   onGenerateSku,
 }) => {
   return (
-    <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm shadow-slate-200/50 p-6">
+    <div className="bg-white border border-[#E2E2E2]/80 rounded-2xl shadow-sm shadow-[#E2E2E2]/50 p-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div className="space-y-4">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#525252] mb-1.5">
               Nama Menu
             </label>
             <input
               type="text"
               value={nama}
               onChange={(e) => onNamaChange(e.target.value)}
-              className="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm text-slate-800 bg-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#84C163]/30 focus:border-[#84C163] transition"
+              className="w-full px-4 py-2.5 border border-[#E2E2E2] rounded-xl text-sm text-[#0A0A0A] bg-white placeholder:text-[#525252] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition"
             />
           </div>
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#525252] mb-1.5">
               Kategori
             </label>
             <input
               type="text"
               value={kategori}
               onChange={(e) => onKategoriChange(e.target.value)}
-              className="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm text-slate-800 bg-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#84C163]/30 focus:border-[#84C163] transition"
+              className="w-full px-4 py-2.5 border border-[#E2E2E2] rounded-xl text-sm text-[#0A0A0A] bg-white placeholder:text-[#525252] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition"
             />
           </div>
         </div>
         <div className="space-y-4">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#525252] mb-1.5">
               SKU Produk
             </label>
             <input
@@ -64,13 +64,13 @@ export const ProdukMenuInfoCard: React.FC<ProdukMenuInfoCardProps> = ({
               value={sku}
               onChange={(e) => onSkuChange(e.target.value)}
               placeholder="Contoh: P-EKSP01"
-              className="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm text-slate-800 bg-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#84C163]/30 focus:border-[#84C163] transition"
+              className="w-full px-4 py-2.5 border border-[#E2E2E2] rounded-xl text-sm text-[#0A0A0A] bg-white placeholder:text-[#525252] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition"
             />
           </div>
           <button
             type="button"
             onClick={onGenerateSku}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 border border-dashed border-[#84C163] bg-[#F0F9EC] text-[#337DBC] rounded-xl font-bold text-xs hover:bg-[#E2F2DB] transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 border border-dashed border-[#48C92B] bg-[#ECFAE9] text-[#0066FF] rounded-xl font-bold text-xs hover:bg-[#ECFAE9] transition cursor-pointer"
           >
             <svg
               width="13"
@@ -84,31 +84,31 @@ export const ProdukMenuInfoCard: React.FC<ProdukMenuInfoCardProps> = ({
             </svg>
             Buat SKU Otomatis
           </button>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-[#525252] mt-1">
             Kode singkat dibuat dari inisial nama menu.
           </p>
         </div>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-5">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+          <label className="block text-xs font-bold uppercase tracking-wider text-[#525252] mb-1.5">
             Harga Menu
           </label>
           <input
             type="number"
             value={harga}
             onChange={(e) => onHargaChange(Number(e.target.value))}
-            className="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm text-slate-800 bg-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#84C163]/30 focus:border-[#84C163] transition"
+            className="w-full px-4 py-2.5 border border-[#E2E2E2] rounded-xl text-sm text-[#0A0A0A] bg-white placeholder:text-[#525252] focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition"
           />
         </div>
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+          <label className="block text-xs font-bold uppercase tracking-wider text-[#525252] mb-1.5">
             Jenis Menu
           </label>
           <select
             value={jenis}
             onChange={(e) => onJenisChange(e.target.value)}
-            className="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-[#84C163]/30 focus:border-[#84C163] transition appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2210%22 height=%226%22><path d=%22M0 0l5 6 5-6z%22 fill=%22%238A93A6%22/></svg>')] bg-no-repeat bg-[right_12px_center] pr-8"
+            className="w-full px-4 py-2.5 border border-[#E2E2E2] rounded-xl text-sm text-[#525252] bg-white focus:outline-none focus:ring-2 focus:ring-[#0066FF]/30 focus:border-[#0066FF] transition appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2210%22 height=%226%22><path d=%22M0 0l5 6 5-6z%22 fill=%22%238A93A6%22/></svg>')] bg-no-repeat bg-[right_12px_center] pr-8"
           >
             <option>Diracik saat order</option>
             <option>Stok jadi (ready stock)</option>

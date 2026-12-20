@@ -37,18 +37,18 @@ export const AiVerifyForm: React.FC<AiVerifyFormProps> = ({
       >
         <AiVerifyFormFields calcTotal={calcTotal} />
 
-        <div className="bg-[#F8FAFC] border border-[#E2E8F0] p-3 rounded-xl mb-4">
+        <div className="bg-[#F6F6F6] border border-[#E2E2E2] p-3 rounded-xl mb-4">
           <Checkbox
             checked={isVerified}
             onChange={(e) => onVerifiedChange(e.target.checked)}
-            className="text-xs font-bold text-[#1E293B]"
+            className="text-xs font-bold text-[#0A0A0A]"
           >
             Saya (Kasir / Pemilik Toko) telah memverifikasi bahwa angka di layar
             sesuai dengan nota belanja fisik.
           </Checkbox>
         </div>
 
-        <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-200">
+        <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#E2E2E2]">
           <Button onClick={onResetSelect}>Pilih Ulang Struk</Button>
           <Button
             type="primary"
@@ -56,8 +56,8 @@ export const AiVerifyForm: React.FC<AiVerifyFormProps> = ({
             disabled={!isVerified}
             className="flex items-center gap-1.5"
             style={{
-              backgroundColor: isVerified ? "#16A34A" : "#94A3B8",
-              borderColor: isVerified ? "#16A34A" : "#94A3B8",
+              backgroundColor: isVerified ? "#1D7F0E" : "#525252",
+              borderColor: isVerified ? "#1D7F0E" : "#525252",
             }}
           >
             <ShieldCheck className="w-4 h-4" />

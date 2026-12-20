@@ -68,7 +68,6 @@ export const PricingSection: React.FC = () => {
           data-reveal="fade-up"
         >
           <div className="lg:col-span-7">
-            <span className="public-eyebrow text-[#006aff]">Pilih Paket</span>
             <h2 className="public-h2 mt-4 max-w-3xl">
               Pilihan Paket Terbaik untuk Skala Bisnis Anda
             </h2>
@@ -82,9 +81,13 @@ export const PricingSection: React.FC = () => {
         <div className="grid items-stretch gap-4 md:grid-cols-3 lg:gap-5">
           {PLANS.map((plan, index) => {
             const isContact = plan.price === "Hubungi Kami";
-            const mutedText = plan.popular ? "text-white/60" : "text-[#5f5f5f]";
-            const featureText = plan.popular ? "text-white/80" : "text-[#333333]";
-            const divider = plan.popular ? "border-white/12" : "border-black/10";
+            const mutedText = plan.popular ? "text-white/60" : "text-[#525252]";
+            const featureText = plan.popular
+              ? "text-white/80"
+              : "text-[#262626]";
+            const divider = plan.popular
+              ? "border-white/12"
+              : "border-[#0A0A0A]/10";
             return (
               <div
                 key={plan.name}
@@ -92,24 +95,26 @@ export const PricingSection: React.FC = () => {
                 data-reveal-delay={String(index * 90)}
                 className={`relative flex flex-col rounded-[1.75rem] p-6 transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1.5 sm:p-8 ${
                   plan.popular
-                    ? "bg-[#030303] text-white shadow-[0_30px_65px_rgba(0,0,0,0.2)]"
-                    : "border border-black/10 bg-[#f7f6f5] text-[#030303]"
+                    ? "bg-[#0A0A0A] text-white shadow-[0_30px_65px_rgba(10, 10, 10,0.2)]"
+                    : "border border-[#0A0A0A]/10 bg-[#F6F6F6] text-[#0A0A0A]"
                 }`}
               >
                 {plan.popular && (
-                  <span className="absolute right-5 top-6 rounded-full bg-[#006aff] px-3 py-1 text-[0.62rem] font-bold uppercase tracking-[0.12em] text-white">
+                  <span className="absolute right-5 top-6 rounded-full bg-[#0066FF] px-3 py-1 text-[0.62rem] font-bold uppercase tracking-[0.12em] text-white">
                     Paling Populer
                   </span>
                 )}
 
                 <h3
                   className={`pr-24 text-[0.96rem] font-semibold leading-snug tracking-[-0.015em] ${
-                    plan.popular ? "text-white" : "text-[#030303]"
+                    plan.popular ? "text-white" : "text-[#0A0A0A]"
                   }`}
                 >
                   {plan.name}
                 </h3>
-                <p className={`mt-3 min-h-[44px] text-[0.83rem] leading-relaxed ${mutedText}`}>
+                <p
+                  className={`mt-3 min-h-[44px] text-[0.83rem] leading-relaxed ${mutedText}`}
+                >
                   {plan.desc}
                 </p>
 
@@ -126,7 +131,9 @@ export const PricingSection: React.FC = () => {
                   </div>
                 </div>
 
-                <ul className={`mt-7 flex-1 space-y-3.5 border-t pt-7 ${divider}`}>
+                <ul
+                  className={`mt-7 flex-1 space-y-3.5 border-t pt-7 ${divider}`}
+                >
                   {plan.features.map((feature) => (
                     <li
                       key={feature}
@@ -135,8 +142,8 @@ export const PricingSection: React.FC = () => {
                       <span
                         className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${
                           plan.popular
-                            ? "bg-[#84c163] text-[#030303]"
-                            : "bg-[#006aff]/[0.08] text-[#006aff]"
+                            ? "bg-[#48C92B] text-[#0A0A0A]"
+                            : "bg-[#0066FF]/[0.08] text-[#0066FF]"
                         }`}
                       >
                         <Check className="h-2.5 w-2.5" strokeWidth={3} />

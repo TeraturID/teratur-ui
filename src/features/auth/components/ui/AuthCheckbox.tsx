@@ -17,7 +17,7 @@ export const AuthCheckbox: React.FC<AuthCheckboxProps> = ({
 }) => (
   <label
     htmlFor={id}
-    className={`flex cursor-pointer items-start gap-3 text-[12px] leading-[1.55] text-[#5f5f5f] ${className}`}
+    className={`flex cursor-pointer items-start gap-3 text-[12px] leading-[1.55] text-[#525252] ${className}`}
   >
     <span className="relative mt-[2px] flex h-[18px] w-[18px] shrink-0">
       <input
@@ -27,7 +27,7 @@ export const AuthCheckbox: React.FC<AuthCheckboxProps> = ({
         onChange={(event) => onChange(event.target.checked)}
         className="peer absolute inset-0 z-10 m-0 h-full w-full cursor-pointer opacity-0"
       />
-      <span className="flex h-full w-full items-center justify-center rounded-[3px] border border-[#999] bg-white transition-colors duration-150 peer-checked:border-[#030303] peer-checked:bg-[#030303] peer-checked:[&_svg]:opacity-100 peer-focus-visible:ring-2 peer-focus-visible:ring-[#030303]/20 peer-focus-visible:ring-offset-2 motion-reduce:transition-none">
+      <span className="flex h-full w-full items-center justify-center rounded-[3px] border border-[#A3A3A3] bg-white transition-colors duration-150 peer-checked:border-[#0066FF] peer-checked:bg-[#0066FF] peer-checked:[&_svg]:opacity-100 peer-focus-visible:ring-2 peer-focus-visible:ring-[#0066FF]/20 peer-focus-visible:ring-offset-2 motion-reduce:transition-none">
         <svg
           aria-hidden="true"
           viewBox="0 0 12 10"

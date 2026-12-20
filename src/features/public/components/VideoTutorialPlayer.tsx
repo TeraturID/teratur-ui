@@ -10,7 +10,7 @@ export const VideoTutorialPlayer: React.FC = () => {
   return (
     <div
       id="video-rounded-box"
-      className="relative aspect-video w-full overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#030303] shadow-[0_30px_70px_rgba(0,0,0,0.45)] transition-colors duration-500 sm:rounded-[2rem]"
+      className="relative aspect-video w-full overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#0A0A0A] shadow-[0_30px_70px_rgba(10, 10, 10,0.45)] transition-colors duration-500 sm:rounded-[2rem]"
     >
       <VideoIdleScreen
         isActive={player.isActive}
@@ -21,7 +21,7 @@ export const VideoTutorialPlayer: React.FC = () => {
         id="active-video-player"
         className={`${
           player.isActive ? "flex" : "hidden"
-        } absolute inset-0 z-10 flex flex-col justify-between bg-neutral-950 text-white select-none`}
+        } absolute inset-0 z-10 flex flex-col justify-between bg-[#0A0A0A] text-white select-none`}
       >
         <VideoActiveStage
           isPlaying={player.isPlaying}

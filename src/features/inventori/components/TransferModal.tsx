@@ -20,7 +20,7 @@ export const TransferModal: React.FC<TransferModalProps> = ({
     <Modal
       title={
         <div className="flex items-center gap-2">
-          <ArrowLeftRight className="w-4 h-4 text-[#337DBC]" /> Transfer
+          <ArrowLeftRight className="w-4 h-4 text-[#0066FF]" /> Transfer
           Persediaan Antar Gudang
         </div>
       }
@@ -99,7 +99,7 @@ export const TransferModal: React.FC<TransferModalProps> = ({
           <Button
             type="primary"
             htmlType="submit"
-            style={{ backgroundColor: "#337DBC", borderColor: "#337DBC" }}
+            style={{ backgroundColor: "#0066FF", borderColor: "#0066FF" }}
           >
             Kirim Transfer
           </Button>

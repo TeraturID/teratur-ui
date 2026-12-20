@@ -14,7 +14,7 @@ export const PasswordVisibilityToggle: React.FC<
     onClick={onToggle}
     aria-label={ariaLabel}
     aria-pressed={visible}
-    className="rounded-sm text-[12px] font-medium leading-none text-[#5f5f5f] underline-offset-[3px] transition-colors duration-200 hover:text-[#030303] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#030303] motion-reduce:transition-none"
+    className="rounded-sm text-[12px] font-medium leading-none text-[#525252] underline-offset-[3px] transition-colors duration-200 hover:text-[#0A0A0A] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] motion-reduce:transition-none"
   >
     {visible ? "Sembunyikan" : "Tampilkan"}
   </button>

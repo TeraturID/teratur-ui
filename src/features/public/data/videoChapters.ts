@@ -21,7 +21,7 @@ export const CHAPTERS: ChapterData[] = [
     fileName: "01-pos-checkout.tsx",
     stepBadge: "LANGKAH 1 / 4",
     startTime: 0,
-    badgeColor: "bg-emerald-500",
+    badgeColor: "bg-[#48C92B]",
     caption:
       "Input pesanan pelanggan dalam 3 detik, otomatis kalkulasi diskon & integrasi cetak struk kasir.",
     codeSnippet: `// Kasir Teratur: Checkout instan dengan Auto HPP
@@ -40,7 +40,7 @@ await teraturPOS.processCheckout({
     fileName: "02-auto-deduction.ts",
     stepBadge: "LANGKAH 2 / 4",
     startTime: 50,
-    badgeColor: "bg-sky-500",
+    badgeColor: "bg-[#0066FF]",
     caption:
       "Stok bahan baku terpotong presisi per gram saat kasir mencetak struk transaksi tanpa hitung manual.",
     codeSnippet: `// Potong stok real-time per gram bahan resep
@@ -79,7 +79,7 @@ if (currentStock <= safetyStockLimit) {
     fileName: "04-financial-report.ts",
     stepBadge: "LANGKAH 4 / 4",
     startTime: 150,
-    badgeColor: "bg-emerald-400",
+    badgeColor: "bg-[#48C92B]",
     caption:
       "Rekapitulasi penjualan kotor, HPP, waste bahan, dan laba bersih tersaji otomatis setiap akhir shift.",
     codeSnippet: `// Rekap laporan omzet & laba bersih harian

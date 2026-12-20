@@ -22,37 +22,37 @@ export const ProdukTableRow: React.FC<ProdukTableRowProps> = ({
   const isWarning = p.marginPersen >= 30 && p.marginPersen < 50;
 
   return (
-    <tr className="hover:bg-slate-50/80 transition">
+    <tr className="hover:bg-[#F6F6F6]/80 transition">
       <td className="px-5 py-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200/60 flex items-center justify-center text-[#84C163] font-bold">
+          <div className="w-10 h-10 rounded-xl bg-[#F6F6F6] border border-[#E2E2E2]/60 flex items-center justify-center text-[#1D7F0E] font-bold">
             <Coffee className="w-5 h-5" />
           </div>
           <div>
-            <div className="font-bold text-slate-900">{p.nama}</div>
-            <div className="text-xs font-mono text-slate-400">{p.sku}</div>
+            <div className="font-bold text-[#0A0A0A]">{p.nama}</div>
+            <div className="text-xs font-mono text-[#525252]">{p.sku}</div>
           </div>
         </div>
       </td>
       <td className="px-5 py-4">
         <div className="flex flex-col gap-1">
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700">
-            <Tag className="w-3 h-3 text-[#337DBC]" /> {p.kategori}
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#525252]">
+            <Tag className="w-3 h-3 text-[#0066FF]" /> {p.kategori}
           </span>
-          <span className="text-[11px] text-slate-400">{p.jenis}</span>
+          <span className="text-[11px] text-[#525252]">{p.jenis}</span>
         </div>
       </td>
-      <td className="px-5 py-4 text-right font-bold text-slate-900">
+      <td className="px-5 py-4 text-right font-bold text-[#0A0A0A]">
         {rupiah(p.hargaJual)}
       </td>
-      <td className="px-5 py-4 text-right font-medium text-slate-600">
+      <td className="px-5 py-4 text-right font-medium text-[#525252]">
         {rupiah(p.hppEstimasi)}
       </td>
       <td className="px-5 py-4 text-center">
         <span
           className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold ${
             isHealthy
-              ? "bg-emerald-50 text-emerald-700 border border-emerald-200/60"
+              ? "bg-[#ECFAE9] text-[#1D7F0E] border border-[#48C92B]/30"
               : isWarning
               ? "bg-amber-50 text-amber-700 border border-amber-200/60"
               : "bg-rose-50 text-rose-700 border border-rose-200/60"
@@ -75,14 +75,14 @@ export const ProdukTableRow: React.FC<ProdukTableRowProps> = ({
           <button
             onClick={() => onOpenRecipe(p)}
             title="Lihat Komposisi Resep & HPP"
-            className="p-1.5 text-slate-500 hover:text-[#84C163] hover:bg-slate-100 rounded-lg transition cursor-pointer"
+            className="p-1.5 text-[#525252] hover:text-[#1D7F0E] hover:bg-[#F6F6F6] rounded-lg transition cursor-pointer"
           >
             <Eye className="w-4 h-4" />
           </button>
           <button
             onClick={() => onOpenEdit(p)}
             title="Edit Menu"
-            className="p-1.5 text-slate-500 hover:text-[#337DBC] hover:bg-slate-100 rounded-lg transition cursor-pointer"
+            className="p-1.5 text-[#525252] hover:text-[#0066FF] hover:bg-[#F6F6F6] rounded-lg transition cursor-pointer"
           >
             <Edit className="w-4 h-4" />
           </button>
@@ -96,7 +96,7 @@ export const ProdukTableRow: React.FC<ProdukTableRowProps> = ({
           >
             <button
               title="Hapus Menu"
-              className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition cursor-pointer"
+              className="p-1.5 text-[#525252] hover:text-rose-600 hover:bg-rose-50 rounded-lg transition cursor-pointer"
             >
               <Trash2 className="w-4 h-4" />
             </button>

@@ -6,7 +6,7 @@ export const Input: React.FC<InputProps> = (props) => {
   return (
     <AntdInput
       {...props}
-      className={`hover:border-[#84C163] focus:border-[#84C163] ${props.className || ''}`}
+      className={`hover:border-[#0066FF] focus:border-[#0066FF] ${props.className || ''}`}
     />
   );
 };
@@ -15,7 +15,7 @@ export const TextArea: React.FC<TextAreaProps> = (props) => {
   return (
     <AntdInput.TextArea
       {...props}
-      className={`hover:border-[#84C163] focus:border-[#84C163] ${props.className || ''}`}
+      className={`hover:border-[#0066FF] focus:border-[#0066FF] ${props.className || ''}`}
     />
   );
 };

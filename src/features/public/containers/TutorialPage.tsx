@@ -25,10 +25,10 @@ export const TutorialPage: React.FC = () => {
         path={ROUTES.TUTORIAL}
       />
 
-      <section className="relative overflow-hidden bg-[#030303] text-white">
+      <section className="relative overflow-hidden bg-[#0A0A0A] text-white">
         <div className="site-dot-grid pointer-events-none absolute inset-0 opacity-15" />
-        <div className="pointer-events-none absolute -right-24 top-0 h-[30rem] w-[30rem] rounded-full bg-[#006aff]/25 blur-[130px]" />
-        <div className="pointer-events-none absolute -left-24 top-[34rem] h-96 w-96 rounded-full bg-[#84c163]/10 blur-[130px]" />
+        <div className="pointer-events-none absolute -right-24 top-0 h-[30rem] w-[30rem] rounded-full bg-[#0066FF]/25 blur-[130px]" />
+        <div className="pointer-events-none absolute -left-24 top-[34rem] h-96 w-96 rounded-full bg-[#48C92B]/10 blur-[130px]" />
 
         <div className="public-container relative pb-10 pt-[7.5rem] sm:pb-12 sm:pt-[8.5rem]">
           <nav
@@ -47,13 +47,13 @@ export const TutorialPage: React.FC = () => {
 
           <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-end">
             <div className="motion-hero motion-hero-1 lg:col-span-7">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 public-eyebrow text-[#84c163]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 public-eyebrow text-[#48C92B]">
                 <BookOpen className="h-3.5 w-3.5" />
                 <span>Pusat Panduan &amp; Video Tutorial</span>
               </span>
               <h1 className="public-h1-page mt-5 max-w-3xl text-white">
                 Kuasai Penggunaan Teratur.Id{" "}
-                <span className="block text-[#84c163]">
+                <span className="block text-[#48C92B]">
                   Hanya dalam Hitungan Menit
                 </span>
               </h1>
@@ -72,7 +72,7 @@ export const TutorialPage: React.FC = () => {
                     key={highlight}
                     className="flex items-center gap-3 border-b border-white/10 px-2 py-3 last:border-b-0"
                   >
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#84c163]" />
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#48C92B]" />
                     <span className="text-[0.82rem] font-medium text-white/80">
                       {highlight}
                     </span>

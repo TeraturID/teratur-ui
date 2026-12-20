@@ -16,9 +16,9 @@ export const PengeluaranTable: React.FC<PengeluaranTableProps> = ({
   onDelete,
 }) => {
   return (
-    <div className="bg-white rounded-xl border border-[#E9EDF3] shadow-sm overflow-x-auto">
+    <div className="bg-white rounded-xl border border-[#E2E2E2] shadow-sm overflow-x-auto">
       <table className="w-full text-left text-sm">
-        <thead className="bg-[#F8FAFC] border-b border-[#E9EDF3] text-[11px] font-bold text-[#64748B] uppercase tracking-wider">
+        <thead className="bg-[#F6F6F6] border-b border-[#E2E2E2] text-[11px] font-bold text-[#525252] uppercase tracking-wider">
           <tr>
             <th className="px-4 py-3">Tanggal</th>
             <th className="px-4 py-3">Barang / Biaya</th>
@@ -33,7 +33,7 @@ export const PengeluaranTable: React.FC<PengeluaranTableProps> = ({
             <th className="px-4 py-3 text-center">Aksi</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-[#F1F5F9]">
+        <tbody className="divide-y divide-[#F6F6F6]">
           {filtered.length > 0 ? (
             filtered.map((item) => (
               <PengeluaranRow
@@ -46,7 +46,7 @@ export const PengeluaranTable: React.FC<PengeluaranTableProps> = ({
           ) : (
             <tr>
               <td colSpan={11} className="px-4 py-12 text-center">
-                <div className="flex flex-col items-center gap-2 text-[#94A3B8]">
+                <div className="flex flex-col items-center gap-2 text-[#525252]">
                   <X className="w-10 h-10 opacity-30" />
                   <p className="font-semibold text-sm">
                     Tidak ada catatan pengeluaran.
@@ -60,11 +60,11 @@ export const PengeluaranTable: React.FC<PengeluaranTableProps> = ({
           )}
         </tbody>
         {filtered.length > 0 && (
-          <tfoot className="bg-[#F8FAFC] border-t-2 border-[#E9EDF3]">
+          <tfoot className="bg-[#F6F6F6] border-t-2 border-[#E2E2E2]">
             <tr>
               <td
                 colSpan={6}
-                className="px-4 py-3 text-xs font-bold text-[#64748B]"
+                className="px-4 py-3 text-xs font-bold text-[#525252]"
               >
                 SUBTOTAL ({filtered.length} transaksi)
               </td>

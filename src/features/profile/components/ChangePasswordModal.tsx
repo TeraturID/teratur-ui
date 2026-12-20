@@ -26,7 +26,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
   <Modal
     title={
       <div className="flex items-center gap-2">
-        <Lock className="w-4 h-4 text-[#2E7D32]" /> Ganti Password
+        <Lock className="w-4 h-4 text-[#1D7F0E]" /> Ganti Password
       </div>
     }
     open={open}
@@ -41,7 +41,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
         rules={[{ required: true, message: "Masukkan password lama" }]}
       >
         <Input.Password
-          prefix={<Lock className="w-4 h-4 text-[#94A3B8]" />}
+          prefix={<Lock className="w-4 h-4 text-[#525252]" />}
           placeholder="Password saat ini"
           iconRender={(visible) =>
             visible ? (
@@ -64,7 +64,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
         rules={[{ required: true, min: 8, message: "Minimal 8 karakter" }]}
       >
         <Input.Password
-          prefix={<Lock className="w-4 h-4 text-[#94A3B8]" />}
+          prefix={<Lock className="w-4 h-4 text-[#525252]" />}
           placeholder="Minimal 8 karakter"
           iconRender={(visible) =>
             visible ? (
@@ -98,12 +98,12 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
         ]}
       >
         <Input.Password
-          prefix={<Lock className="w-4 h-4 text-[#94A3B8]" />}
+          prefix={<Lock className="w-4 h-4 text-[#525252]" />}
           placeholder="Ulangi password baru"
         />
       </Form.Item>
-      <div className="bg-[#E8F5E9] border border-[#84C163]/40 rounded-xl p-3 mb-4">
-        <p className="text-xs text-[#2E7D32] font-medium">
+      <div className="bg-[#ECFAE9] border border-[#48C92B]/40 rounded-xl p-3 mb-4">
+        <p className="text-xs text-[#1D7F0E] font-medium">
           💡 Tips password kuat: minimal 8 karakter, kombinasi huruf besar,
           kecil, angka, dan simbol.
         </p>
@@ -115,7 +115,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
         <Button
           type="primary"
           htmlType="submit"
-          style={{ backgroundColor: "#2E7D32", borderColor: "#2E7D32" }}
+          style={{ backgroundColor: "#1D7F0E", borderColor: "#1D7F0E" }}
         >
           <Save className="w-4 h-4" /> Perbarui Password
         </Button>

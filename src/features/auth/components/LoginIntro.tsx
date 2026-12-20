@@ -11,18 +11,18 @@ export const LoginIntro: React.FC<LoginIntroProps> = ({
   resetSuccess = false,
 }) => (
   <div className="mb-7">
-    <h1 className="font-display text-[2.05rem] font-semibold leading-[1.05] tracking-[-0.045em] text-[#030303]">
+    <h1 className="font-display text-[2.05rem] font-semibold leading-[1.05] tracking-[-0.045em] text-[#0A0A0A]">
       Masuk
     </h1>
     {resetSuccess && (
       <div
         role="status"
-        className="mt-4 rounded-[8px] border border-[#c4ddb5] bg-[#f4f9f1] px-4 py-3 text-[13px] leading-[1.5] text-[#3d642b]"
+        className="mt-4 rounded-[8px] border border-[#48C92B] bg-[#ECFAE9] px-4 py-3 text-[13px] leading-[1.5] text-[#1D7F0E]"
       >
         Password berhasil diubah. Silakan masuk menggunakan password baru Anda.
       </div>
     )}
-    <p className="mt-3 text-[14px] leading-[1.5] text-[#5f5f5f]">
+    <p className="mt-3 text-[14px] leading-[1.5] text-[#525252]">
       Baru di Teratur?{" "}
       <NavLink to={ROUTES.AUTH.REGISTER} className={AUTH_TEXT_LINK_CLASS}>
         Daftar gratis

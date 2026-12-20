@@ -18,13 +18,13 @@ export const PersediaanTabs: React.FC<PersediaanTabsProps> = ({
   wasteCount,
 }) => {
   return (
-    <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 pb-3">
+    <div className="flex flex-wrap items-center gap-2 border-b border-[#E2E2E2] pb-3">
       <button
         onClick={() => onChange("transfer")}
         className={`flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-xl transition-[color,background-color,box-shadow,translate,scale] duration-200 ease-out active:scale-95 ${
           activeTab === "transfer"
-            ? "bg-[#337DBC] text-white shadow-sm"
-            : "bg-slate-100 text-[#64748B] hover:bg-slate-200"
+            ? "bg-[#0066FF] text-white shadow-sm"
+            : "bg-[#F6F6F6] text-[#525252] hover:bg-[#E2E2E2]"
         }`}
       >
         <ArrowLeftRight className="w-4 h-4" /> Transfer Persediaan (
@@ -35,8 +35,8 @@ export const PersediaanTabs: React.FC<PersediaanTabsProps> = ({
         onClick={() => onChange("opname")}
         className={`flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-xl transition-[color,background-color,box-shadow,translate,scale] duration-200 ease-out active:scale-95 ${
           activeTab === "opname"
-            ? "bg-[#84C163] text-white shadow-sm"
-            : "bg-slate-100 text-[#64748B] hover:bg-slate-200"
+            ? "bg-[#0066FF] text-white shadow-sm"
+            : "bg-[#F6F6F6] text-[#525252] hover:bg-[#E2E2E2]"
         }`}
       >
         <ClipboardCheck className="w-4 h-4" /> Stock Opname ({opnameCount})
@@ -47,7 +47,7 @@ export const PersediaanTabs: React.FC<PersediaanTabsProps> = ({
         className={`flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-xl transition-[color,background-color,box-shadow,translate,scale] duration-200 ease-out active:scale-95 ${
           activeTab === "waste"
             ? "bg-[#DC2626] text-white shadow-sm"
-            : "bg-slate-100 text-[#64748B] hover:bg-slate-200"
+            : "bg-[#F6F6F6] text-[#525252] hover:bg-[#E2E2E2]"
         }`}
       >
         <Trash2 className="w-4 h-4" /> Waste & Barang Rusak ({wasteCount})

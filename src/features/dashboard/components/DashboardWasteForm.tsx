@@ -23,14 +23,14 @@ export const DashboardWasteForm: React.FC<WasteFormProps> = ({
     className="p-5 space-y-4 text-xs sm:text-sm"
   >
     <div>
-      <label className="block font-bold text-slate-700 mb-1">
+      <label className="block font-bold text-[#525252] mb-1">
         Pilih Bahan Baku *
       </label>
       <select
         required
         value={wasteItemId}
         onChange={(e) => onWasteItemIdChange(e.target.value)}
-        className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-[#337DBC] focus:outline-none"
+        className="w-full px-3.5 py-2 rounded-xl border border-[#E2E2E2] bg-[#F6F6F6] focus:bg-white focus:border-[#0066FF] focus:outline-none"
       >
         <option value="">-- Pilih Bahan Baku --</option>
         {ingredients.map((ing) => (
@@ -43,7 +43,7 @@ export const DashboardWasteForm: React.FC<WasteFormProps> = ({
 
     <div className="grid grid-cols-2 gap-3">
       <div>
-        <label className="block font-bold text-slate-700 mb-1">
+        <label className="block font-bold text-[#525252] mb-1">
           Jumlah Terbuang *
         </label>
         <input
@@ -53,11 +53,11 @@ export const DashboardWasteForm: React.FC<WasteFormProps> = ({
           value={wasteQty}
           onChange={(e) => onWasteQtyChange(e.target.value)}
           placeholder="e.g. 0.5"
-          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-[#337DBC] focus:outline-none"
+          className="w-full px-3.5 py-2 rounded-xl border border-[#E2E2E2] bg-[#F6F6F6] focus:bg-white focus:border-[#0066FF] focus:outline-none"
         />
       </div>
       <div>
-        <label className="block font-bold text-slate-700 mb-1">
+        <label className="block font-bold text-[#525252] mb-1">
           Alasan Waste
         </label>
         <select
@@ -65,7 +65,7 @@ export const DashboardWasteForm: React.FC<WasteFormProps> = ({
           onChange={(e) =>
             onWasteReasonChange(e.target.value as WasteReason)
           }
-          className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-[#337DBC] focus:outline-none"
+          className="w-full px-3.5 py-2 rounded-xl border border-[#E2E2E2] bg-[#F6F6F6] focus:bg-white focus:border-[#0066FF] focus:outline-none"
         >
           <option value="expired">Kedaluwarsa (Expired)</option>
           <option value="damaged">Tumpah / Rusak</option>
@@ -76,7 +76,7 @@ export const DashboardWasteForm: React.FC<WasteFormProps> = ({
     </div>
 
     <div>
-      <label className="block font-bold text-slate-700 mb-1">
+      <label className="block font-bold text-[#525252] mb-1">
         Catatan Penanggung Jawab Kasir/Barista
       </label>
       <textarea
@@ -84,15 +84,15 @@ export const DashboardWasteForm: React.FC<WasteFormProps> = ({
         value={wasteNotes}
         onChange={(e) => onWasteNotesChange(e.target.value)}
         placeholder="e.g. Kemasan susu bocor saat pengiriman pagi..."
-        className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-[#337DBC] focus:outline-none resize-none"
+        className="w-full px-3.5 py-2 rounded-xl border border-[#E2E2E2] bg-[#F6F6F6] focus:bg-white focus:border-[#0066FF] focus:outline-none resize-none"
       />
     </div>
 
-    <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2.5">
+    <div className="pt-3 border-t border-[#E2E2E2] flex items-center justify-end gap-2.5">
       <button
         type="button"
         onClick={onClose}
-        className="px-4 py-2 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100 cursor-pointer"
+        className="px-4 py-2 rounded-xl text-xs font-bold text-[#525252] hover:bg-[#F6F6F6] cursor-pointer"
       >
         Batal
       </button>
@@ -100,7 +100,7 @@ export const DashboardWasteForm: React.FC<WasteFormProps> = ({
         onClick={onSubmit}
         disabled={isRecordingWaste}
         type="button"
-        className="px-4 py-2 rounded-xl text-xs font-bold bg-[#337DBC] hover:bg-[#28669b] text-white shadow-sm shadow-[#337DBC]/30 cursor-pointer disabled:opacity-60 flex items-center gap-1.5"
+        className="px-4 py-2 rounded-xl text-xs font-bold bg-[#0066FF] hover:bg-[#0052CC] text-white shadow-sm shadow-[#0066FF]/30 cursor-pointer disabled:opacity-60 flex items-center gap-1.5"
       >
         {isRecordingWaste ? (
           <RefreshCw className="w-3.5 h-3.5 animate-spin" />

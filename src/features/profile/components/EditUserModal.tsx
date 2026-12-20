@@ -19,7 +19,7 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({
   <Modal
     title={
       <div className="flex items-center gap-2">
-        <User className="w-4 h-4 text-[#337DBC]" /> Edit Informasi Akun
+        <User className="w-4 h-4 text-[#0066FF]" /> Edit Informasi Akun
       </div>
     }
     open={open}
@@ -34,7 +34,7 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({
         rules={[{ required: true, message: "Wajib diisi" }]}
       >
         <Input
-          prefix={<User className="w-4 h-4 text-[#94A3B8]" />}
+          prefix={<User className="w-4 h-4 text-[#525252]" />}
           placeholder="Julian Firmansyah"
         />
       </Form.Item>
@@ -61,7 +61,7 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({
         rules={[{ required: true, type: "email", message: "Email tidak valid" }]}
       >
         <Input
-          prefix={<Mail className="w-4 h-4 text-[#94A3B8]" />}
+          prefix={<Mail className="w-4 h-4 text-[#525252]" />}
           placeholder="email@domain.com"
         />
       </Form.Item>
@@ -71,7 +71,7 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({
         rules={[{ required: true, message: "Wajib diisi" }]}
       >
         <Input
-          prefix={<Phone className="w-4 h-4 text-[#94A3B8]" />}
+          prefix={<Phone className="w-4 h-4 text-[#525252]" />}
           placeholder="+62 812-xxxx-xxxx"
         />
       </Form.Item>
@@ -81,7 +81,7 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({
           type="primary"
           htmlType="submit"
           icon={<Save className="w-4 h-4" />}
-          style={{ backgroundColor: "#337DBC", borderColor: "#337DBC" }}
+          style={{ backgroundColor: "#0066FF", borderColor: "#0066FF" }}
         >
           Simpan Perubahan
         </Button>

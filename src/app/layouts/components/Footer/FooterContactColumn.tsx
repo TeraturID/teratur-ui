@@ -12,7 +12,7 @@ export const FooterContactColumn: React.FC = () => (
     </h4>
     <ul className="space-y-3">
       <li className={itemClass}>
-        <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#84c163]" />
+        <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#48C92B]" />
         <span>
           Jl. Trans Sulawesi No. 88, Kota Palu,
           <br />
@@ -20,13 +20,13 @@ export const FooterContactColumn: React.FC = () => (
         </span>
       </li>
       <li className={itemClass}>
-        <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#84c163]" />
+        <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#48C92B]" />
         <a href="mailto:info@teratur.id" className={linkClass}>
           info@teratur.id
         </a>
       </li>
       <li className={itemClass}>
-        <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#84c163]" />
+        <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#48C92B]" />
         <a
           href="https://wa.me/6282199887766"
           target="_blank"
@@ -37,7 +37,7 @@ export const FooterContactColumn: React.FC = () => (
         </a>
       </li>
       <li className={itemClass}>
-        <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#84c163]" />
+        <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#48C92B]" />
         <span>Senin - Minggu, 08:00 - 22:00 WITA</span>
       </li>
     </ul>

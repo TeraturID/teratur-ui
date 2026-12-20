@@ -19,7 +19,7 @@ export const StockHistoryModal: React.FC<StockHistoryModalProps> = ({
     <Modal
       title={
         <div className="flex items-center gap-2">
-          <History className="w-5 h-5 text-[#84C163]" />
+          <History className="w-5 h-5 text-[#1D7F0E]" />
           <span>Riwayat Mutasi Stok: {historyItem?.namaBarang}</span>
         </div>
       }

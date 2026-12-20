@@ -103,8 +103,8 @@ export const ManualExpenseForm: React.FC<ManualExpenseFormProps> = ({
         </Form.Item>
       </div>
 
-      <div className="bg-[#F8FAFC] border border-[#E2E8F0] p-3 rounded-xl mb-4 flex items-center justify-between">
-        <span className="text-xs text-[#64748B] font-bold">
+      <div className="bg-[#F6F6F6] border border-[#E2E2E2] p-3 rounded-xl mb-4 flex items-center justify-between">
+        <span className="text-xs text-[#525252] font-bold">
           Total Kalkulasi Otomatis:
         </span>
         <span className="text-base font-black text-[#DC2626]">
@@ -155,7 +155,7 @@ export const ManualExpenseForm: React.FC<ManualExpenseFormProps> = ({
         />
       </Form.Item>
 
-      <div className="flex justify-end gap-2 mt-4 pt-3 border-t border-slate-100">
+      <div className="flex justify-end gap-2 mt-4 pt-3 border-t border-[#E2E2E2]">
         <Button onClick={onCancel}>Batal</Button>
         <Button
           type="primary"

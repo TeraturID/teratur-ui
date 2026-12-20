@@ -17,7 +17,7 @@ export const BlogDetailArticle: React.FC<BlogDetailArticleProps> = ({
   onBack,
 }) => {
   return (
-    <article className="bg-[#f7f6f5] pb-[clamp(4rem,7vw,7rem)] pt-[7.5rem] sm:pt-[8.5rem]">
+    <article className="bg-[#F6F6F6] pb-[clamp(4rem,7vw,7rem)] pt-[7.5rem] sm:pt-[8.5rem]">
       <div className="public-container">
         <div className="mx-auto max-w-5xl">
           <BlogDetailHeader post={post} onBack={onBack} />

@@ -67,7 +67,7 @@ export const MobileNavMenu: React.FC<MobileNavMenuProps> = ({
           setActiveGroup(null);
         }
       }}
-      className={`fixed inset-0 z-[60] flex flex-col bg-white text-[#030303] transition-[opacity,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:duration-[1ms] lg:hidden ${
+      className={`fixed inset-0 z-[60] flex flex-col bg-white text-[#0A0A0A] transition-[opacity,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:duration-[1ms] lg:hidden ${
         open
           ? "visible opacity-100"
           : "invisible pointer-events-none opacity-0"
@@ -92,7 +92,7 @@ export const MobileNavMenu: React.FC<MobileNavMenuProps> = ({
                       type="button"
                       data-mobile-group={item.label}
                       onClick={() => openGroup(item.label)}
-                      className="flex w-full items-center justify-between rounded-md py-2.5 text-left font-display text-[1.45rem] font-normal leading-[1.3] tracking-[-0.025em] transition-opacity duration-200 hover:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#030303] motion-reduce:transition-none"
+                      className="flex w-full items-center justify-between rounded-md py-2.5 text-left font-display text-[1.45rem] font-normal leading-[1.3] tracking-[-0.025em] transition-opacity duration-200 hover:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] motion-reduce:transition-none"
                     >
                       {item.label}
                       <span
@@ -106,14 +106,14 @@ export const MobileNavMenu: React.FC<MobileNavMenuProps> = ({
                   <Link
                     to="/#pricing"
                     onClick={handleNavigate}
-                    className="flex items-center justify-between rounded-md py-2.5 font-display text-[1.45rem] font-normal leading-[1.3] tracking-[-0.025em] transition-opacity duration-200 hover:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#030303] motion-reduce:transition-none"
+                    className="flex items-center justify-between rounded-md py-2.5 font-display text-[1.45rem] font-normal leading-[1.3] tracking-[-0.025em] transition-opacity duration-200 hover:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] motion-reduce:transition-none"
                   >
                     Harga
                   </Link>
                 </li>
               </ul>
             </nav>
-            <p className="mt-10 text-[12px] leading-[1.6] text-[#767676]">
+            <p className="mt-10 text-[12px] leading-[1.6] text-[#525252]">
               Teratur.Id — Kasir, Inventori &amp; Sistem Keuangan
             </p>
           </div>
@@ -137,19 +137,19 @@ export const MobileNavMenu: React.FC<MobileNavMenuProps> = ({
           </div>
         </div>
 
-        <div className="shrink-0 border-t border-black/10 bg-white px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
+        <div className="shrink-0 border-t border-[#0A0A0A]/10 bg-white px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
           <div className="grid grid-cols-2 gap-2">
             <Link
               to={ROUTES.AUTH.LOGIN}
               onClick={handleNavigate}
-              className="inline-flex h-12 items-center justify-center rounded-full bg-[#f1f1f1] text-[14px] font-medium text-[#030303] transition-colors duration-200 hover:bg-[#e7e7e7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#030303] motion-reduce:transition-none"
+              className="inline-flex h-12 items-center justify-center rounded-full bg-[#F6F6F6] text-[14px] font-medium text-[#0A0A0A] transition-colors duration-200 hover:bg-[#E2E2E2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] motion-reduce:transition-none"
             >
               Masuk
             </Link>
             <Link
               to={ROUTES.AUTH.REGISTER}
               onClick={handleNavigate}
-              className="inline-flex h-12 items-center justify-center rounded-full bg-[#030303] text-[14px] font-medium text-white transition-colors duration-200 hover:bg-[#252525] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#030303] motion-reduce:transition-none"
+              className="inline-flex h-12 items-center justify-center rounded-full bg-[#0A0A0A] text-[14px] font-medium text-white transition-colors duration-200 hover:bg-[#262626] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] motion-reduce:transition-none"
             >
               Coba Gratis
             </Link>

@@ -75,7 +75,7 @@ export const DashboardContent: React.FC = () => {
   }
 
   return (
-    <div className="bg-[#F8FAFC] min-h-screen   pb-28 text-slate-800 selection:bg-[#337DBC]/10">
+    <div className="bg-[#F6F6F6] min-h-screen   pb-28 text-[#0A0A0A] selection:bg-[#0066FF]/10">
       <div className=" mx-auto space-y-5 sm:space-y-6">
         {/* ================= 1. EXECUTIVE HEADER ================= */}
         <DashboardHeader

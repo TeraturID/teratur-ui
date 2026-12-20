@@ -12,8 +12,8 @@ export const FEATURES = [
     icon: RefreshCw,
     title: "Auto Stock Deduction",
     desc: "Stok bahan terpotong presisi per resep setiap kali menu terjual di kasir — real-time, tanpa input manual.",
-    iconBg: "bg-emerald-50",
-    iconColor: "text-emerald-600",
+    iconBg: "bg-[#ECFAE9]",
+    iconColor: "text-[#1D7F0E]",
   },
   {
     icon: AlertTriangle,
@@ -26,15 +26,15 @@ export const FEATURES = [
     icon: ClipboardList,
     title: "Resep HPP (Bill of Materials)",
     desc: "Hubungkan menu ke bahan bakunya. Setiap porsi yang terjual memotong stok sesuai formulasi resep Anda.",
-    iconBg: "bg-blue-50",
-    iconColor: "text-blue-600",
+    iconBg: "bg-[#EBF3FF]",
+    iconColor: "text-[#0066FF]",
   },
   {
     icon: BarChart3,
     title: "Stock Opname Digital",
     desc: "Rekonsiliasi stok fisik vs sistem dengan mudah. Temukan selisih dan lakukan penyesuaian dalam satu klik.",
-    iconBg: "bg-purple-50",
-    iconColor: "text-purple-600",
+    iconBg: "bg-[#EBF3FF]",
+    iconColor: "text-[#0052CC]",
   },
   {
     icon: TrendingDown,
@@ -47,8 +47,8 @@ export const FEATURES = [
     icon: Package,
     title: "Multi-Supplier & Kategori",
     desc: "Kelola supplier berbeda per kategori bahan. Lacak harga beli, stok masuk, dan riwayat pengadaan.",
-    iconBg: "bg-teal-50",
-    iconColor: "text-teal-600",
+    iconBg: "bg-[#EBF3FF]",
+    iconColor: "text-[#0066FF]",
   },
 ];
 

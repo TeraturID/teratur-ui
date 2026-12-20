@@ -21,12 +21,12 @@ export const VideoActiveStage: React.FC<VideoActiveStageProps> = ({
           <span
             id="player-status-dot"
             className={`w-2 h-2 rounded-full ${
-              isPlaying ? "bg-emerald-400 animate-pulse" : "bg-amber-400"
+              isPlaying ? "bg-[#48C92B] animate-pulse" : "bg-amber-400"
             }`}
           />
           <span
             id="player-chapter-label"
-            className="text-[11px] sm:text-xs font-semibold text-neutral-200 truncate max-w-[190px] sm:max-w-none"
+            className="text-[11px] sm:text-xs font-semibold text-[#E2E2E2] truncate max-w-[190px] sm:max-w-none"
           >
             {currentChapter.chapterTitle}
           </span>
@@ -35,9 +35,9 @@ export const VideoActiveStage: React.FC<VideoActiveStageProps> = ({
         <button
           onClick={onReset}
           title="Kembali ke tampilan awal"
-          className="px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-white/[0.06] hover:bg-white/15 backdrop-blur-md border border-white/10 text-[11px] sm:text-xs font-semibold text-neutral-200 hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
+          className="px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-white/[0.06] hover:bg-white/15 backdrop-blur-md border border-white/10 text-[11px] sm:text-xs font-semibold text-[#E2E2E2] hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
         >
-          <RotateCcw className="w-3 h-3 text-neutral-300" />
+          <RotateCcw className="w-3 h-3 text-[#A3A3A3]" />
           <span>Tutup Video</span>
         </button>
       </div>
@@ -54,33 +54,33 @@ export const VideoActiveStage: React.FC<VideoActiveStageProps> = ({
 
         <div
           id="tutorial-visual-stage"
-          className="relative w-full max-w-2xl bg-neutral-900/95 backdrop-blur-md border border-white/10 rounded-xl sm:rounded-2xl p-3 sm:p-5 shadow-2xl transition-all"
+          className="relative w-full max-w-2xl bg-[#141414]/95 backdrop-blur-md border border-white/10 rounded-xl sm:rounded-2xl p-3 sm:p-5 shadow-2xl transition-all"
         >
           <div className="flex items-center justify-between border-b border-white/10 pb-2.5 mb-3">
             <div className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-rose-500/90" />
               <span className="w-2.5 h-2.5 rounded-full bg-amber-400/90" />
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/90" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#48C92B]/90" />
               <span
                 id="demo-file-name"
-                className="ml-2 text-[10px] sm:text-xs font-mono text-neutral-300"
+                className="ml-2 text-[10px] sm:text-xs font-mono text-[#A3A3A3]"
               >
                 {currentChapter.fileName}
               </span>
             </div>
             <span
               id="demo-step-badge"
-              className="text-[10px] sm:text-[11px] font-mono px-2 sm:px-2.5 py-0.5 rounded-md bg-white/10 text-neutral-200 font-bold"
+              className="text-[10px] sm:text-[11px] font-mono px-2 sm:px-2.5 py-0.5 rounded-md bg-white/10 text-[#E2E2E2] font-bold"
             >
               {currentChapter.stepBadge}
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
-            <div className="sm:col-span-7 bg-black/85 border border-white/5 rounded-xl p-2.5 sm:p-3 font-mono text-[10px] sm:text-xs leading-relaxed text-neutral-300 overflow-x-auto max-h-28 sm:max-h-36">
+            <div className="sm:col-span-7 bg-[#0A0A0A]/85 border border-white/5 rounded-xl p-2.5 sm:p-3 font-mono text-[10px] sm:text-xs leading-relaxed text-[#A3A3A3] overflow-x-auto max-h-28 sm:max-h-36">
               <pre
                 id="demo-code-block"
-                className="text-emerald-300 whitespace-pre"
+                className="text-[#48C92B] whitespace-pre"
               >
                 {currentChapter.codeSnippet}
               </pre>
@@ -91,7 +91,7 @@ export const VideoActiveStage: React.FC<VideoActiveStageProps> = ({
 
           <p
             id="demo-caption-text"
-            className="mt-2.5 text-center text-[11px] sm:text-xs text-neutral-200 font-medium line-clamp-2"
+            className="mt-2.5 text-center text-[11px] sm:text-xs text-[#E2E2E2] font-medium line-clamp-2"
           >
             {currentChapter.caption}
           </p>

@@ -14,10 +14,10 @@ export const ResetPasswordInvalidState: React.FC<
   ResetPasswordInvalidStateProps
 > = ({ message }) => (
   <div role="alert">
-    <h1 className="font-display text-[2.05rem] font-semibold leading-[1.05] tracking-[-0.045em] text-[#030303]">
+    <h1 className="font-display text-[2.05rem] font-semibold leading-[1.05] tracking-[-0.045em] text-[#0A0A0A]">
       Tautan tidak valid
     </h1>
-    <p className="mt-3 text-[14px] leading-[1.55] text-[#5f5f5f]">{message}</p>
+    <p className="mt-3 text-[14px] leading-[1.55] text-[#525252]">{message}</p>
 
     <div className="mt-7 space-y-3">
       <Link

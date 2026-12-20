@@ -48,18 +48,18 @@ export const NotificationPreferencesSection: React.FC<
       {NOTIF_ITEMS.map((item) => (
         <div
           key={item.key}
-          className="flex items-center justify-between gap-4 p-3.5 bg-[#F8FAFC] rounded-xl border border-[#E9EDF3]"
+          className="flex items-center justify-between gap-4 p-3.5 bg-[#F6F6F6] rounded-xl border border-[#E2E2E2]"
         >
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-[#1E293B]">{item.label}</p>
-            <p className="text-xs text-[#94A3B8] mt-0.5 leading-relaxed">
+            <p className="text-sm font-semibold text-[#0A0A0A]">{item.label}</p>
+            <p className="text-xs text-[#525252] mt-0.5 leading-relaxed">
               {item.desc}
             </p>
           </div>
           <Switch
             checked={notif[item.key]}
             onChange={() => onToggle(item.key)}
-            style={{ backgroundColor: notif[item.key] ? "#84C163" : undefined }}
+            style={{ backgroundColor: notif[item.key] ? "#1D7F0E" : undefined }}
             className="shrink-0"
           />
         </div>

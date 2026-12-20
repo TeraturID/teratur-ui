@@ -70,10 +70,10 @@ export const PosSimulation: React.FC = () => {
   return (
     <section
       id="simulasi"
-      className="relative overflow-hidden bg-[#030303] text-white"
+      className="relative overflow-hidden bg-[#0A0A0A] text-white"
     >
       <div className="site-dot-grid pointer-events-none absolute inset-0 opacity-15" />
-      <div className="pointer-events-none absolute -left-32 top-1/3 h-96 w-96 rounded-full bg-[#006aff]/15 blur-[120px]" />
+      <div className="pointer-events-none absolute -left-32 top-1/3 h-96 w-96 rounded-full bg-[#0066FF]/15 blur-[120px]" />
 
       <div className="public-container relative py-[clamp(4rem,7.5vw,7.5rem)]">
         <div
@@ -81,7 +81,7 @@ export const PosSimulation: React.FC = () => {
           data-reveal="fade-up"
         >
           <div className="lg:col-span-8">
-            <span className="public-eyebrow text-[#84c163]">
+            <span className="public-eyebrow text-[#48C92B]">
               SIMULASI STOK OTOMATIS
             </span>
             <h2 className="public-h2 mt-4 max-w-3xl">
@@ -95,8 +95,8 @@ export const PosSimulation: React.FC = () => {
           <div className="lg:col-span-4 lg:flex lg:justify-end">
             <div className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.05] px-4 py-2.5 text-[0.72rem] text-white/65">
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#84c163] opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#84c163]" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#48C92B] opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#48C92B]" />
               </span>
               <span>
                 <strong className="font-semibold text-white">

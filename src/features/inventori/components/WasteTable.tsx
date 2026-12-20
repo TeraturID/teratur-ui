@@ -15,8 +15,8 @@ export const WasteTable: React.FC<WasteTableProps> = ({ wastes }) => {
       key: "namaBarang",
       render: (nama: string, record: WasteItem) => (
         <div>
-          <div className="font-bold text-xs text-[#1E293B]">{nama}</div>
-          <div className="text-[10px] text-[#94A3B8]">{record.tanggal}</div>
+          <div className="font-bold text-xs text-[#0A0A0A]">{nama}</div>
+          <div className="text-[10px] text-[#525252]">{record.tanggal}</div>
         </div>
       ),
     },
@@ -44,7 +44,7 @@ export const WasteTable: React.FC<WasteTableProps> = ({ wastes }) => {
       dataIndex: "kerugianRp",
       key: "kerugianRp",
       render: (val: number) => (
-        <span className="text-xs font-extrabold text-[#1E293B]">
+        <span className="text-xs font-extrabold text-[#0A0A0A]">
           Rp {val.toLocaleString("id-ID")}
         </span>
       ),
@@ -54,7 +54,7 @@ export const WasteTable: React.FC<WasteTableProps> = ({ wastes }) => {
       dataIndex: "petugas",
       key: "petugas",
       render: (p: string) => (
-        <span className="text-xs text-[#64748B]">{p}</span>
+        <span className="text-xs text-[#525252]">{p}</span>
       ),
     },
   ];

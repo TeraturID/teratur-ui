@@ -22,14 +22,13 @@ const steps = [
 
 export const WorkflowSection: React.FC = () => {
   return (
-    <section id="inventory" className="public-section bg-[#f7f6f5]">
+    <section id="inventory" className="public-section bg-[#F6F6F6]">
       <div className="public-container">
         <div
           className="mb-10 grid gap-6 sm:mb-14 lg:grid-cols-12 lg:items-end"
           data-reveal="fade-up"
         >
           <div className="lg:col-span-7">
-            <span className="public-eyebrow text-[#006aff]">Cara Kerja</span>
             <h2 className="public-h2 mt-4 max-w-2xl">
               Journey Bisnis Teratur.Id Made Simple!
             </h2>
@@ -48,14 +47,14 @@ export const WorkflowSection: React.FC = () => {
               data-reveal-delay={String(index * 90)}
               className={`flex min-h-[19rem] flex-col rounded-[1.75rem] p-6 transition-[background-color,border-color,box-shadow,translate] duration-500 ease-out hover:-translate-y-1.5 sm:p-8 ${
                 step.active
-                  ? "bg-[#030303] text-white shadow-[0_28px_60px_rgba(0,0,0,0.18)]"
-                  : "border border-black/10 bg-white text-[#030303] hover:shadow-[0_22px_48px_rgba(0,0,0,0.08)]"
+                  ? "bg-[#0A0A0A] text-white shadow-[0_28px_60px_rgba(10, 10, 10,0.18)]"
+                  : "border border-[#0A0A0A]/10 bg-white text-[#0A0A0A] hover:shadow-[0_22px_48px_rgba(10, 10, 10,0.08)]"
               }`}
             >
               <div className="flex items-start justify-between gap-4">
                 <span
                   className={`public-display text-[4.2rem] leading-[0.8] ${
-                    step.active ? "text-[#84c163]" : "text-black/15"
+                    step.active ? "text-[#48C92B]" : "text-[#0A0A0A]/15"
                   }`}
                 >
                   0{index + 1}
@@ -63,8 +62,8 @@ export const WorkflowSection: React.FC = () => {
                 <span
                   className={`flex h-10 w-10 items-center justify-center rounded-full border ${
                     step.active
-                      ? "border-white/15 bg-white/10 text-[#84c163]"
-                      : "border-black/10 bg-[#f7f6f5] text-[#030303]"
+                      ? "border-white/15 bg-white/10 text-[#48C92B]"
+                      : "border-[#0A0A0A]/10 bg-[#F6F6F6] text-[#0A0A0A]"
                   }`}
                 >
                   <Zap className="h-4 w-4" />
@@ -77,7 +76,7 @@ export const WorkflowSection: React.FC = () => {
                 </h3>
                 <p
                   className={`mt-3 text-[0.86rem] leading-relaxed ${
-                    step.active ? "text-white/65" : "text-[#5f5f5f]"
+                    step.active ? "text-white/65" : "text-[#525252]"
                   }`}
                 >
                   {step.desc}

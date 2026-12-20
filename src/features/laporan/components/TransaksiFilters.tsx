@@ -21,11 +21,11 @@ export const TransaksiFilters: React.FC<TransaksiFiltersProps> = ({
 }) => (
   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
     <Input
-      prefix={<Search className="w-4 h-4 text-[#94A3B8]" />}
+      prefix={<Search className="w-4 h-4 text-[#525252]" />}
       placeholder="Cari no nota, kasir, atau menu..."
       value={search}
       onChange={(e) => onSearchChange(e.target.value)}
-      className="rounded-xl border-[#E9EDF3]"
+      className="rounded-xl border-[#E2E2E2]"
       allowClear
     />
 

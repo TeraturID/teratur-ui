@@ -24,8 +24,8 @@ export const NavbarActions: React.FC<NavbarActionsProps> = ({
       onClick={onNavigate}
       className={`inline-flex h-10 items-center justify-center rounded-full px-4 text-[14px] font-medium leading-none transition-[background-color,color,transform] duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current motion-reduce:transform-none motion-reduce:transition-none ${
         transparent
-          ? "bg-white text-[#030303] hover:bg-white/90"
-          : "bg-[#030303] text-white hover:bg-[#252525]"
+          ? "bg-white text-[#0A0A0A] hover:bg-white/90"
+          : "bg-[#0A0A0A] text-white hover:bg-[#262626]"
       }`}
     >
       Coba Gratis

@@ -26,7 +26,7 @@ const NavbarContent: React.FC<{ pathname: string }> = ({ pathname }) => {
       className={`fixed inset-x-0 top-0 z-[70] border-b transition-[background-color,border-color,box-shadow,color,height] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none ${
         nav.isTransparent
           ? "border-transparent bg-transparent text-white"
-          : "border-black/10 bg-white/95 text-[#030303] shadow-[0_1px_0_rgba(3,3,3,0.04)] backdrop-blur-md"
+          : "border-[#0A0A0A]/10 bg-white/95 text-[#0A0A0A] shadow-[0_1px_0_rgba(10, 10, 10,0.04)] backdrop-blur-md"
       }`}
     >
       <div

@@ -17,11 +17,11 @@ export const HelpFaqSection: React.FC<HelpFaqSectionProps> = ({
   filteredFAQ,
 }) => {
   return (
-    <div className="bg-white p-6 rounded-2xl border border-[#E9EDF3] shadow-sm space-y-5">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+    <div className="bg-white p-6 rounded-2xl border border-[#E2E2E2] shadow-sm space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E2E2E2] pb-4">
         <div className="flex items-center gap-2">
-          <HelpCircle className="w-5 h-5 text-[#84C163]" />
-          <h2 className="text-base font-extrabold text-[#1E293B]">
+          <HelpCircle className="w-5 h-5 text-[#1D7F0E]" />
+          <h2 className="text-base font-extrabold text-[#0A0A0A]">
             Pertanyaan Sering Diajukan (FAQ)
           </h2>
         </div>
@@ -39,8 +39,8 @@ export const HelpFaqSection: React.FC<HelpFaqSectionProps> = ({
               onClick={() => onSelectCategory(cat)}
               className={`px-3 py-1 text-xs font-bold rounded-full transition-[color,background-color,translate,scale] duration-200 active:scale-95 ${
                 selectedCategory === cat
-                  ? "bg-[#337DBC] text-white shadow-sm"
-                  : "bg-slate-100 text-[#64748B] hover:bg-slate-200"
+                  ? "bg-[#0066FF] text-white shadow-sm"
+                  : "bg-[#F6F6F6] text-[#525252] hover:bg-[#E2E2E2]"
               }`}
             >
               {cat === "All" ? "Semua FAQ" : cat}
@@ -54,10 +54,10 @@ export const HelpFaqSection: React.FC<HelpFaqSectionProps> = ({
           {filteredFAQ.map((faq) => (
             <div
               key={faq.id}
-              className="border border-[#E9EDF3] rounded-xl overflow-hidden"
+              className="border border-[#E2E2E2] rounded-xl overflow-hidden"
             >
               <details className="group">
-                <summary className="flex items-center justify-between p-4 cursor-pointer bg-[#F8FAFC] group-open:bg-white transition-colors duration-200 select-none">
+                <summary className="flex items-center justify-between p-4 cursor-pointer bg-[#F6F6F6] group-open:bg-white transition-colors duration-200 select-none">
                   <div className="flex items-center gap-3 pr-2">
                     <Tag
                       color="blue"
@@ -65,13 +65,13 @@ export const HelpFaqSection: React.FC<HelpFaqSectionProps> = ({
                     >
                       {faq.category}
                     </Tag>
-                    <span className="text-xs font-extrabold text-[#1E293B] group-open:text-[#337DBC] transition-colors duration-200">
+                    <span className="text-xs font-extrabold text-[#0A0A0A] group-open:text-[#0066FF] transition-colors duration-200">
                       {faq.question}
                     </span>
                   </div>
-                  <ChevronDown className="w-4 h-4 text-[#94A3B8] group-open:rotate-180 transition-transform duration-200 shrink-0" />
+                  <ChevronDown className="w-4 h-4 text-[#525252] group-open:rotate-180 transition-transform duration-200 shrink-0" />
                 </summary>
-                <div className="p-4 text-xs text-[#64748B] leading-relaxed border-t border-[#E9EDF3] bg-white">
+                <div className="p-4 text-xs text-[#525252] leading-relaxed border-t border-[#E2E2E2] bg-white">
                   {faq.answer}
                 </div>
               </details>
@@ -79,7 +79,7 @@ export const HelpFaqSection: React.FC<HelpFaqSectionProps> = ({
           ))}
         </div>
       ) : (
-        <div className="text-center py-8 text-[#94A3B8] text-xs">
+        <div className="text-center py-8 text-[#525252] text-xs">
           Tidak ada FAQ yang cocok dengan kata kunci "{search}". Coba kata kunci
           lain atau hubungi CS via WhatsApp.
         </div>

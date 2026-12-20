@@ -9,13 +9,13 @@ export const SidebarHeaderStyles: React.FC = () => (
       scale: 0.96;
     }
     .teratur-header-btn:hover {
-      color: #337DBC !important;
-      background-color: rgba(51, 125, 188, 0.08) !important;
+      color: #0066FF !important;
+      background-color: rgba(0, 102, 255, 0.08) !important;
     }
     .teratur-profile-menu .ant-dropdown-menu {
       padding: 6px !important;
       border-radius: 12px !important;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.08) !important;
+      box-shadow: 0 10px 25px rgba(10, 10, 10,0.08) !important;
       transform-origin: top right;
       animation: headerPopIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
@@ -26,20 +26,20 @@ export const SidebarHeaderStyles: React.FC = () => (
     .teratur-profile-menu .ant-dropdown-menu-item {
       border-radius: 6px !important;
       padding: 6px 12px !important;
-      color: #64748B !important;
+      color: #525252 !important;
     }
     .teratur-profile-menu .ant-dropdown-menu-item:hover:not(.ant-dropdown-menu-item-danger) {
-      background-color: #F6FAF7 !important;
-      color: #000000 !important;
+      background-color: #F6F6F6 !important;
+      color: #0A0A0A !important;
     }
     .teratur-profile-menu .ant-dropdown-menu-item:hover:not(.ant-dropdown-menu-item-danger) .anticon {
-      color: #337DBC !important;
+      color: #0066FF !important;
     }
     .notif-overlay {
       position: fixed;
       inset: 0;
       z-index: 1200;
-      background: rgba(0,0,0,0.25);
+      background: rgba(10, 10, 10,0.25);
       backdrop-filter: blur(2px);
       animation: fadeInOverlay 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -54,9 +54,9 @@ export const SidebarHeaderStyles: React.FC = () => (
       height: 100vh;
       width: 380px;
       max-width: 100vw;
-      background: #fff;
+      background: #FFFFFF;
       z-index: 1300;
-      box-shadow: -8px 0 32px rgba(0,0,0,0.12);
+      box-shadow: -8px 0 32px rgba(10, 10, 10,0.12);
       display: flex;
       flex-direction: column;
       animation: slideInPanel 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -73,13 +73,13 @@ export const SidebarHeaderStyles: React.FC = () => (
       align-items: flex-start;
       gap: 12px;
       padding: 14px 20px;
-      border-bottom: 1px solid #F1F5F9;
+      border-bottom: 1px solid #F6F6F6;
       cursor: pointer;
       transition: background 0.2s cubic-bezier(0.22, 1, 0.36, 1);
       position: relative;
     }
-    .notif-item:hover { background: #F8FAFC; }
-    .notif-item.unread { background: #FAFCFF; }
+    .notif-item:hover { background: #F6F6F6; }
+    .notif-item.unread { background: #EBF3FF; }
     .notif-item.unread::before {
       content: '';
       position: absolute;
@@ -87,14 +87,14 @@ export const SidebarHeaderStyles: React.FC = () => (
       top: 0;
       bottom: 0;
       width: 3px;
-      background: linear-gradient(180deg, #337DBC, #63B7B0);
+      background: linear-gradient(180deg, #0066FF, #0052CC);
       border-radius: 0 2px 2px 0;
     }
     .notif-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #337DBC;
+      background: #0066FF;
       flex-shrink: 0;
       margin-top: 6px;
     }
@@ -106,14 +106,14 @@ export const SidebarHeaderStyles: React.FC = () => (
       height: 18px;
       border-radius: 9px;
       background: #EF4444;
-      color: #fff;
+      color: #FFFFFF;
       font-size: 10px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 0 4px;
-      border: 2px solid #fff;
+      border: 2px solid #FFFFFF;
       line-height: 1;
     }
   `}</style>

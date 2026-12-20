@@ -12,9 +12,9 @@ export const BlogPostMeta: React.FC<BlogPostMetaProps> = ({
   showDate = false,
 }) => {
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[0.7rem] font-medium text-[#8a8a8a]">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[0.7rem] font-medium text-[#A3A3A3]">
       <span className="flex items-center gap-1.5">
-        <User className="h-3.5 w-3.5 text-[#006aff]" />
+        <User className="h-3.5 w-3.5 text-[#0066FF]" />
         {post.author}
       </span>
       <span className="flex items-center gap-1.5">
@@ -23,7 +23,7 @@ export const BlogPostMeta: React.FC<BlogPostMetaProps> = ({
       </span>
       {showDate && (
         <>
-          <span className="hidden h-1 w-1 rounded-full bg-black/20 sm:block" />
+          <span className="hidden h-1 w-1 rounded-full bg-[#0A0A0A]/20 sm:block" />
           <span>{post.date}</span>
         </>
       )}

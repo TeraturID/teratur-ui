@@ -22,8 +22,8 @@ export const OpnameTable: React.FC<OpnameTableProps> = ({
       key: "namaBarang",
       render: (nama: string, record: StockOpnameItem) => (
         <div>
-          <div className="font-bold text-xs text-[#1E293B]">{nama}</div>
-          <div className="text-[10px] text-[#94A3B8] font-mono">
+          <div className="font-bold text-xs text-[#0A0A0A]">{nama}</div>
+          <div className="text-[10px] text-[#525252] font-mono">
             {record.kodeBarang} • {record.tanggal}
           </div>
         </div>
@@ -34,13 +34,13 @@ export const OpnameTable: React.FC<OpnameTableProps> = ({
       key: "stok",
       render: (_: unknown, record: StockOpnameItem) => (
         <div className="text-xs space-y-0.5">
-          <div className="text-[#64748B]">
+          <div className="text-[#525252]">
             Sistem:{" "}
             <span className="font-semibold">
               {record.stokSistem} {record.satuan}
             </span>
           </div>
-          <div className="text-[#1E293B]">
+          <div className="text-[#0A0A0A]">
             Fisik:{" "}
             <span className="font-bold">
               {record.stokFisik} {record.satuan}
@@ -60,7 +60,7 @@ export const OpnameTable: React.FC<OpnameTableProps> = ({
             className={`text-xs font-black px-2 py-0.5 rounded-md ${
               isMinus
                 ? "bg-red-50 text-red-600"
-                : "bg-emerald-50 text-emerald-600"
+                : "bg-[#ECFAE9] text-[#1D7F0E]"
             }`}
           >
             {s > 0 ? `+${s}` : s} {record.satuan}
@@ -73,7 +73,7 @@ export const OpnameTable: React.FC<OpnameTableProps> = ({
       dataIndex: "keterangan",
       key: "keterangan",
       render: (k: string) => (
-        <span className="text-xs text-[#64748B] italic">{k}</span>
+        <span className="text-xs text-[#525252] italic">{k}</span>
       ),
     },
     {
@@ -98,21 +98,21 @@ export const OpnameTable: React.FC<OpnameTableProps> = ({
             <>
               <button
                 onClick={() => onApprove(record)}
-                className="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs rounded-lg flex items-center gap-1 transition cursor-pointer"
+                className="px-2.5 py-1 bg-[#ECFAE9] hover:bg-[#ECFAE9] text-[#1D7F0E] font-bold text-xs rounded-lg flex items-center gap-1 transition cursor-pointer"
                 title="Setujui Selisih Opname"
               >
                 <Check className="w-3.5 h-3.5" /> Setujui
               </button>
               <button
                 onClick={() => onReaudit(record)}
-                className="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs rounded-lg flex items-center gap-1 transition cursor-pointer"
+                className="px-2 py-1 bg-[#F6F6F6] hover:bg-[#E2E2E2] text-[#525252] font-bold text-xs rounded-lg flex items-center gap-1 transition cursor-pointer"
                 title="Re-audit"
               >
                 Ulang
               </button>
             </>
           ) : (
-            <span className="text-xs text-emerald-600 font-semibold flex items-center gap-1">
+            <span className="text-xs text-[#1D7F0E] font-semibold flex items-center gap-1">
               <Check className="w-3.5 h-3.5" /> Disetujui
             </span>
           )}

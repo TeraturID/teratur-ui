@@ -18,9 +18,9 @@ export const PosStockMonitor: React.FC<PosStockMonitorProps> = ({
   logs,
 }) => {
   return (
-    <div className="min-w-0 space-y-4 rounded-2xl border border-white/10 bg-[#080808] p-4 sm:p-5 lg:col-span-7">
+    <div className="min-w-0 space-y-4 rounded-2xl border border-white/10 bg-[#0A0A0A] p-4 sm:p-5 lg:col-span-7">
       <div className="flex flex-wrap items-center justify-between gap-2 text-[0.7rem]">
-        <span className="flex items-center gap-1.5 font-bold tracking-[0.06em] text-[#84c163]">
+        <span className="flex items-center gap-1.5 font-bold tracking-[0.06em] text-[#48C92B]">
           <Cpu className="h-3.5 w-3.5" /> INVENTORY LIVE MONITOR
         </span>
         <span className="rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-1 font-mono text-[0.62rem] text-white/70">
@@ -39,15 +39,15 @@ export const PosStockMonitor: React.FC<PosStockMonitorProps> = ({
         <StockBar
           label="Susu UHT Fresh"
           valueText={`${currentStock.susu}ml / ${INITIAL_STOCK.susu}ml`}
-          valueClass="text-[#a8d88f]"
-          barClass="bg-[#84c163]"
+          valueClass="text-[#48C92B]"
+          barClass="bg-[#48C92B]"
           percentage={(currentStock.susu / INITIAL_STOCK.susu) * 100}
         />
         <StockBar
           label="Bubuk Matcha Grade A"
           valueText={`${currentStock.matcha}g / ${INITIAL_STOCK.matcha}g`}
-          valueClass="text-teal-300"
-          barClass="bg-teal-400"
+          valueClass="text-[#EBF3FF]"
+          barClass="bg-[#0066FF]"
           percentage={(currentStock.matcha / INITIAL_STOCK.matcha) * 100}
         />
       </div>
@@ -60,7 +60,7 @@ export const PosStockMonitor: React.FC<PosStockMonitorProps> = ({
               logMsg.includes("⚠️")
                 ? "text-rose-300"
                 : logMsg.includes("✅")
-                  ? "text-[#a8d88f]"
+                  ? "text-[#48C92B]"
                   : "text-white/45"
             }
           >

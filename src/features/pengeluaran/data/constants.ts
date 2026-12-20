@@ -19,14 +19,14 @@ export const KATEGORI_COLORS: Record<
   KategoriPengeluaran,
   { bg: string; text: string }
 > = {
-  "Bahan Baku": { bg: "bg-[#EFF6FF]", text: "text-[#1E40AF]" },
-  "Kemasan & Packaging": { bg: "bg-[#F0FDF4]", text: "text-[#166534]" },
+  "Bahan Baku": { bg: "bg-[#EBF3FF]", text: "text-[#0052CC]" },
+  "Kemasan & Packaging": { bg: "bg-[#ECFAE9]", text: "text-[#1D7F0E]" },
   "Biaya Operasional": { bg: "bg-[#FEF3C7]", text: "text-[#92400E]" },
-  "Gaji & Upah": { bg: "bg-[#F5F3FF]", text: "text-[#6D28D9]" },
+  "Gaji & Upah": { bg: "bg-[#EBF3FF]", text: "text-[#0052CC]" },
   "Utilitas (Listrik/Air/Gas)": { bg: "bg-[#FFF7ED]", text: "text-[#C2410C]" },
-  "Peralatan & Inventaris": { bg: "bg-[#F0F9FF]", text: "text-[#0369A1]" },
-  "Transportasi & Logistik": { bg: "bg-[#FDF4FF]", text: "text-[#7E22CE]" },
-  "Lain-lain": { bg: "bg-[#F8FAFC]", text: "text-[#475569]" },
+  "Peralatan & Inventaris": { bg: "bg-[#EBF3FF]", text: "text-[#0052CC]" },
+  "Transportasi & Logistik": { bg: "bg-[#EBF3FF]", text: "text-[#0052CC]" },
+  "Lain-lain": { bg: "bg-[#F6F6F6]", text: "text-[#525252]" },
 };
 
 export const rupiah = (val: number) => "Rp " + val.toLocaleString("id-ID");

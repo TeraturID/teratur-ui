@@ -30,11 +30,11 @@ export const VideoPlayerControls: React.FC<VideoPlayerControlsProps> = ({
   } = player;
 
   return (
-    <div className="relative z-20 bg-gradient-to-t from-black via-black/90 to-transparent px-3.5 sm:px-7 pb-3 sm:pb-6 pt-4 sm:pt-6 space-y-2.5 sm:space-y-3 shrink-0">
+    <div className="relative z-20 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/90 to-transparent px-3.5 sm:px-7 pb-3 sm:pb-6 pt-4 sm:pt-6 space-y-2.5 sm:space-y-3 shrink-0">
       <div className="flex items-center gap-2 sm:gap-3">
         <span
           id="video-time-current"
-          className="text-[10px] sm:text-[11px] font-mono text-neutral-300 w-9 sm:w-10 text-right"
+          className="text-[10px] sm:text-[11px] font-mono text-[#A3A3A3] w-9 sm:w-10 text-right"
         >
           {formatTime(currentTime)}
         </span>
@@ -46,18 +46,18 @@ export const VideoPlayerControls: React.FC<VideoPlayerControlsProps> = ({
         >
           <div
             id="video-scrubber-fill"
-            className="h-full bg-[#84C163] rounded-full transition-[width] duration-150"
+            className="h-full bg-[#48C92B] rounded-full transition-[width] duration-150"
             style={{ width: `${progressPercent}%` }}
           />
           <div
             id="video-scrubber-dot"
-            className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-white shadow-md shadow-black/50 scale-90 group-hover:scale-125 transition-transform"
+            className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-white shadow-md shadow-[#0A0A0A]/50 scale-90 group-hover:scale-125 transition-transform"
             style={{ left: `${progressPercent}%` }}
           />
         </div>
         <span
           id="video-time-total"
-          className="text-[10px] sm:text-[11px] font-mono text-neutral-400 w-9 sm:w-10"
+          className="text-[10px] sm:text-[11px] font-mono text-[#A3A3A3] w-9 sm:w-10"
         >
           {formatTime(TOTAL_DURATION)}
         </span>
@@ -69,7 +69,7 @@ export const VideoPlayerControls: React.FC<VideoPlayerControlsProps> = ({
             id="btn-toggle-play"
             onClick={toggleActivePlayback}
             aria-label="Play atau Pause"
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white text-neutral-900 hover:bg-neutral-200 flex items-center justify-center transition-colors cursor-pointer shadow-md"
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white text-[#0A0A0A] hover:bg-[#E2E2E2] flex items-center justify-center transition-colors cursor-pointer shadow-md"
           >
             {isPlaying ? (
               <Pause className="w-3.5 h-3.5 fill-current" />
@@ -98,7 +98,7 @@ export const VideoPlayerControls: React.FC<VideoPlayerControlsProps> = ({
             value={isMuted ? 0 : volume}
             onChange={(e) => setVolumeValue(Number(e.target.value))}
             aria-label="Volume"
-            className="hidden sm:block w-16 sm:w-20 accent-[#84C163] cursor-pointer h-1 bg-white/25 rounded-lg"
+            className="hidden sm:block w-16 sm:w-20 accent-[#48C92B] cursor-pointer h-1 bg-white/25 rounded-lg"
           />
         </div>
 
@@ -112,8 +112,8 @@ export const VideoPlayerControls: React.FC<VideoPlayerControlsProps> = ({
                 data-chapter={idx}
                 className={`chapter-pill px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold transition-all cursor-pointer shrink-0 ${
                   isSelected
-                    ? "bg-white text-neutral-900 shadow-md font-bold scale-105"
-                    : "bg-white/10 text-neutral-300 hover:bg-white/20"
+                    ? "bg-white text-[#0A0A0A] shadow-md font-bold scale-105"
+                    : "bg-white/10 text-[#A3A3A3] hover:bg-white/20"
                 }`}
               >
                 {chap.pillTitle}

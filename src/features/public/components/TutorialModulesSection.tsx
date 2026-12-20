@@ -9,15 +9,15 @@ export const TutorialModulesSection: React.FC = () => {
     <section className="public-section bg-white">
       <div className="public-container">
         <div
-          className="relative overflow-hidden rounded-[2rem] bg-[#030303] p-6 text-white sm:p-10 lg:p-12"
+          className="relative overflow-hidden rounded-[2rem] bg-[#0A0A0A] p-6 text-white sm:p-10 lg:p-12"
           data-reveal="fade-up"
         >
           <div className="site-dot-grid pointer-events-none absolute inset-0 opacity-15" />
-          <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-[#006aff]/25 blur-[100px]" />
+          <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-[#0066FF]/25 blur-[100px]" />
 
           <div className="relative flex flex-col gap-5 border-b border-white/10 pb-7 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <span className="public-eyebrow text-[#84c163]">
+              <span className="public-eyebrow text-[#48C92B]">
                 Kurikulum Sistem Teratur
               </span>
               <h2 className="public-h2 mt-3 max-w-2xl text-white">
@@ -26,7 +26,7 @@ export const TutorialModulesSection: React.FC = () => {
             </div>
             <Link
               to={ROUTES.BANTUAN}
-              className="site-link shrink-0 text-[#84c163] hover:text-white"
+              className="site-link shrink-0 text-[#48C92B] hover:text-white"
             >
               <span>Lihat Dokumentasi &amp; Tanya Jawab</span>
               <ArrowRight className="h-4 w-4" />
@@ -41,9 +41,9 @@ export const TutorialModulesSection: React.FC = () => {
                   key={mod.title}
                   data-reveal="fade-up"
                   data-reveal-delay={String((index % 2) * 80)}
-                  className="flex items-start gap-4 rounded-[1.4rem] border border-white/10 bg-white/[0.04] p-5 transition-[background-color,border-color,transform] duration-500 hover:-translate-y-0.5 hover:border-[#84c163]/30 hover:bg-white/[0.07] sm:p-6"
+                  className="flex items-start gap-4 rounded-[1.4rem] border border-white/10 bg-white/[0.04] p-5 transition-[background-color,border-color,transform] duration-500 hover:-translate-y-0.5 hover:border-[#48C92B]/30 hover:bg-white/[0.07] sm:p-6"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#84c163]/15 text-[#84c163]">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#48C92B]/15 text-[#48C92B]">
                     <IconComp className="h-5 w-5" />
                   </span>
                   <span>
@@ -61,7 +61,7 @@ export const TutorialModulesSection: React.FC = () => {
 
           <div className="relative mt-8 flex flex-col items-start justify-between gap-5 border-t border-white/10 pt-7 sm:flex-row sm:items-center">
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-[#84c163]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-[#48C92B]">
                 <Headphones className="h-4 w-4" />
               </span>
               <p className="max-w-md text-[0.82rem] leading-snug text-white/65">

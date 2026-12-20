@@ -15,14 +15,14 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
   children,
   action,
 }) => (
-  <div className="bg-white rounded-2xl border border-[#E9EDF3] shadow-sm overflow-hidden">
-    <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-[#F1F5F9]">
+  <div className="bg-white rounded-2xl border border-[#E2E2E2] shadow-sm overflow-hidden">
+    <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-[#F6F6F6]">
       <div className="flex items-center gap-3">
-        <div className="p-2 bg-[#F8FAFC] rounded-xl text-[#337DBC]">{icon}</div>
+        <div className="p-2 bg-[#F6F6F6] rounded-xl text-[#0066FF]">{icon}</div>
         <div>
-          <h3 className="text-sm font-bold text-[#1E293B]">{title}</h3>
+          <h3 className="text-sm font-bold text-[#0A0A0A]">{title}</h3>
           {subtitle && (
-            <p className="text-xs text-[#94A3B8] mt-0.5">{subtitle}</p>
+            <p className="text-xs text-[#525252] mt-0.5">{subtitle}</p>
           )}
         </div>
       </div>

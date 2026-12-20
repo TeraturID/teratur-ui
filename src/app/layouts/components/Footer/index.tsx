@@ -7,7 +7,7 @@ import { FooterBottomBar } from "./FooterBottomBar";
 
 export const Footer: React.FC = () => {
   return (
-    <footer id="contact" className="bg-[#030303] text-white">
+    <footer id="contact" className="bg-[#0A0A0A] text-white">
       <div className="public-container pb-8 pt-16 sm:pt-24">
         <FooterNewsletter />
 

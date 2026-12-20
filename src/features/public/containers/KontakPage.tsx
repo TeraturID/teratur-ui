@@ -16,9 +16,9 @@ export const KontakPage: React.FC = () => {
         path={ROUTES.KONTAK}
       />
 
-      <section className="relative overflow-hidden bg-[#030303] text-white">
+      <section className="relative overflow-hidden bg-[#0A0A0A] text-white">
         <div className="site-dot-grid pointer-events-none absolute inset-0 opacity-15" />
-        <div className="pointer-events-none absolute -right-24 top-0 h-[30rem] w-[30rem] rounded-full bg-[#006aff]/25 blur-[130px]" />
+        <div className="pointer-events-none absolute -right-24 top-0 h-[30rem] w-[30rem] rounded-full bg-[#0066FF]/25 blur-[130px]" />
 
         <div className="public-container relative pb-[clamp(9rem,16vw,12rem)] pt-[7.5rem] sm:pt-[8.5rem]">
           <nav
@@ -39,12 +39,12 @@ export const KontakPage: React.FC = () => {
             className="mt-8 max-w-3xl"
             data-reveal="fade-up"
           >
-            <span className="motion-hero motion-hero-1 inline-flex items-center rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 public-eyebrow text-[#84c163]">
+            <span className="motion-hero motion-hero-1 inline-flex items-center rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 public-eyebrow text-[#48C92B]">
               Layanan Pelanggan TERATUR
             </span>
             <h1 className="motion-hero motion-hero-2 public-h1-page mt-5 text-white">
               Ada Pertanyaan?{" "}
-              <span className="block text-[#84c163]">
+              <span className="block text-[#48C92B]">
                 Tim Kami Siap Membantu
               </span>
             </h1>
@@ -59,7 +59,7 @@ export const KontakPage: React.FC = () => {
       <section className="bg-white pb-[clamp(4rem,7vw,7rem)]">
         <div className="public-container relative -mt-[clamp(5.5rem,11vw,8.5rem)]">
           <div
-            className="grid grid-cols-1 gap-3 rounded-[2rem] border border-black/10 bg-[#f7f6f5] p-3 shadow-[0_30px_80px_rgba(3,3,3,0.12)] lg:grid-cols-12 lg:p-4"
+            className="grid grid-cols-1 gap-3 rounded-[2rem] border border-[#0A0A0A]/10 bg-[#F6F6F6] p-3 shadow-[0_30px_80px_rgba(10, 10, 10,0.12)] lg:grid-cols-12 lg:p-4"
             data-reveal="fade-up"
           >
             <ContactInfoPanel />

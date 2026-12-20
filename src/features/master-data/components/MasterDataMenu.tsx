@@ -10,6 +10,12 @@ export const MasterDataMenu: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {masterDataMenuItems.map((item) => {
             const Icon = item.Icon;
+            const iconTone =
+              item.key === "produk" ||
+              item.key === "suppliers" ||
+              item.key === "warehouses"
+                ? "text-[#0A0A0A]"
+                : "text-white";
             return (
               <a
                 key={item.key}
@@ -41,7 +47,7 @@ export const MasterDataMenu: React.FC = () => {
                   />
                   <div
                     className={`
-                    relative w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-2xl flex items-center justify-center text-white
+                    relative w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-2xl flex items-center justify-center ${iconTone}
                     ${item.styles.iconBg} shadow-md group-hover:shadow-xl transition-all duration-300
                     group-hover:rotate-6 group-hover:scale-105
                   `}
@@ -51,12 +57,12 @@ export const MasterDataMenu: React.FC = () => {
                 </div>
 
                 {/* Judul Kartu */}
-                <h3 className="text-lg sm:text-xl font-bold text-[#1E293B] mb-2 sm:mb-3 tracking-tight z-10">
+                <h3 className="text-lg sm:text-xl font-bold text-[#0A0A0A] mb-2 sm:mb-3 tracking-tight z-10">
                   {item.title}
                 </h3>
 
                 {/* Deskripsi */}
-                <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed mb-6 grow px-1 sm:px-2 z-10">
+                <p className="text-xs sm:text-sm text-[#525252] leading-relaxed mb-6 grow px-1 sm:px-2 z-10">
                   {item.description}
                 </p>
 

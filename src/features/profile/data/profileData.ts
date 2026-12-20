@@ -26,7 +26,7 @@ export const initNotif: NotifSetting = {
 };
 
 export const PAKET_STYLE: Record<BisnisProfile["paket"], { bg: string; text: string; border: string; label: string }> = {
-  Starter: { bg: "bg-slate-100", text: "text-slate-600", border: "border-slate-300", label: "🌱 Starter" },
-  Pro: { bg: "bg-[#E8F5E9]", text: "text-[#2E7D32]", border: "border-[#84C163]", label: "⚡ Pro" },
-  Enterprise: { bg: "bg-[#EFF6FF]", text: "text-[#1E40AF]", border: "border-[#337DBC]", label: "🚀 Enterprise" },
+  Starter: { bg: "bg-[#F6F6F6]", text: "text-[#525252]", border: "border-[#E2E2E2]", label: "🌱 Starter" },
+  Pro: { bg: "bg-[#ECFAE9]", text: "text-[#1D7F0E]", border: "border-[#48C92B]", label: "⚡ Pro" },
+  Enterprise: { bg: "bg-[#EBF3FF]", text: "text-[#0052CC]", border: "border-[#0066FF]", label: "🚀 Enterprise" },
 };

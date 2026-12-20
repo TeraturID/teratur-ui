@@ -16,49 +16,49 @@ export const DashboardRecentTransactionsCard: React.FC<
   const navigate = useNavigate();
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between overflow-hidden">
-      <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
+    <div className="bg-white rounded-2xl border border-[#E2E2E2]/80 shadow-sm flex flex-col justify-between overflow-hidden">
+      <div className="p-4 sm:p-5 border-b border-[#E2E2E2] flex items-center justify-between">
         <div>
-          <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-400">
+          <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#525252]">
             Live Stream Kasir
           </h2>
-          <p className="text-base font-extrabold text-slate-900 mt-0.5">
+          <p className="text-base font-extrabold text-[#0A0A0A] mt-0.5">
             Aktivitas Penjualan Real-Time
           </p>
         </div>
         <button
           onClick={() => navigate(ROUTES.DASHBOARD.LAPORAN_TRANSAKSI)}
-          className="text-xs font-bold text-[#337DBC] flex items-center gap-0.5 hover:underline cursor-pointer"
+          className="text-xs font-bold text-[#0066FF] flex items-center gap-0.5 hover:underline cursor-pointer"
         >
           Semua <ArrowUpRight className="w-3.5 h-3.5" />
         </button>
       </div>
 
-      <div className="divide-y divide-slate-100 flex-1">
+      <div className="divide-y divide-[#E2E2E2] flex-1">
         {recentTransactions.map((trx) => (
           <div
             key={trx.id}
-            className="p-3.5 hover:bg-slate-50/70 transition-colors space-y-1"
+            className="p-3.5 hover:bg-[#F6F6F6]/70 transition-colors space-y-1"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-slate-400">
+              <span className="text-[11px] font-bold text-[#525252]">
                 {trx.id}
               </span>
-              <span className="text-xs font-black text-slate-900">
+              <span className="text-xs font-black text-[#0A0A0A]">
                 {formatRupiah(trx.total)}
               </span>
             </div>
-            <div className="text-xs font-bold text-slate-800 line-clamp-1">
+            <div className="text-xs font-bold text-[#0A0A0A] line-clamp-1">
               {trx.items}
             </div>
-            <div className="flex items-center justify-between text-[10px] text-slate-500 pt-0.5">
+            <div className="flex items-center justify-between text-[10px] text-[#525252] pt-0.5">
               <span className="flex items-center gap-1">
                 <span
                   className={`w-1.5 h-1.5 rounded-full ${
                     trx.paymentMethod === "QRIS" ||
                     trx.paymentMethod === "TRANSFER"
-                      ? "bg-[#337DBC]"
-                      : "bg-[#84C163]"
+                      ? "bg-[#0066FF]"
+                      : "bg-[#48C92B]"
                   }`}
                 />
                 {trx.paymentMethod}
@@ -69,14 +69,14 @@ export const DashboardRecentTransactionsCard: React.FC<
         ))}
       </div>
 
-      <div className="p-3 bg-slate-50 border-t border-slate-100 text-center">
+      <div className="p-3 bg-[#F6F6F6] border-t border-[#E2E2E2] text-center">
         <button
           onClick={() =>
             toast.success(
               "Sistem kasir tersinkronisasi otomatis dengan cloud database",
             )
           }
-          className="text-xs font-bold text-[#337DBC] hover:underline cursor-pointer"
+          className="text-xs font-bold text-[#0066FF] hover:underline cursor-pointer"
         >
           + Refresh Antrian Kasir
         </button>

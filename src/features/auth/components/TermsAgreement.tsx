@@ -11,7 +11,7 @@ interface TermsAgreementProps {
 }
 
 const linkClass =
-  "rounded-sm font-medium text-[#030303] underline decoration-[#030303] underline-offset-2 transition-opacity duration-200 hover:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#030303] motion-reduce:transition-none";
+  "rounded-sm font-medium text-[#0A0A0A] underline decoration-[#0A0A0A] underline-offset-2 transition-opacity duration-200 hover:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] motion-reduce:transition-none";
 
 export const TermsAgreement: React.FC<TermsAgreementProps> = ({
   formData,

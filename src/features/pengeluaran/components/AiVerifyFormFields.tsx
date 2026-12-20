@@ -25,7 +25,7 @@ export const AiVerifyFormFields: React.FC<AiVerifyFormFieldsProps> = ({
         <Form.Item
           name="tanggal"
           label={
-            <span className="text-xs font-bold text-[#1E293B] flex items-center gap-1">
+            <span className="text-xs font-bold text-[#0A0A0A] flex items-center gap-1">
               Tanggal Transaksi{" "}
               <Tag color="blue" className="text-[9px] m-0">
                 Auto-fill
@@ -40,9 +40,9 @@ export const AiVerifyFormFields: React.FC<AiVerifyFormFieldsProps> = ({
         <Form.Item
           name="kategori"
           label={
-            <span className="text-xs font-bold text-[#1E293B] flex items-center gap-1">
+            <span className="text-xs font-bold text-[#0A0A0A] flex items-center gap-1">
               Kategori{" "}
-              <Tag color="purple" className="text-[9px] m-0">
+              <Tag color="blue" className="text-[9px] m-0">
                 AI Suggest
               </Tag>
             </span>
@@ -62,7 +62,7 @@ export const AiVerifyFormFields: React.FC<AiVerifyFormFieldsProps> = ({
       <Form.Item
         name="namaBarang"
         label={
-          <span className="text-xs font-bold text-[#1E293B] flex items-center gap-1">
+          <span className="text-xs font-bold text-[#0A0A0A] flex items-center gap-1">
             Nama Barang / Deskripsi Pengeluaran{" "}
             <Tag color="blue" className="text-[9px] m-0">
               Auto-fill
@@ -77,7 +77,7 @@ export const AiVerifyFormFields: React.FC<AiVerifyFormFieldsProps> = ({
       <div className="grid grid-cols-3 gap-2">
         <Form.Item
           name="jumlah"
-          label={<span className="text-xs font-bold text-[#1E293B]">Qty</span>}
+          label={<span className="text-xs font-bold text-[#0A0A0A]">Qty</span>}
           rules={[{ required: true, message: "Wajib" }]}
         >
           <InputNumber className="w-full" min={1} />
@@ -85,7 +85,7 @@ export const AiVerifyFormFields: React.FC<AiVerifyFormFieldsProps> = ({
         <Form.Item
           name="satuan"
           label={
-            <span className="text-xs font-bold text-[#1E293B]">Satuan</span>
+            <span className="text-xs font-bold text-[#0A0A0A]">Satuan</span>
           }
           rules={[{ required: true, message: "Wajib" }]}
         >
@@ -94,7 +94,7 @@ export const AiVerifyFormFields: React.FC<AiVerifyFormFieldsProps> = ({
         <Form.Item
           name="hargaSatuan"
           label={
-            <span className="text-xs font-bold text-[#1E293B]">
+            <span className="text-xs font-bold text-[#0A0A0A]">
               Harga Satuan
             </span>
           }
@@ -104,16 +104,16 @@ export const AiVerifyFormFields: React.FC<AiVerifyFormFieldsProps> = ({
         </Form.Item>
       </div>
 
-      <div className="bg-[#EFF6FF] border border-[#BFDBFE] p-3 rounded-xl mb-3 flex items-center justify-between">
+      <div className="bg-[#EBF3FF] border border-[#EBF3FF] p-3 rounded-xl mb-3 flex items-center justify-between">
         <div>
-          <p className="text-[11px] text-[#1E40AF] font-bold">
+          <p className="text-[11px] text-[#0052CC] font-bold">
             Total Pembayaran Terverifikasi:
           </p>
-          <p className="text-[10px] text-[#60A5FA]">
+          <p className="text-[10px] text-[#0066FF]">
             Dihitung otomatis: Qty × Harga Satuan
           </p>
         </div>
-        <span className="text-lg font-black text-[#1D4ED8]">
+        <span className="text-lg font-black text-[#0052CC]">
           {rupiah(calcTotal)}
         </span>
       </div>
@@ -122,7 +122,7 @@ export const AiVerifyFormFields: React.FC<AiVerifyFormFieldsProps> = ({
         <Form.Item
           name="pemasok"
           label={
-            <span className="text-xs font-bold text-[#1E293B] flex items-center gap-1">
+            <span className="text-xs font-bold text-[#0A0A0A] flex items-center gap-1">
               Nama Toko / Pemasok{" "}
               <Tag color="blue" className="text-[9px] m-0">
                 Auto-fill
@@ -136,7 +136,7 @@ export const AiVerifyFormFields: React.FC<AiVerifyFormFieldsProps> = ({
         <Form.Item
           name="metodeBayar"
           label={
-            <span className="text-xs font-bold text-[#1E293B]">
+            <span className="text-xs font-bold text-[#0A0A0A]">
               Metode Pembayaran
             </span>
           }
@@ -154,7 +154,7 @@ export const AiVerifyFormFields: React.FC<AiVerifyFormFieldsProps> = ({
       <Form.Item
         name="catatan"
         label={
-          <span className="text-xs font-bold text-[#1E293B]">
+          <span className="text-xs font-bold text-[#0A0A0A]">
             Catatan Bukti AI
           </span>
         }

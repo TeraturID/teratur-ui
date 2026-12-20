@@ -57,12 +57,12 @@ export const HeaderRight: React.FC<HeaderRightProps> = ({
                 fontSize: isMobile ? "14px" : "16px",
                 width: isMobile ? 32 : 36,
                 height: isMobile ? 32 : 36,
-                color: "#64748B",
+                color: "#525252",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 borderRadius: "50%",
-                background: "#F8FAFC",
+                background: "#F6F6F6",
                 position: "relative",
               }}
               icon={
@@ -97,17 +97,17 @@ export const HeaderRight: React.FC<HeaderRightProps> = ({
               fontSize: isMobile ? "14px" : "16px",
               width: isMobile ? 32 : 36,
               height: isMobile ? 32 : 36,
-              color: "#64748B",
+              color: "#525252",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               borderRadius: "50%",
-              background: "#F8FAFC",
+              background: "#F6F6F6",
             }}
           />
         </Tooltip>
 
-        <div style={{ height: 20, width: 1, background: "#E2E8F0" }} />
+        <div style={{ height: 20, width: 1, background: "#E2E2E2" }} />
 
         <Dropdown
           menu={{ items: PROFILE_MENU_ITEMS, onClick: onProfileMenuClick }}
@@ -120,25 +120,25 @@ export const HeaderRight: React.FC<HeaderRightProps> = ({
             className={`
               flex items-center gap-1 cursor-pointer rounded-full transition-all duration-200 border bg-white group
               p-[2px] md:pr-2 
-              border-slate-200 hover:border-[#337DBC] hover:bg-[#337DBC]/5
+              border-[#E2E2E2] hover:border-[#0066FF] hover:bg-[#0066FF]/5
             `}
           >
             <Avatar
               size={isMobile ? 24 : 26}
               icon={<UserOutlined />}
               style={{
-                background: "linear-gradient(135deg, #337DBC, #63B7B0)",
+                background: "linear-gradient(135deg, #0066FF, #0052CC)",
                 color: "#FFFFFF",
                 border: "1px solid #FFFFFF",
-                boxShadow: "0 1px 3px rgba(51, 125, 188, 0.15)",
+                boxShadow: "0 1px 3px rgba(0, 102, 255, 0.15)",
               }}
             />
             {!isMobile && (
               <div className="flex items-center gap-1">
-                <span className="text-black font-semibold text-xs transition-colors group-hover:text-[#337DBC]">
+                <span className="text-[#0A0A0A] font-semibold text-xs transition-colors group-hover:text-[#0066FF]">
                   {userName || "Admin"}
                 </span>
-                <DownOutlined className="text-[8px] text-slate-400 transition-colors group-hover:text-[#337DBC]" />
+                <DownOutlined className="text-[8px] text-[#525252] transition-colors group-hover:text-[#0066FF]" />
               </div>
             )}
           </div>

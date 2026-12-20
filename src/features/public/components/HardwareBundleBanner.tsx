@@ -9,13 +9,13 @@ export const HardwareBundleBanner: React.FC = () => {
       <div className="public-container">
         <div
           data-reveal="fade-up"
-          className="relative overflow-hidden rounded-[2rem] bg-[#030303] px-7 py-10 text-white sm:px-12 sm:py-12"
+          className="relative overflow-hidden rounded-[2rem] bg-[#0A0A0A] px-7 py-10 text-white sm:px-12 sm:py-12"
         >
           <div className="site-dot-grid pointer-events-none absolute inset-0 opacity-15" />
-          <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-[#84c163]/20 blur-[100px]" />
+          <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-[#48C92B]/20 blur-[100px]" />
           <div className="relative grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-8">
-              <span className="inline-flex rounded-full bg-[#84c163] px-3.5 py-1 text-[0.66rem] font-bold uppercase tracking-wider text-[#030303]">
+              <span className="inline-flex rounded-full bg-[#48C92B] px-3.5 py-1 text-[0.66rem] font-bold uppercase tracking-wider text-[#0A0A0A]">
                 Paket Bundle Kasir Lengkap
               </span>
               <h2 className="public-h2 mt-4 max-w-2xl text-white">

@@ -12,16 +12,16 @@ export const getMarginInfo = (
   const pct = hargaValue > 0 ? (laba / hargaValue) * 100 : 0;
   let color: string, tint: string, label: string;
   if (pct >= 40) {
-    color = "#84C163";
-    tint = "#F0F9EC";
+    color = "#48C92B";
+    tint = "#ECFAE9";
     label = "Margin Sehat";
   } else if (pct >= 20) {
     color = "#D97706";
-    tint = "#FDF1DF";
+    tint = "#FEF3C7";
     label = "Margin Tipis";
   } else {
     color = "#DC2626";
-    tint = "#FCEAEA";
+    tint = "#FEE2E2";
     label = pct < 0 ? "Rugi" : "Margin Rendah";
   }
   return { laba, pct, color, tint, label };

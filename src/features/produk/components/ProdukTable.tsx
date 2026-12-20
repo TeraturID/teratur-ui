@@ -23,10 +23,10 @@ export const ProdukTable: React.FC<ProdukTableProps> = ({
   onSwitchToCreate,
 }) => {
   return (
-    <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+    <div className="bg-white rounded-2xl border border-[#E2E2E2]/80 shadow-xs overflow-hidden">
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-sm text-slate-700">
-          <thead className="bg-slate-50 border-b border-slate-200/80 text-xs font-bold text-slate-500 uppercase tracking-wider">
+        <table className="w-full text-left text-sm text-[#525252]">
+          <thead className="bg-[#F6F6F6] border-b border-[#E2E2E2]/80 text-xs font-bold text-[#525252] uppercase tracking-wider">
             <tr>
               <th className="px-5 py-3.5">Menu / Resep</th>
               <th className="px-5 py-3.5">Kategori & Jenis</th>
@@ -37,10 +37,10 @@ export const ProdukTable: React.FC<ProdukTableProps> = ({
               <th className="px-5 py-3.5 text-center">Aksi</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-[#E2E2E2]">
             {isLoading ? (
               <tr>
-                <td colSpan={7} className="px-5 py-10 text-center text-slate-400">
+                <td colSpan={7} className="px-5 py-10 text-center text-[#525252]">
                   Memuat daftar produk menu dari server...
                 </td>
               </tr>
@@ -58,12 +58,12 @@ export const ProdukTable: React.FC<ProdukTableProps> = ({
             ) : (
               <tr>
                 <td colSpan={7} className="px-5 py-12 text-center">
-                  <div className="max-w-xs mx-auto text-slate-400 space-y-2">
-                    <Package className="w-10 h-10 mx-auto text-slate-300" />
+                  <div className="max-w-xs mx-auto text-[#525252] space-y-2">
+                    <Package className="w-10 h-10 mx-auto text-[#A3A3A3]" />
                     <p className="text-sm font-medium">Tidak ada menu yang sesuai kriteria pencarian.</p>
                     <button
                       onClick={onSwitchToCreate}
-                      className="text-xs text-[#84C163] font-bold hover:underline"
+                      className="text-xs text-[#1D7F0E] font-bold hover:underline"
                     >
                       + Tambah menu baru sekarang
                     </button>

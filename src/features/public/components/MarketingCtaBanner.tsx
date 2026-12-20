@@ -17,7 +17,7 @@ export const MarketingCtaBanner: React.FC<MarketingCtaBannerProps> = ({
   showLoginLink = false,
 }) => {
   return (
-    <section className="relative overflow-hidden bg-[#006aff] text-white">
+    <section className="relative overflow-hidden bg-[#0066FF] text-white">
       <div className="site-dot-grid pointer-events-none absolute inset-0 opacity-20" />
       <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-white/15" />
 

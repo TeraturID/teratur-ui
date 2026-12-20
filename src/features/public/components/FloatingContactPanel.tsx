@@ -20,11 +20,11 @@ export const FloatingContactPanel: React.FC<FloatingContactPanelProps> = ({
   onWhatsAppRedirect,
 }) => {
   return (
-    <div className="motion-pop-in w-[320px] overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_24px_60px_rgba(0,0,0,0.2)] sm:w-[350px]">
-      <div className="flex items-center justify-between bg-[#030303] px-5 py-4 text-white">
+    <div className="motion-pop-in w-[320px] overflow-hidden rounded-2xl border border-[#0A0A0A]/10 bg-white shadow-[0_24px_60px_rgba(10, 10, 10,0.2)] sm:w-[350px]">
+      <div className="flex items-center justify-between bg-[#0A0A0A] px-5 py-4 text-white">
         <div className="flex items-center gap-2.5">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10">
-            <MessageSquare className="h-4 w-4 text-[#84c163]" />
+            <MessageSquare className="h-4 w-4 text-[#48C92B]" />
           </div>
           <div>
             <p className="text-[0.84rem] font-semibold leading-none tracking-[-0.02em]">
@@ -38,7 +38,7 @@ export const FloatingContactPanel: React.FC<FloatingContactPanelProps> = ({
         <button
           onClick={onClose}
           aria-label="Tutup widget"
-          className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20 focus:outline-none"
+          className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A]"
         >
           <Minus className="h-3.5 w-3.5 text-white" />
         </button>

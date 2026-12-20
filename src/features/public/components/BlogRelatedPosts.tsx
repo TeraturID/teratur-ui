@@ -12,8 +12,8 @@ export const BlogRelatedPosts: React.FC<BlogRelatedPostsProps> = ({
   relatedPosts,
 }) => {
   return (
-    <section className="border-t border-black/10 pt-10" data-reveal="fade-up">
-      <span className="public-eyebrow text-[#006aff]">Baca Juga</span>
+    <section className="border-t border-[#0A0A0A]/10 pt-10" data-reveal="fade-up">
+      <span className="public-eyebrow text-[#0066FF]">Baca Juga</span>
       <h2 className="public-h3 mt-3">Artikel Terkait Lainnya</h2>
 
       <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -21,9 +21,9 @@ export const BlogRelatedPosts: React.FC<BlogRelatedPostsProps> = ({
           <Link
             key={rel.id}
             to={`/blog/${rel.id}`}
-            className="group flex gap-4 rounded-[1.4rem] border border-black/10 bg-white p-4 transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-0.5 hover:border-black/20 hover:shadow-[0_20px_50px_rgba(3,3,3,0.07)]"
+            className="group flex gap-4 rounded-[1.4rem] border border-[#0A0A0A]/10 bg-white p-4 transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-0.5 hover:border-[#0A0A0A]/20 hover:shadow-[0_20px_50px_rgba(10, 10, 10,0.07)]"
           >
-            <div className="h-24 w-24 shrink-0 overflow-hidden rounded-[1rem] bg-[#f7f6f5] sm:h-28 sm:w-28">
+            <div className="h-24 w-24 shrink-0 overflow-hidden rounded-[1rem] bg-[#F6F6F6] sm:h-28 sm:w-28">
               <img
                 src={rel.image}
                 srcSet={buildUnsplashSrcSet(rel.image, [240, 360, 480])}
@@ -37,13 +37,13 @@ export const BlogRelatedPosts: React.FC<BlogRelatedPostsProps> = ({
               />
             </div>
             <span className="flex min-w-0 flex-col justify-center">
-              <span className="public-eyebrow text-[#006aff]">
+              <span className="public-eyebrow text-[#0066FF]">
                 {rel.category}
               </span>
-              <span className="mt-2 line-clamp-2 font-display text-[0.92rem] font-semibold leading-snug text-[#030303] transition-colors group-hover:text-[#006aff]">
+              <span className="mt-2 line-clamp-2 font-display text-[0.92rem] font-semibold leading-snug text-[#0A0A0A] transition-colors group-hover:text-[#0066FF]">
                 {rel.title}
               </span>
-              <span className="mt-2 flex items-center gap-1.5 text-[0.68rem] text-[#8a8a8a]">
+              <span className="mt-2 flex items-center gap-1.5 text-[0.68rem] text-[#A3A3A3]">
                 <Clock className="h-3 w-3" /> {rel.readTime}
               </span>
             </span>

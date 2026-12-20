@@ -15,7 +15,7 @@ export const NotificationPanelActions: React.FC<NotificationPanelActionsProps> =
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
-              borderBottom: "1px solid #F1F5F9",
+              borderBottom: "1px solid #F6F6F6",
               flexShrink: 0,
             }}
           >
@@ -26,13 +26,13 @@ export const NotificationPanelActions: React.FC<NotificationPanelActionsProps> =
                 border: "none",
                 cursor: "pointer",
                 fontSize: 12,
-                color: "#337DBC",
+                color: "#0066FF",
                 fontWeight: 600,
                 padding: "4px 8px",
                 borderRadius: 6,
                 transition: "background 0.2s",
               }}
-              onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(51,125,188,0.08)")}
+              onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(0, 102, 255,0.08)")}
               onMouseLeave={(e) => (e.currentTarget.style.background = "none")}
             >
               Tandai semua dibaca
@@ -44,7 +44,7 @@ export const NotificationPanelActions: React.FC<NotificationPanelActionsProps> =
                 border: "none",
                 cursor: "pointer",
                 fontSize: 12,
-                color: "#94A3B8",
+                color: "#525252",
                 fontWeight: 500,
                 padding: "4px 8px",
                 borderRadius: 6,
@@ -56,7 +56,7 @@ export const NotificationPanelActions: React.FC<NotificationPanelActionsProps> =
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.background = "none";
-                e.currentTarget.style.color = "#94A3B8";
+                e.currentTarget.style.color = "#525252";
               }}
             >
               Hapus semua
